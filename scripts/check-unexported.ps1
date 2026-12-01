@@ -123,9 +123,24 @@ $Undefined = @(
 )
 
 # Only the classes this list covers; the carrier-free fixture and third-party libraries have
-# their own reasons for missing symbols. A header added to the IR filter must have its classes
-# added here too — otherwise its symbols fall outside the check and it reports them clean.
-$Covered = '^(public|private|protected)?:?.*\b(Actor|Player|ServerPlayer|CommandOrigin|CommandOutputParameter|CommandOutput|ExpressionNode|CommonResourceDefinitionMap|AnimationScriptsDescription|ActorAnimationControllerPtr|ActorSkeletalAnimationPtr)::'
+# their own reasons for missing symbols.
+# Which undefined symbols are ours. A hand-maintained list silently missed every class added
+# later — `CommandOutputParameter` did not even match `CommandOutput`, and nothing said so. The
+# shim's own `static_cast<T*>` receivers name exactly the types the surface calls through, so
+# derive from those and keep the literal list as a floor for anything a cast would not show
+# (a static member with no `this`, for one). Third-party types never appear as cast targets.
+$Nominated = @(
+    'Actor', 'Player', 'ServerPlayer', 'CommandOrigin', 'CommandOutputParameter', 'CommandOutput',
+    'ExpressionNode', 'CommonResourceDefinitionMap', 'AnimationScriptsDescription',
+    'ActorAnimationControllerPtr', 'ActorSkeletalAnimationPtr'
+)
+$CastSources = Get-Content -LiteralPath $ShimDirectory\binding_table.cpp -Encoding UTF8 -Raw
+foreach ($cast in [regex]::Matches($CastSources, 'static_cast<([A-Za-z_][\w:]*)')) {
+    $leaf = ($cast.Groups[1].Value -split '::')[-1]
+    if ($leaf) { $Nominated += $leaf }
+}
+$Covered = '\b(' + (($Nominated | Sort-Object -Unique) -join '|') + ')\b'
+
 
 $OnSurface = $Undefined | Where-Object { $_ -match $Covered }
 $InList = @{}
