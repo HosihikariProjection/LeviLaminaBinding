@@ -7,6 +7,6 @@
     "configuration":  "win-x64-server",
     "mode":  "link-carrier",
     "tableVersion":  1,
-    "functions":  6867,
-    "coverageManifestSha256":  "sha256:ce23ee76e253d6a3a0292f8ad52d2b36f109900e3b787d425081596fc6f3a1ae"
+    "functions":  7063,
+    "coverageManifestSha256":  "sha256:55d9ee3824e11217ceb3381443e61b74fbae9934002765e0c9ebf1415d60d040"
 }

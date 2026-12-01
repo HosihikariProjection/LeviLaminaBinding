@@ -128,6 +128,7 @@
 #include "mc/world/actor/ActorVersion.h"
 #include "mc/world/actor/SynchedActorDataEntityWrapper.h"
 #include "mc/world/item/ItemUseMethod.h"
+#include "mc/world/level/ShapeType.h"
 #include "mc/world/actor/Actor.h"
 #include "ll/api/memory/Symbol.h"
 #include "ll/api/memory/Signature.h"
@@ -164,6 +165,7 @@
 #include "mc/deps/core/utility/pub_sub/thread_model/MultiThreaded.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/deps/core/utility/pub_sub/Publisher.h"
+#include "mc/deps/shared_types/legacy/ContainerType.h"
 #include "mc/world/ContainerID.h"
 #include "mc/world/containers/managers/models/ContainerManagerModel.h"
 #include "mc/world/inventory/EnderChestContainer.h"
@@ -182,11 +184,13 @@
 #include "mc/network/Compressibility.h"
 #include "mc/network/NetworkPeer.h"
 #include "mc/deps/core/timing/Stopwatch.h"
+#include "mc/server/commands/PlayerPermissionLevel.h"
 #include "mc/world/PlayerUIContainer.h"
 #include "mc/world/actor/bhave/BehaviorStatus.h"
 #include "mc/world/actor/player/AbilitiesIndex.h"
 #include "mc/world/actor/player/BedSleepingResult.h"
 #include "mc/world/actor/player/PlayerItemInUse.h"
+#include "mc/world/actor/player/PlayerUISlot.h"
 #include "mc/world/inventory/FurnaceOptions.h"
 #include "mc/world/inventory/InventoryOptions.h"
 #include "mc/world/inventory/transaction/InventoryTransactionManager.h"
@@ -2878,10 +2882,90 @@ catch (...)
     return;
 }
 
+static void* hs_method_8d808eed(void* hs_self) try
+{
+    clearLastError();
+    return const_cast<void*>(static_cast<void const*>(&static_cast<Actor*>(hs_self)->_getAllEffectsNonConst()));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
+static void hs_method_f3b76523(void* hs_self) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->_refreshAABB();
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_0286f445(void* hs_self) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->_sendDirtyActorData();
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
 static void hs_method_b56f1fac(void* hs_self) try
 {
     clearLastError();
     static_cast<Actor*>(hs_self)->_serverInitItemStackIds();
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_bc8e3157(void* hs_self, void* item, std::uint8_t handSlot) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->_setHandContainerItem(*static_cast<const ItemStack*>(item), static_cast<HandSlot>(handSlot));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_a2addfab(void* hs_self, void* pos) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->_setPos(*static_cast<const Vec3*>(pos));
 }
 catch (std::exception const& hs_error)
 {
@@ -2958,6 +3042,22 @@ catch (...)
     return;
 }
 
+static void hs_method_1ca1661f(void* hs_self, void* effect) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->addEffect(*static_cast<const MobEffectInstance*>(effect));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
 static void hs_method_7d5e8e1e(void* hs_self, void* passenger) try
 {
     clearLastError();
@@ -2972,6 +3072,22 @@ catch (...)
 {
     setLastError("unknown native exception");
     return;
+}
+
+static bool hs_method_c71257e0(void* hs_self, const char* tag_data, std::size_t tag_size) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor*>(hs_self)->addTag(std::basic_string<char>(tag_data, tag_size)));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
 }
 
 static void hs_method_313266af(void* hs_self, void* snapshotEntity, void* originalSnapshotEntity) try
@@ -3022,10 +3138,42 @@ catch (...)
     return;
 }
 
+static void hs_method_caccfad2(void* hs_self, std::int32_t damage, bool inFire) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->burn(static_cast<int>(damage), static_cast<bool>(inFire));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
 static bool hs_method_cafbcc71(void* hs_self, void* passenger) try
 {
     clearLastError();
     return static_cast<bool>(static_cast<Actor const*>(hs_self)->canAddPassenger(*static_cast<Actor*>(passenger)));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_a0f1c74a(void* hs_self, void* entity) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->canAttack(*static_cast<const Actor*>(entity)));
 }
 catch (std::exception const& hs_error)
 {
@@ -3214,6 +3362,54 @@ catch (...)
     return false;
 }
 
+static bool hs_method_3601ad40(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->canReceiveMobEffectsFromGameplay());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_79dbfaad(void* hs_self, void* targetPos, std::uint8_t obstructionType) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->canSee(*static_cast<const Vec3*>(targetPos), static_cast<ShapeType>(obstructionType)));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_915ae156(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->canSeeDaylight());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
 static bool hs_method_b0b8a97f(void* hs_self) try
 {
     clearLastError();
@@ -3278,6 +3474,22 @@ catch (...)
     return;
 }
 
+static void hs_method_b8388106(void* hs_self, float ya, bool onGround, bool recheckLiquid) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->checkFallDamage(static_cast<float>(ya), static_cast<bool>(onGround), static_cast<bool>(recheckLiquid));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
 static void* hs_method_6eff8eab(void* hs_self, void* pos, void* dimId, bool dimId_hasValue, bool* hs_hasValue) try
 {
     clearLastError();
@@ -3296,6 +3508,54 @@ catch (...)
     setLastError("unknown native exception");
     if (hs_hasValue) { *hs_hasValue = false; }
     return nullptr;
+}
+
+static bool hs_method_6b7734c9(void* hs_self, void* e, float distance) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->closerThan(*static_cast<const Actor*>(e), static_cast<float>(distance)));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_eeb2da45(void* hs_self, void* e, float distanceXZ, float distanceY) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->closerThan(*static_cast<const Actor*>(e), static_cast<float>(distanceXZ), static_cast<float>(distanceY)));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static void hs_method_3fbb7c36(void* hs_self, void* itemActor, std::int32_t count) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->consumeItem(*static_cast<ItemActor*>(itemActor), static_cast<int>(count));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
 }
 
 static bool hs_method_56f67b61(void* hs_self) try
@@ -3474,6 +3734,54 @@ catch (...)
     return false;
 }
 
+static void hs_method_95e7c437(void* hs_self, void* item, void* towards) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->dropTowards(*static_cast<const ItemStack*>(item), *static_cast<Vec3*>(towards));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_32c3991b(void* hs_self, void* equipmentTable) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->equip(*static_cast<const EquipmentTable*>(equipmentTable));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_e027adb3(void* hs_self, const char* lootTableFilePath_data, std::size_t lootTableFilePath_size) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->equip(std::basic_string<char>(lootTableFilePath_data, lootTableFilePath_size));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
 static float hs_method_ba9c5129(void* hs_self, const char* expression_data, std::size_t expression_size) try
 {
     clearLastError();
@@ -3488,6 +3796,38 @@ catch (...)
 {
     setLastError("unknown native exception");
     return 0.0f;
+}
+
+static bool hs_method_30de3dd4(void* hs_self, const char* name_data, std::size_t name_size, void* list) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor*>(hs_self)->executeEvent(std::basic_string<char>(name_data, name_size), *static_cast<const VariantParameterList*>(list)));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static void hs_method_27c2dd6f(void* hs_self, bool exitFromPassenger, bool actorIsBeingDestroyed, bool wasEjectedByActivatorRail) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->exitVehicle(static_cast<bool>(exitFromPassenger), static_cast<bool>(actorIsBeingDestroyed), static_cast<bool>(wasEjectedByActivatorRail));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
 }
 
 static void hs_method_9c3b90d0(void* hs_self, std::int32_t itemId) try
@@ -3522,10 +3862,42 @@ catch (...)
     return nullptr;
 }
 
+static void* hs_method_8bd16f70(void* hs_self) try
+{
+    clearLastError();
+    return const_cast<void*>(static_cast<void const*>(&static_cast<Actor const*>(hs_self)->getActorIdentifier()));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
 static void* hs_method_51ce6231(void* hs_self) try
 {
     clearLastError();
     return const_cast<void*>(static_cast<void const*>(&static_cast<Actor const*>(hs_self)->getActorRendererId()));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
+static void* hs_method_3bd450ae(void* hs_self) try
+{
+    clearLastError();
+    return const_cast<void*>(static_cast<void const*>(&static_cast<Actor const*>(hs_self)->getAllEffects()));
 }
 catch (std::exception const& hs_error)
 {
@@ -3650,6 +4022,22 @@ catch (...)
     return 0;
 }
 
+static void* hs_method_046cdba8(void* hs_self, void* actor) try
+{
+    clearLastError();
+    return static_cast<void*>(new BlockPos(static_cast<Actor const*>(hs_self)->getBlockPosCurrentlyStandingOn(static_cast<const Actor*>(actor))));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
 static float hs_method_8d6a011d(void* hs_self, float a, void* region) try
 {
     clearLastError();
@@ -3680,6 +4068,22 @@ catch (...)
 {
     setLastError("unknown native exception");
     return nullptr;
+}
+
+static std::int32_t hs_method_a2ae2598(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<std::int32_t>(static_cast<Actor const*>(hs_self)->getChestSlots());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return 0;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return 0;
 }
 
 static std::uint8_t hs_method_19b8d997(void* hs_self) try
@@ -3747,10 +4151,90 @@ catch (...)
     return;
 }
 
+static void* hs_method_a23f9759(void* hs_self) try
+{
+    clearLastError();
+    return const_cast<void*>(static_cast<void const*>(&static_cast<Actor const*>(hs_self)->getDimension()));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
+static void* hs_method_9b38a0a9(void* hs_self) try
+{
+    clearLastError();
+    return const_cast<void*>(static_cast<void const*>(&static_cast<Actor const*>(hs_self)->getDimensionBlockSource()));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
+static void* hs_method_2970328e(void* hs_self) try
+{
+    clearLastError();
+    return const_cast<void*>(static_cast<void const*>(&static_cast<Actor const*>(hs_self)->getDimensionBlockSourceConst()));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
 static void* hs_method_71057a52(void* hs_self) try
 {
     clearLastError();
     return static_cast<void*>(new DimensionType(static_cast<Actor const*>(hs_self)->getDimensionId()));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
+static void* hs_method_bf04afaa(void* hs_self, void* effect) try
+{
+    clearLastError();
+    return const_cast<void*>(static_cast<void const*>(static_cast<Actor const*>(hs_self)->getEffect(*static_cast<const MobEffect*>(effect))));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
+static void* hs_method_4b2105e0(void* hs_self, std::uint32_t effectId) try
+{
+    clearLastError();
+    return const_cast<void*>(static_cast<void const*>(static_cast<Actor const*>(hs_self)->getEffect(static_cast<unsigned int>(effectId))));
 }
 catch (std::exception const& hs_error)
 {
@@ -3813,6 +4297,70 @@ catch (...)
     return HosihikariStringView{nullptr, 0};
 }
 
+static std::int32_t hs_method_73c7eb3e(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<std::int32_t>(static_cast<Actor const*>(hs_self)->getEntityTypeId());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return 0;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return 0;
+}
+
+static std::int32_t hs_method_1efd9bf8(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<std::int32_t>(static_cast<Actor const*>(hs_self)->getEquipSlots());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return 0;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return 0;
+}
+
+static std::int32_t hs_method_023aa9af(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<std::int32_t>(static_cast<Actor const*>(hs_self)->getEquipmentCount());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return 0;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return 0;
+}
+
+static std::int32_t hs_method_f57ff1e4(void* hs_self, void* item) try
+{
+    clearLastError();
+    return static_cast<std::int32_t>(static_cast<Actor const*>(hs_self)->getEquipmentSlotForItem(*static_cast<const ItemStack*>(item)));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return 0;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return 0;
+}
+
 static void* hs_method_c3198a62(void* hs_self, std::int32_t slot) try
 {
     clearLastError();
@@ -3863,10 +4411,42 @@ catch (...)
     return HosihikariStringView{nullptr, 0};
 }
 
+static float hs_method_f155bbe5(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<float>(static_cast<Actor const*>(hs_self)->getFallDistance());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return 0.0f;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return 0.0f;
+}
+
 static void* hs_method_55e6688a(void* hs_self) try
 {
     clearLastError();
     return static_cast<void*>(new BlockPos(static_cast<Actor const*>(hs_self)->getFeetBlockPos()));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
+static void* hs_method_e2fea126(void* hs_self) try
+{
+    clearLastError();
+    return const_cast<void*>(static_cast<void const*>(static_cast<Actor const*>(hs_self)->getFirstPassenger()));
 }
 catch (std::exception const& hs_error)
 {
@@ -3943,6 +4523,38 @@ catch (...)
     return 0.0f;
 }
 
+static std::int32_t hs_method_d40b43cf(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<std::int32_t>(static_cast<Actor const*>(hs_self)->getInventorySize());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return 0;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return 0;
+}
+
+static void* hs_method_0c7d9578(void* hs_self, std::uint8_t slot) try
+{
+    clearLastError();
+    return const_cast<void*>(static_cast<void const*>(&static_cast<Actor const*>(hs_self)->getItemInHandSlot(static_cast<HandSlot>(slot))));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
 static void* hs_method_87929aba(void* hs_self, bool* hs_hasValue) try
 {
     clearLastError();
@@ -3985,6 +4597,22 @@ catch (...)
     return nullptr;
 }
 
+static void* hs_method_ecd71216(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<void*>(new ActorUniqueID(static_cast<Actor const*>(hs_self)->getLeashHolder()));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
 static void* hs_method_9cf0c765(void* hs_self) try
 {
     clearLastError();
@@ -4001,10 +4629,42 @@ catch (...)
     return nullptr;
 }
 
+static std::uint64_t hs_method_c52997fd(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<std::uint64_t>(static_cast<Actor const*>(hs_self)->getLevelTimeStamp());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return 0;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return 0;
+}
+
 static void* hs_method_5cff327b(void* hs_self, std::uint8_t liquidType) try
 {
     clearLastError();
     return static_cast<void*>(new AABB(static_cast<Actor const*>(hs_self)->getLiquidAABB(static_cast<const SharedTypes::v1_26_20::MaterialType>(liquidType))));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
+static void* hs_method_6ab68c11(void* hs_self) try
+{
+    clearLastError();
+    return const_cast<void*>(static_cast<void const*>(static_cast<Actor*>(hs_self)->getLootTable()));
 }
 catch (std::exception const& hs_error)
 {
@@ -4033,6 +4693,38 @@ catch (...)
     return 0.0f;
 }
 
+static std::int32_t hs_method_762ef357(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<std::int32_t>(static_cast<Actor const*>(hs_self)->getMarkVariant());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return 0;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return 0;
+}
+
+static float hs_method_54b12ab8(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<float>(static_cast<Actor const*>(hs_self)->getMaxAutoStep());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return 0.0f;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return 0.0f;
+}
+
 static std::int32_t hs_method_fb1dbed4(void* hs_self) try
 {
     clearLastError();
@@ -4047,6 +4739,24 @@ catch (...)
 {
     setLastError("unknown native exception");
     return 0;
+}
+
+static HosihikariStringView hs_method_72c3770c(void* hs_self) try
+{
+    clearLastError();
+    auto result = static_cast<Actor const*>(hs_self)->getNameTag();
+    g_stringResult.assign(result.data(), result.size());
+    return HosihikariStringView{g_stringResult.data(), g_stringResult.size()};
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return HosihikariStringView{nullptr, 0};
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return HosihikariStringView{nullptr, 0};
 }
 
 static void* hs_method_4c126758(void* hs_self) try
@@ -4081,10 +4791,106 @@ catch (...)
     return nullptr;
 }
 
+static std::int32_t hs_method_bec6be6c(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<std::int32_t>(static_cast<Actor*>(hs_self)->getOnDeathExperience());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return 0;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return 0;
+}
+
+static void* hs_method_660df389(void* hs_self) try
+{
+    clearLastError();
+    return const_cast<void*>(static_cast<void const*>(&static_cast<Actor*>(hs_self)->getOrAddDynamicProperties()));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
+static void* hs_method_58bd470d(void* hs_self) try
+{
+    clearLastError();
+    return const_cast<void*>(static_cast<void const*>(&static_cast<Actor const*>(hs_self)->getOrCreateUniqueID()));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
+static void* hs_method_17631096(void* hs_self) try
+{
+    clearLastError();
+    return const_cast<void*>(static_cast<void const*>(static_cast<Actor const*>(hs_self)->getOwner()));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
 static std::int32_t hs_method_1417c656(void* hs_self) try
 {
     clearLastError();
     return static_cast<std::int32_t>(static_cast<Actor*>(hs_self)->getOwnerEntityType());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return 0;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return 0;
+}
+
+static void* hs_method_4fb99573(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<void*>(new ActorUniqueID(static_cast<Actor const*>(hs_self)->getOwnerId()));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
+static std::int32_t hs_method_294d0952(void* hs_self, void* passenger) try
+{
+    clearLastError();
+    return static_cast<std::int32_t>(static_cast<Actor const*>(hs_self)->getPassengerIndex(*static_cast<const Actor*>(passenger)));
 }
 catch (std::exception const& hs_error)
 {
@@ -4111,6 +4917,22 @@ catch (...)
 {
     setLastError("unknown native exception");
     return 0.0f;
+}
+
+static void* hs_method_8b0f6dd1(void* hs_self) try
+{
+    clearLastError();
+    return const_cast<void*>(static_cast<void const*>(static_cast<Actor const*>(hs_self)->getPlayerOwner()));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
 }
 
 static void* hs_method_8bac9ef2(void* hs_self) try
@@ -4149,6 +4971,22 @@ static void* hs_method_2da541be(void* hs_self) try
 {
     clearLastError();
     return const_cast<void*>(static_cast<void const*>(&static_cast<Actor const*>(hs_self)->getPosition()));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
+static void* hs_method_58218cb6(void* hs_self) try
+{
+    clearLastError();
+    return const_cast<void*>(static_cast<void const*>(&static_cast<Actor const*>(hs_self)->getRandom()));
 }
 catch (std::exception const& hs_error)
 {
@@ -4225,6 +5063,47 @@ catch (...)
     return false;
 }
 
+static HosihikariArrayView hs_method_585c05a6(void* hs_self) try
+{
+    clearLastError();
+    thread_local std::vector<std::string> hs_arrayStrings;
+    thread_local std::vector<HosihikariStringView> hs_arrayViews;
+    auto result = static_cast<Actor const*>(hs_self)->getTags();
+    hs_arrayStrings.clear();
+    hs_arrayViews.clear();
+    hs_arrayStrings.reserve(result.size());
+    for (auto const& item : result) { hs_arrayStrings.emplace_back(item.data(), item.size()); }
+    hs_arrayViews.reserve(hs_arrayStrings.size());
+    for (auto const& item : hs_arrayStrings) { hs_arrayViews.push_back(HosihikariStringView{item.data(), item.size()}); }
+    return HosihikariArrayView{hs_arrayViews.data(), hs_arrayViews.size()};
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return HosihikariArrayView{nullptr, 0};
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return HosihikariArrayView{nullptr, 0};
+}
+
+static void* hs_method_e2533a3c(void* hs_self) try
+{
+    clearLastError();
+    return const_cast<void*>(static_cast<void const*>(static_cast<Actor*>(hs_self)->getTradeOffers()));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
 static HosihikariStringView hs_method_ffc518a2(void* hs_self) try
 {
     clearLastError();
@@ -4241,6 +5120,54 @@ catch (...)
 {
     setLastError("unknown native exception");
     return HosihikariStringView{nullptr, 0};
+}
+
+static std::int32_t hs_method_da9e3ed1(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<std::int32_t>(static_cast<Actor const*>(hs_self)->getVariant());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return 0;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return 0;
+}
+
+static void* hs_method_36bbd070(void* hs_self) try
+{
+    clearLastError();
+    return const_cast<void*>(static_cast<void const*>(static_cast<Actor const*>(hs_self)->getVehicle()));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
+static float hs_method_0506758f(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<float>(static_cast<Actor const*>(hs_self)->getYHeadRot());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return 0.0f;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return 0.0f;
 }
 
 static float hs_method_611ef7d1(void* hs_self) try
@@ -4275,6 +5202,22 @@ catch (...)
     return;
 }
 
+static void hs_method_ce763652(void* hs_self, float fallDistance, float multiplier, void* source) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->handleFallDamage(static_cast<float>(fallDistance), static_cast<float>(multiplier), *static_cast<ActorDamageSource*>(source));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
 static void hs_method_2ae581ca(void* hs_self, void* portalPos) try
 {
     clearLastError();
@@ -4289,6 +5232,22 @@ catch (...)
 {
     setLastError("unknown native exception");
     return;
+}
+
+static bool hs_method_738aa253(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->hasAnyEffects());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
 }
 
 static bool hs_method_515c6978(void* hs_self, std::uint32_t category) try
@@ -4339,6 +5298,182 @@ catch (...)
     return false;
 }
 
+static bool hs_method_1d2658ec(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->hasDimension());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_34600310(void* hs_self, void* family) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->hasFamily(*static_cast<const HashedString*>(family)));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_aa6b894c(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->hasPassenger());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_bdb0801d(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->hasPlayerPassenger());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_ba91c675(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->hasRuntimeID());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_ca2eb7bb(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->hasSaddle());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_e3461d77(void* hs_self, const char* tag_data, std::size_t tag_size) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->hasTag(std::basic_string<char>(tag_data, tag_size)));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_9a316ce7(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->hasTags());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_35478b9d(void* hs_self, std::int32_t types) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->hasType(static_cast<ActorType>(types)));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_808c3eb8(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->hasUniqueID());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static void hs_method_985a7f61(void* hs_self, std::int32_t heal) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->heal(static_cast<int>(heal));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
 static bool hs_method_5fe9b05b(void* hs_self, float damage, std::int32_t cause, void* attacker, bool attacker_hasValue) try
 {
     clearLastError();
@@ -4387,10 +5522,58 @@ catch (...)
     return;
 }
 
+static bool hs_method_507d9f29(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->isAdventure());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
 static bool hs_method_9b500aaa(void* hs_self) try
 {
     clearLastError();
     return static_cast<bool>(static_cast<Actor const*>(hs_self)->isAlive());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_475dedcc(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->isAngry());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_937230c1(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->isBaby());
 }
 catch (std::exception const& hs_error)
 {
@@ -4439,6 +5622,22 @@ static bool hs_method_322b9c3b(void* hs_self) try
 {
     clearLastError();
     return static_cast<bool>(static_cast<Actor const*>(hs_self)->isCrawling());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_cfa02d96(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->isCreative());
 }
 catch (std::exception const& hs_error)
 {
@@ -4563,6 +5762,22 @@ catch (...)
     return false;
 }
 
+static bool hs_method_1909969c(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->isImmersedInWater());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
 static bool hs_method_c50cf10c(void* hs_self) try
 {
     clearLastError();
@@ -4579,10 +5794,138 @@ catch (...)
     return false;
 }
 
+static bool hs_method_f147be67(std::uint8_t liquidType, void* region, void* mainAABB, void* const* subAABBs_data, std::size_t subAABBs_count) try
+{
+    clearLastError();
+    return static_cast<bool>(Actor::isInLiquid(static_cast<SharedTypes::v1_26_20::MaterialType>(liquidType), *static_cast<const IConstBlockSource*>(region), *static_cast<const AABB*>(mainAABB), hs_make_record_vector<AABB>(subAABBs_data, subAABBs_count)));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_f74ee436(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->isInLove());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_5b6ec8ff(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->isInRain());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_0f901873(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->isInSnow());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_45d69cc7(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->isInThunderstorm());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_5431a1b6(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->isInWater());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_11a338bc(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->isInWaterOrRain());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
 static bool hs_method_d6b9c97d(void* hs_self) try
 {
     clearLastError();
     return static_cast<bool>(static_cast<Actor const*>(hs_self)->isInWorld());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_2afc9607(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->isInsidePortal());
 }
 catch (std::exception const& hs_error)
 {
@@ -4615,6 +5958,54 @@ static bool hs_method_20c5ef7d(void* hs_self, void* source) try
 {
     clearLastError();
     return static_cast<bool>(static_cast<Actor const*>(hs_self)->isInvulnerableTo(*static_cast<const ActorDamageSource*>(source)));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_bdb65c7e(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->isJumping());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_1ef2fcef(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->isLeashed());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_2881a241(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->isLocalPlayer());
 }
 catch (std::exception const& hs_error)
 {
@@ -4691,10 +6082,58 @@ catch (...)
     return false;
 }
 
+static bool hs_method_4edce4ef(void* hs_self, void* passenger) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->isPassenger(*static_cast<const Actor*>(passenger)));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
 static bool hs_method_a3f2108e(void* hs_self) try
 {
     clearLastError();
     return static_cast<bool>(static_cast<Actor const*>(hs_self)->isPlayer());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_6dd9fe1f(void* hs_self, void* targetVehicle) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->isRiding(static_cast<Actor*>(targetVehicle)));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_0ae79116(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->isSilent());
 }
 catch (std::exception const& hs_error)
 {
@@ -4739,6 +6178,22 @@ catch (...)
     return false;
 }
 
+static bool hs_method_6d7f0976(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->isSitting());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
 static bool hs_method_d6826d8a(void* hs_self) try
 {
     clearLastError();
@@ -4759,6 +6214,22 @@ static bool hs_method_e2b875de(void* hs_self) try
 {
     clearLastError();
     return static_cast<bool>(static_cast<Actor const*>(hs_self)->isSneaking());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_44a5ee65(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->isSpectator());
 }
 catch (std::exception const& hs_error)
 {
@@ -4803,10 +6274,42 @@ catch (...)
     return false;
 }
 
+static bool hs_method_74b556eb(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->isSurvival());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
 static bool hs_method_3e417567(void* hs_self) try
 {
     clearLastError();
     return static_cast<bool>(static_cast<Actor const*>(hs_self)->isSwimming());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_89cc7ee3(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->isTame());
 }
 catch (std::exception const& hs_error)
 {
@@ -4851,6 +6354,22 @@ catch (...)
     return false;
 }
 
+static bool hs_method_7ba91a12(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->isTrading());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
 static bool hs_method_104c71af(void* hs_self, std::int32_t type) try
 {
     clearLastError();
@@ -4867,10 +6386,42 @@ catch (...)
     return false;
 }
 
+static bool hs_method_b3ad9f84(void* hs_self, std::uint8_t type) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->isUnderLiquid(static_cast<SharedTypes::v1_26_20::MaterialType>(type)));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
 static bool hs_method_2f214e81(void* hs_self, void* attacker) try
 {
     clearLastError();
     return static_cast<bool>(static_cast<Actor const*>(hs_self)->isValidTarget(static_cast<Actor*>(attacker)));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_9fe179bb(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->isWearingLeatherArmor());
 }
 catch (std::exception const& hs_error)
 {
@@ -7299,6 +8850,38 @@ catch (...)
     return;
 }
 
+static void hs_method_4fc15c7d(void* hs_self, void* posDelta) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->move(*static_cast<const Vec3*>(posDelta));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_ce864a4e(void* hs_self, void* pos, void* rot) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->moveTo(*static_cast<const Vec3*>(pos), *static_cast<const Vec2*>(rot));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
 static void hs_method_28460406(void* hs_self) try
 {
     clearLastError();
@@ -7313,6 +8896,22 @@ catch (...)
 {
     setLastError("unknown native exception");
     return;
+}
+
+static bool hs_method_a1fb353e(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->onClimbableBlock());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
 }
 
 static void hs_method_4a2603d2(void* hs_self, void* effect) try
@@ -7475,6 +9074,22 @@ catch (...)
     return;
 }
 
+static void hs_method_dc551b48(void* hs_self, void* itemActor, std::int32_t count) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->pickUpItem(*static_cast<ItemActor*>(itemActor), static_cast<int>(count));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
 static void hs_method_b6199d46(void* hs_self) try
 {
     clearLastError();
@@ -7491,10 +9106,58 @@ catch (...)
     return;
 }
 
+static void hs_method_8f81b22b(void* hs_self, void* region, std::uint32_t type, void* pos, std::int32_t data) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->playSound(*static_cast<const IConstBlockSource*>(region), static_cast<SharedTypes::Legacy::LevelSoundEvent>(type), *static_cast<const Vec3*>(pos), static_cast<int>(data));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
 static void hs_method_bb4a1b90(void* hs_self, void* player) try
 {
     clearLastError();
     static_cast<Actor*>(hs_self)->playerTouch(*static_cast<Player*>(player));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_ea6c86c5(void* hs_self, void* passenger) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->positionPassenger(*static_cast<Actor*>(passenger));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_f4f39e19(void* hs_self, void* vec) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->pushOutOfBlocks(*static_cast<const Vec3*>(vec));
 }
 catch (std::exception const& hs_error)
 {
@@ -7619,6 +9282,70 @@ catch (...)
     return;
 }
 
+static void hs_method_87376fb7(void* hs_self) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->removeAllEffects();
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_a5aff3c1(void* hs_self, bool actorIsBeingDestroyed, bool exitFromPassenger) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->removeAllPassengers(static_cast<bool>(actorIsBeingDestroyed), static_cast<bool>(exitFromPassenger));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_68284302(void* hs_self, std::int32_t effectId) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->removeEffect(static_cast<int>(effectId));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static bool hs_method_f367535c(void* hs_self, const char* tag_data, std::size_t tag_size) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor*>(hs_self)->removeTag(std::basic_string<char>(tag_data, tag_size)));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
 static void hs_method_95c533df(void* hs_self, void* options) try
 {
     clearLastError();
@@ -7651,10 +9378,42 @@ catch (...)
     return;
 }
 
+static bool hs_method_16ef0dd9(void* hs_self, void* entityTag) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->save(*static_cast<CompoundTag*>(entityTag)));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
 static void hs_method_abfc59af(void* hs_self) try
 {
     clearLastError();
     static_cast<Actor*>(hs_self)->sendMotionPacketIfNeeded();
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_604b493c(void* hs_self, void* actorRendererId) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->setActorRendererId(*static_cast<HashedString*>(actorRendererId));
 }
 catch (std::exception const& hs_error)
 {
@@ -7715,6 +9474,22 @@ catch (...)
     return;
 }
 
+static void hs_method_b6ff5875(void* hs_self, HosihikariSharedHandle weakDimension) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->setDimension(hs_weak_from_handle<Dimension>(weakDimension));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
 static void hs_method_4d6a9438(void* hs_self, std::int32_t slot, void* item) try
 {
     clearLastError();
@@ -7731,10 +9506,122 @@ catch (...)
     return;
 }
 
+static void hs_method_0595bb90(void* hs_self, float distance) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->setFallDistance(static_cast<float>(distance));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_54bd1634(void* hs_self, void* lovePartner) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->setInLove(static_cast<Actor*>(lovePartner));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_b42910eb(void* hs_self, bool value) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->setInvisible(static_cast<bool>(value));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_3133656c(void* hs_self, void* player) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->setLastHurtByPlayer(static_cast<Player*>(player));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_5f381a88(void* hs_self, void* leashHolder) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->setLeashHolder(*static_cast<ActorUniqueID*>(leashHolder));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_198365ad(void* hs_self, std::int32_t lifetimeTicks) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->setLimitedLifetimeTicks(static_cast<int>(lifetimeTicks));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
 static void hs_method_e8f1f4c4(void* hs_self, const char* name_data, std::size_t name_size) try
 {
     clearLastError();
     static_cast<Actor*>(hs_self)->setName(std::basic_string<char>(name_data, name_size));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_163f64aa(void* hs_self, const char* name_data, std::size_t name_size) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->setNameTag(std::basic_string<char>(name_data, name_size));
 }
 catch (std::exception const& hs_error)
 {
@@ -7783,6 +9670,38 @@ static void hs_method_260020ca(void* hs_self, void* ownerId) try
 {
     clearLastError();
     static_cast<Actor*>(hs_self)->setOwner(*static_cast<const ActorUniqueID*>(ownerId));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_22c863a9(void* hs_self) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->setPersistent();
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_68d9b5b1(void* hs_self, const char* score_data, std::size_t score_size) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->setScoreTag(std::basic_string<char>(score_data, score_size));
 }
 catch (std::exception const& hs_error)
 {
@@ -7859,10 +9778,58 @@ catch (...)
     return;
 }
 
+static void hs_method_2189b85d(void* hs_self, std::int32_t strength) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->setStrength(static_cast<int>(strength));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
 static void hs_method_46768dee(void* hs_self, void* entity) try
 {
     clearLastError();
     static_cast<Actor*>(hs_self)->setTarget(static_cast<Actor*>(entity));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_db085a82(void* hs_self, float yHeadRot) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->setYHeadRot(static_cast<float>(yHeadRot));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_9e17c933(void* hs_self, float yHeadRot, float oldYHeadRot) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->setYHeadRotations(static_cast<float>(yHeadRot), static_cast<float>(oldYHeadRot));
 }
 catch (std::exception const& hs_error)
 {
@@ -7889,6 +9856,38 @@ catch (...)
 {
     setLastError("unknown native exception");
     return false;
+}
+
+static bool hs_method_b61d6a74(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor const*>(hs_self)->shouldTick());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static void* hs_method_617f4a11(void* hs_self, void* item, float yOffs) try
+{
+    clearLastError();
+    return const_cast<void*>(static_cast<void const*>(static_cast<Actor*>(hs_self)->spawnAtLocation(*static_cast<const ItemStack*>(item), static_cast<float>(yOffs))));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
 }
 
 static bool hs_method_568a2266(void* hs_self, void* vehicle, bool forceRiding) try
@@ -7939,6 +9938,22 @@ catch (...)
     return;
 }
 
+static void hs_method_2bdbcd32(void* hs_self, bool exitFromPassenger, bool actorIsBeingDestroyed, bool switchingVehicles, bool isBeingTeleported) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->stopRiding(static_cast<bool>(exitFromPassenger), static_cast<bool>(actorIsBeingDestroyed), static_cast<bool>(switchingVehicles), static_cast<bool>(isBeingTeleported));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
 static void hs_method_dc5d83d3(void* hs_self) try
 {
     clearLastError();
@@ -7971,6 +9986,22 @@ catch (...)
     return false;
 }
 
+static void hs_method_fe9b443d(void* hs_self, float w, float h) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->synchronousSetSize(static_cast<float>(w), static_cast<float>(h));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
 static void hs_method_26018ab4(void* hs_self, void* pos, void* dimId) try
 {
     clearLastError();
@@ -8001,6 +10032,54 @@ catch (...)
 {
     setLastError("unknown native exception");
     return;
+}
+
+static void hs_method_9122bb9c(void* hs_self, void* pos, std::int32_t cause, std::int32_t entityType) try
+{
+    clearLastError();
+    static_cast<Actor*>(hs_self)->teleportPassengersTo(*static_cast<const Vec3*>(pos), static_cast<int>(cause), static_cast<int>(entityType));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static bool hs_method_ffc9041a(void* hs_self, void* region) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor*>(hs_self)->tick(*static_cast<BlockSource*>(region)));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_53c2e8a3(void* hs_self, void* pos, bool landOnBlock, bool avoidLiquid, std::int32_t cause, std::int32_t entityType) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Actor*>(hs_self)->tryTeleportTo(*static_cast<const Vec3*>(pos), static_cast<bool>(landOnBlock), static_cast<bool>(avoidLiquid), static_cast<int>(cause), static_cast<int>(entityType)));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
 }
 
 static void hs_method_e659ea33(void* hs_self, void* item, std::int32_t itemUseMethod, bool consumeItem) try
@@ -8578,6 +10657,22 @@ catch (...)
 {
     setLastError("unknown native exception");
     return;
+}
+
+static void* hs_method_2d51b3ec(void* hs_self) try
+{
+    clearLastError();
+    return const_cast<void*>(static_cast<void const*>(&static_cast<CommonResourceDefinitionMap const*>(hs_self)->getAnimateScriptArray()));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
 }
 
 static void* hs_get_af374993(void* hs_self) try
@@ -11037,6 +13132,86 @@ catch (...)
     return;
 }
 
+static void* hs_method_a3852080() try
+{
+    clearLastError();
+    return const_cast<void*>(static_cast<void const*>(&Player::EXHAUSTION()));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
+static void* hs_method_9c8f0351() try
+{
+    clearLastError();
+    return const_cast<void*>(static_cast<void const*>(&Player::EXPERIENCE()));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
+static void* hs_method_fb6946ca() try
+{
+    clearLastError();
+    return const_cast<void*>(static_cast<void const*>(&Player::HUNGER()));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
+static void* hs_method_12c1fd9f() try
+{
+    clearLastError();
+    return const_cast<void*>(static_cast<void const*>(&Player::LEVEL()));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
+static void* hs_method_ca7d4f16() try
+{
+    clearLastError();
+    return const_cast<void*>(static_cast<void const*>(&Player::SATURATION()));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
 static HosihikariSharedHandle hs_method_7f3e29ad(void* hs_self, void* mainChunkSource) try
 {
     clearLastError();
@@ -11293,10 +13468,42 @@ catch (...)
     return false;
 }
 
+static bool hs_method_7c220dd7(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Player*>(hs_self)->canJump());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
 static bool hs_method_1450e0fd(void* hs_self) try
 {
     clearLastError();
     return static_cast<bool>(static_cast<Player const*>(hs_self)->canObstructSpawningAndBlockPlacement());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_f138c536(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Player*>(hs_self)->canOpenContainerScreen());
 }
 catch (std::exception const& hs_error)
 {
@@ -11341,6 +13548,38 @@ catch (...)
     return false;
 }
 
+static bool hs_method_de94d858(void* hs_self, std::int8_t abilityIndex) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Player const*>(hs_self)->canUseAbility(static_cast<AbilitiesIndex>(abilityIndex)));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_f987457c(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Player const*>(hs_self)->canUseOperatorBlocks());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
 static float hs_method_b213ef98(void* hs_self, float distance, float multiplier, void* source) try
 {
     clearLastError();
@@ -11355,6 +13594,22 @@ catch (...)
 {
     setLastError("unknown native exception");
     return 0.0f;
+}
+
+static void hs_method_7f80c710(void* hs_self, float exhaustionAmount) try
+{
+    clearLastError();
+    static_cast<Player*>(hs_self)->causeFoodExhaustion(static_cast<float>(exhaustionAmount));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
 }
 
 static void hs_method_b802effc(void* hs_self, void* dimension) try
@@ -11393,6 +13648,22 @@ static void hs_method_57e10e9f(void* hs_self) try
 {
     clearLastError();
     static_cast<Player*>(hs_self)->clearVanishEnchantedItemsOnDeath();
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_8ccfb1dd(void* hs_self) try
+{
+    clearLastError();
+    static_cast<Player*>(hs_self)->completeUsingItem();
 }
 catch (std::exception const& hs_error)
 {
@@ -11629,6 +13900,38 @@ catch (...)
     return;
 }
 
+static void hs_method_faa1e63b(void* hs_self, void* instance) try
+{
+    clearLastError();
+    static_cast<Player*>(hs_self)->eat(*static_cast<const ItemStack*>(instance));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_b63c2ce4(void* hs_self, std::int32_t hungerValue, float saturationModifier) try
+{
+    clearLastError();
+    static_cast<Player*>(hs_self)->eat(static_cast<int>(hungerValue), static_cast<float>(saturationModifier));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
 static void hs_method_2ff076a9(void* hs_self, void* target, std::int32_t particleCount) try
 {
     clearLastError();
@@ -11659,6 +13962,54 @@ catch (...)
 {
     setLastError("unknown native exception");
     return;
+}
+
+static void hs_method_33ae427e(void* hs_self, void* fromDimension, void* toDimension) try
+{
+    clearLastError();
+    static_cast<Player*>(hs_self)->fireDimensionChangedEvent(*static_cast<DimensionType*>(fromDimension), *static_cast<DimensionType*>(toDimension));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void* hs_method_eceee545(void* hs_self) try
+{
+    clearLastError();
+    return const_cast<void*>(static_cast<void const*>(&static_cast<Player*>(hs_self)->getAbilities()));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
+static void* hs_method_a4ce9c8e(void* hs_self) try
+{
+    clearLastError();
+    return const_cast<void*>(static_cast<void const*>(&static_cast<Player const*>(hs_self)->getAbilities()));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
 }
 
 static void* hs_method_b57742d1(void* hs_self) try
@@ -11819,6 +14170,22 @@ catch (...)
     return nullptr;
 }
 
+static float hs_method_d119327b(void* hs_self, void* block) try
+{
+    clearLastError();
+    return static_cast<float>(static_cast<Player*>(hs_self)->getDestroyProgress(*static_cast<const Block*>(block)));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return 0.0f;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return 0.0f;
+}
+
 static void* hs_method_78c7f54a(void* hs_self, bool* hs_hasValue) try
 {
     clearLastError();
@@ -11859,6 +14226,38 @@ static void* hs_method_70ec6502(void* hs_self) try
 {
     clearLastError();
     return const_cast<void*>(static_cast<void const*>(static_cast<Player const*>(hs_self)->getEventing()));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
+static void* hs_method_613788f8(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<void*>(new DimensionType(static_cast<Player const*>(hs_self)->getExpectedSpawnDimensionId()));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
+static void* hs_method_67358d94(void* hs_self) try
+{
+    clearLastError();
+    return const_cast<void*>(static_cast<void const*>(&static_cast<Player const*>(hs_self)->getExpectedSpawnPosition()));
 }
 catch (std::exception const& hs_error)
 {
@@ -12093,6 +14492,22 @@ catch (...)
     return nullptr;
 }
 
+static void* hs_method_46e75d93(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<void*>(new AABB(static_cast<Player const*>(hs_self)->getPickupArea()));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
 static HosihikariStringView hs_method_dedc3a0b(void* hs_self) try
 {
     clearLastError();
@@ -12109,6 +14524,38 @@ catch (...)
 {
     setLastError("unknown native exception");
     return HosihikariStringView{nullptr, 0};
+}
+
+static std::int32_t hs_method_4e62be90(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<std::int32_t>(static_cast<Player const*>(hs_self)->getPlayerGameType());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return 0;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return 0;
+}
+
+static std::int8_t hs_method_d2189a0a(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<std::int8_t>(static_cast<Player const*>(hs_self)->getPlayerPermissionLevel());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return 0;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return 0;
 }
 
 static std::int32_t hs_method_1de3b44e(void* hs_self) try
@@ -12403,6 +14850,22 @@ catch (...)
     return;
 }
 
+static void hs_method_31825bf1(void* hs_self, void* arg0, std::int32_t slot, void* oldItem, void* newItem, bool forceBalanced) try
+{
+    clearLastError();
+    static_cast<Player*>(hs_self)->inventoryChanged(*static_cast<Container*>(arg0), static_cast<int>(slot), *static_cast<const ItemStack*>(oldItem), *static_cast<const ItemStack*>(newItem), static_cast<bool>(forceBalanced));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
 static bool hs_method_de583baf(void* hs_self, void* actor) try
 {
     clearLastError();
@@ -12467,10 +14930,58 @@ catch (...)
     return false;
 }
 
+static bool hs_method_fff52845(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Player const*>(hs_self)->isEquipmentHidden());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
 static bool hs_method_61647b5d(void* hs_self) try
 {
     clearLastError();
     return static_cast<bool>(static_cast<Player const*>(hs_self)->isFireImmune());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_86d0066f(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Player const*>(hs_self)->isFlying());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_6fde9d6f(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Player const*>(hs_self)->isForcedRespawn());
 }
 catch (std::exception const& hs_error)
 {
@@ -12535,6 +15046,22 @@ static bool hs_method_0ab1f757(void* hs_self, void* source) try
 {
     clearLastError();
     return static_cast<bool>(static_cast<Player const*>(hs_self)->isInvulnerableTo(*static_cast<const ActorDamageSource*>(source)));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_2dc2f555(void* hs_self, void* category) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Player const*>(hs_self)->isItemOnCooldown(*static_cast<const HashedString*>(category)));
 }
 catch (std::exception const& hs_error)
 {
@@ -15427,6 +17954,22 @@ catch (...)
     return;
 }
 
+static void hs_method_8e438f79(void* hs_self) try
+{
+    clearLastError();
+    static_cast<Player*>(hs_self)->releaseUsingItem();
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
 static void hs_method_72b5ce6e(void* hs_self, std::uint8_t method, void* params) try
 {
     clearLastError();
@@ -15463,6 +18006,22 @@ static void hs_method_b6caf04f(void* hs_self, void* arg0) try
 {
     clearLastError();
     static_cast<Player*>(hs_self)->requestMissingSubChunk(*static_cast<const SubChunkPos*>(arg0));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_19c9065f(void* hs_self) try
+{
+    clearLastError();
+    static_cast<Player*>(hs_self)->resetPlayerLevel();
 }
 catch (std::exception const& hs_error)
 {
@@ -15667,6 +18226,70 @@ catch (...)
     return;
 }
 
+static void hs_method_8ea8d533(void* hs_self, std::uint32_t chunkRadius) try
+{
+    clearLastError();
+    static_cast<Player*>(hs_self)->setChunkRadius(static_cast<unsigned int>(chunkRadius));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_14fcdea5(void* hs_self, std::uint8_t permissions) try
+{
+    clearLastError();
+    static_cast<Player*>(hs_self)->setCommandPermissions(static_cast<CommandPermissionLevel>(permissions));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_feaecf66(void* hs_self, HosihikariSharedHandle manager) try
+{
+    clearLastError();
+    static_cast<Player*>(hs_self)->setContainerManagerModel(hs_shared_from_handle<ContainerManagerModel>(manager));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_336df3c2(void* hs_self, const char* newName_data, std::size_t newName_size) try
+{
+    clearLastError();
+    static_cast<Player*>(hs_self)->setName(std::basic_string<char>(newName_data, newName_size));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
 static void hs_method_613597db(void* hs_self, void* item) try
 {
     clearLastError();
@@ -15699,10 +18322,58 @@ catch (...)
     return;
 }
 
+static void hs_method_37485397(void* hs_self, std::int32_t slot, void* item, bool forceBalance) try
+{
+    clearLastError();
+    static_cast<Player*>(hs_self)->setPlayerUIItem(static_cast<PlayerUISlot>(slot), *static_cast<const ItemStack*>(item), static_cast<bool>(forceBalance));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
 static void hs_method_bc9c024e(void* hs_self, bool arg0) try
 {
     clearLastError();
     static_cast<Player*>(hs_self)->setRemotePlayerTicked(static_cast<bool>(arg0));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_a7edecc4(void* hs_self, void* inRespawnPosition, void* dimension) try
+{
+    clearLastError();
+    static_cast<Player*>(hs_self)->setRespawnPosition(*static_cast<const BlockPos*>(inRespawnPosition), *static_cast<DimensionType*>(dimension));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_28337086(void* hs_self) try
+{
+    clearLastError();
+    static_cast<Player*>(hs_self)->setRespawnPositionCandidate();
 }
 catch (std::exception const& hs_error)
 {
@@ -15729,6 +18400,22 @@ catch (...)
 {
     setLastError("unknown native exception");
     return;
+}
+
+static void* hs_method_ef6e695b(void* hs_self, std::int32_t slot) try
+{
+    clearLastError();
+    return const_cast<void*>(static_cast<void const*>(&static_cast<Player*>(hs_self)->setSelectedSlot(static_cast<int>(slot))));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
 }
 
 static void hs_method_08ae02ad(void* hs_self, bool val) try
@@ -15795,6 +18482,38 @@ catch (...)
     return false;
 }
 
+static void hs_method_c96cfb92(void* hs_self) try
+{
+    clearLastError();
+    static_cast<Player*>(hs_self)->startGliding();
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_9dc1cb2f(void* hs_self, std::uint8_t face, void* blockPos, void* buildBlockPos, void* item) try
+{
+    clearLastError();
+    static_cast<Player*>(hs_self)->startItemUseOn(static_cast<unsigned char>(face), *static_cast<const BlockPos*>(blockPos), *static_cast<const BlockPos*>(buildBlockPos), *static_cast<const ItemStack*>(item));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
 static bool hs_method_b812e18c(void* hs_self, void* vehicle, bool forceRiding) try
 {
     clearLastError();
@@ -15831,6 +18550,54 @@ static void hs_method_cd2ec86d(void* hs_self) try
 {
     clearLastError();
     static_cast<Player*>(hs_self)->startSwimming();
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_d385534b(void* hs_self, void* instance, std::int32_t duration, std::uint8_t handSlot) try
+{
+    clearLastError();
+    static_cast<Player*>(hs_self)->startUsingItem(*static_cast<const ItemStack*>(instance), static_cast<int>(duration), static_cast<HandSlot>(handSlot));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_fa037c17(void* hs_self) try
+{
+    clearLastError();
+    static_cast<Player*>(hs_self)->stopGliding();
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_27ae425f(void* hs_self, void* blockPos, void* item) try
+{
+    clearLastError();
+    static_cast<Player*>(hs_self)->stopItemUseOn(*static_cast<const BlockPos*>(blockPos), *static_cast<const ItemStack*>(item));
 }
 catch (std::exception const& hs_error)
 {
@@ -15891,6 +18658,22 @@ catch (...)
     return;
 }
 
+static void hs_method_29c5f9fc(void* hs_self) try
+{
+    clearLastError();
+    static_cast<Player*>(hs_self)->stopUsingItem();
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
 static void hs_method_07f7f2c7(void* hs_self) try
 {
     clearLastError();
@@ -15905,6 +18688,22 @@ catch (...)
 {
     setLastError("unknown native exception");
     return;
+}
+
+static bool hs_method_47aace31(void* hs_self, void* actor, std::int32_t arg1, std::int32_t favoredSlot) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Player*>(hs_self)->take(*static_cast<Actor*>(actor), static_cast<int>(arg1), static_cast<int>(favoredSlot)));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
 }
 
 static void hs_method_5fe03aaf(void* hs_self, void* pos, bool shouldStopRiding, std::int32_t cause, std::int32_t sourceEntityType, bool keepVelocity) try
@@ -15953,6 +18752,54 @@ catch (...)
 {
     setLastError("unknown native exception");
     return nullptr;
+}
+
+static bool hs_method_488c8c43(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<Player*>(hs_self)->tryStartGliding());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static void hs_method_47b8b779(void* hs_self) try
+{
+    clearLastError();
+    static_cast<Player*>(hs_self)->updateInventoryTransactions();
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_922ec3bc(void* hs_self, void* skin, std::int32_t clientSubID) try
+{
+    clearLastError();
+    static_cast<Player*>(hs_self)->updateSkin(*static_cast<const SerializedSkinRef*>(skin), static_cast<int>(clientSubID));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
 }
 
 static void hs_method_a418fb3f(void* hs_self, void* instance, std::int32_t itemUseMethod, bool consumeItem) try
@@ -17539,6 +20386,22 @@ catch (...)
     return;
 }
 
+static void hs_method_dc045485(void* hs_self, HosihikariSharedHandle menu) try
+{
+    clearLastError();
+    static_cast<ServerPlayer*>(hs_self)->_setContainerManagerModel(hs_shared_from_handle<ContainerManagerModel>(menu));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
 static void hs_method_9202a0ef(void* hs_self, void* position, float minDistance) try
 {
     clearLastError();
@@ -17699,6 +20562,22 @@ catch (...)
     return;
 }
 
+static void hs_method_4ef14b77(void* hs_self) try
+{
+    clearLastError();
+    static_cast<ServerPlayer*>(hs_self)->disconnect();
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
 static void hs_method_5190dd40(void* hs_self, void* textObject, const char* fromXuid_data, std::size_t fromXuid_size, const char* fromPlatformId_data, std::size_t fromPlatformId_size) try
 {
     clearLastError();
@@ -17735,6 +20614,38 @@ static void hs_method_81db4567(void* hs_self, const char* author_data, std::size
 {
     clearLastError();
     static_cast<ServerPlayer*>(hs_self)->displayWhisperMessage(std::basic_string<char>(author_data, author_size), std::basic_string<char>(message_data, message_size), (filteredMessage_hasValue ? std::optional<std::basic_string<char>>{std::basic_string<char>(filteredMessage_data, filteredMessage_size)} : std::nullopt), std::basic_string<char>(xuid_data, xuid_size), std::basic_string<char>(platformId_data, platformId_size));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_f668f84f(void* hs_self, bool forceDisconnect) try
+{
+    clearLastError();
+    static_cast<ServerPlayer*>(hs_self)->doDeleteContainerManager(static_cast<bool>(forceDisconnect));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_6312eb97(void* hs_self) try
+{
+    clearLastError();
+    static_cast<ServerPlayer*>(hs_self)->doInitialSpawn();
 }
 catch (std::exception const& hs_error)
 {
@@ -17795,6 +20706,24 @@ catch (...)
     return nullptr;
 }
 
+static HosihikariStringView hs_method_60b51daf(void* hs_self) try
+{
+    clearLastError();
+    auto result = static_cast<ServerPlayer const*>(hs_self)->getLanguageCode();
+    g_stringResult.assign(result.data(), result.size());
+    return HosihikariStringView{g_stringResult.data(), g_stringResult.size()};
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return HosihikariStringView{nullptr, 0};
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return HosihikariStringView{nullptr, 0};
+}
+
 static std::uint8_t hs_method_d7098788(void* hs_self) try
 {
     clearLastError();
@@ -17827,10 +20756,42 @@ catch (...)
     return nullptr;
 }
 
+static void hs_method_a4515ded(void* hs_self, void* position, bool withData) try
+{
+    clearLastError();
+    static_cast<ServerPlayer*>(hs_self)->handleBlockPickRequestOnServer(*static_cast<const BlockPos*>(position), static_cast<bool>(withData));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
 static void hs_method_ed355b65(void* hs_self, std::uint8_t id, std::int32_t data) try
 {
     clearLastError();
     static_cast<ServerPlayer*>(hs_self)->handleEntityEvent(static_cast<ActorEvent>(id), static_cast<int>(data));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_b17af3a8(void* hs_self) try
+{
+    clearLastError();
+    static_cast<ServerPlayer*>(hs_self)->initiateContainerClose();
 }
 catch (std::exception const& hs_error)
 {
@@ -17863,6 +20824,22 @@ static bool hs_method_6db1271e(void* hs_self) try
 {
     clearLastError();
     return static_cast<bool>(static_cast<ServerPlayer const*>(hs_self)->isExternalCommunicationAllowed());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
+}
+
+static bool hs_method_1953cd75(void* hs_self, void* pos) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<ServerPlayer const*>(hs_self)->isInPickRangeOf(*static_cast<const BlockPos*>(pos)));
 }
 catch (std::exception const& hs_error)
 {
@@ -18803,6 +21780,22 @@ catch (...)
     return;
 }
 
+static std::int8_t hs_method_78b95103(void* hs_self, std::int8_t containerType, void* owner) try
+{
+    clearLastError();
+    return static_cast<std::int8_t>(static_cast<ServerPlayer*>(hs_self)->openUnmanagedContainer(static_cast<SharedTypes::Legacy::ContainerType>(containerType), *static_cast<std::variant<BlockPos, ActorUniqueID>*>(owner)));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return 0;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return 0;
+}
+
 static void hs_method_4a8c2e0d(void* hs_self, void* mainChunkSource) try
 {
     clearLastError();
@@ -18849,6 +21842,22 @@ catch (...)
 {
     setLastError("unknown native exception");
     return;
+}
+
+static bool hs_method_270036c2(void* hs_self, void* item) try
+{
+    clearLastError();
+    return static_cast<bool>(static_cast<ServerPlayer*>(hs_self)->selectItem(*static_cast<const ItemStack*>(item)));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return false;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return false;
 }
 
 static void hs_method_332ccdbc(void* hs_self, std::uint8_t armorSlots) try
@@ -18931,10 +21940,58 @@ catch (...)
     return;
 }
 
+static void hs_method_0a060cbf(void* hs_self) try
+{
+    clearLastError();
+    static_cast<ServerPlayer*>(hs_self)->sendPlayerContainerClosedEvent();
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_bbc78207(void* hs_self, std::int8_t type, void* owner) try
+{
+    clearLastError();
+    static_cast<ServerPlayer*>(hs_self)->sendPlayerContainerOpenedEvent(static_cast<SharedTypes::Legacy::ContainerType>(type), *static_cast<std::variant<BlockPos, ActorUniqueID>*>(owner));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
 static void hs_method_49f40201(void* hs_self, std::int32_t armorSlot, void* item) try
 {
     clearLastError();
     static_cast<ServerPlayer*>(hs_self)->setArmor(static_cast<const SharedTypes::Legacy::ArmorSlot>(armorSlot), *static_cast<const ItemStack*>(item));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void hs_method_7356e84a(void* hs_self, std::uint32_t requestedRadius, std::uint8_t clientMaxChunkRadius) try
+{
+    clearLastError();
+    static_cast<ServerPlayer*>(hs_self)->setClientChunkRadius(static_cast<unsigned int>(requestedRadius), static_cast<unsigned char>(clientMaxChunkRadius));
 }
 catch (std::exception const& hs_error)
 {
@@ -116970,6 +120027,106 @@ catch (...)
     return;
 }
 
+static void* hs_variant_c65c8da8_create_0(void* value) try
+{
+    clearLastError();
+    return static_cast<void*>(new std::variant<BlockPos, ActorUniqueID>(std::in_place_index<0>, *static_cast<const BlockPos*>(value)));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
+static void* hs_variant_c65c8da8_create_1(void* value) try
+{
+    clearLastError();
+    return static_cast<void*>(new std::variant<BlockPos, ActorUniqueID>(std::in_place_index<1>, *static_cast<const ActorUniqueID*>(value)));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
+static void hs_variant_c65c8da8_destroy(void* hs_self) try
+{
+    clearLastError();
+    delete static_cast<std::variant<BlockPos, ActorUniqueID>*>(hs_self);
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return;
+}
+
+static void* hs_variant_c65c8da8_get_0(void* hs_self) try
+{
+    clearLastError();
+    auto const& hs_value = *static_cast<const std::variant<BlockPos, ActorUniqueID>*>(hs_self);
+    if (hs_value.index() != 0) { return nullptr; }
+    return static_cast<void*>(new BlockPos(std::get<0>(hs_value)));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
+static void* hs_variant_c65c8da8_get_1(void* hs_self) try
+{
+    clearLastError();
+    auto const& hs_value = *static_cast<const std::variant<BlockPos, ActorUniqueID>*>(hs_self);
+    if (hs_value.index() != 1) { return nullptr; }
+    return static_cast<void*>(new ActorUniqueID(std::get<1>(hs_value)));
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return nullptr;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return nullptr;
+}
+
+static std::int32_t hs_variant_c65c8da8_index(void* hs_self) try
+{
+    clearLastError();
+    return static_cast<std::int32_t>(static_cast<const std::variant<BlockPos, ActorUniqueID>*>(hs_self)->index());
+}
+catch (std::exception const& hs_error)
+{
+    setLastError(hs_error.what());
+    return 0;
+}
+catch (...)
+{
+    setLastError("unknown native exception");
+    return 0;
+}
+
 static void* hs_variant_361b5093_create_0(void* value) try
 {
     clearLastError();
@@ -117551,16 +120708,25 @@ const HosihikariBindingTableV1 kTable{
     &hs_method_97d97b98,
     &hs_method_4944d222,
     &hs_method_9cbc4c1b,
+    &hs_method_8d808eed,
+    &hs_method_f3b76523,
+    &hs_method_0286f445,
     &hs_method_b56f1fac,
+    &hs_method_bc8e3157,
+    &hs_method_a2addfab,
     &hs_method_f2a45b6d,
     &hs_method_165ac5b1,
     &hs_method_cbf6034f,
     &hs_method_37406623,
+    &hs_method_1ca1661f,
     &hs_method_7d5e8e1e,
+    &hs_method_c71257e0,
     &hs_method_313266af,
     &hs_method_9875c7c6,
     &hs_method_685ea86e,
+    &hs_method_caccfad2,
     &hs_method_cafbcc71,
+    &hs_method_a0f1c74a,
     &hs_method_565af1bf,
     &hs_method_573ce42b,
     &hs_method_b90dbaa4,
@@ -117572,11 +120738,18 @@ const HosihikariBindingTableV1 kTable{
     &hs_method_a4e09519,
     &hs_method_a100bf8f,
     &hs_method_cd647a54,
+    &hs_method_3601ad40,
+    &hs_method_79dbfaad,
+    &hs_method_915ae156,
     &hs_method_b0b8a97f,
     &hs_method_cb689e32,
     &hs_method_050e2a81,
     &hs_method_8ad50b0b,
+    &hs_method_b8388106,
     &hs_method_6eff8eab,
+    &hs_method_6b7734c9,
+    &hs_method_eeb2da45,
+    &hs_method_3fbb7c36,
     &hs_method_56f67b61,
     &hs_method_136ab154,
     &hs_method_34512764,
@@ -117588,10 +120761,17 @@ const HosihikariBindingTableV1 kTable{
     &hs_method_9a4b5646,
     &hs_method_1da01bf3,
     &hs_method_f4905b13,
+    &hs_method_95e7c437,
+    &hs_method_32c3991b,
+    &hs_method_e027adb3,
     &hs_method_ba9c5129,
+    &hs_method_30de3dd4,
+    &hs_method_27c2dd6f,
     &hs_method_9c3b90d0,
     &hs_method_735bd3a1,
+    &hs_method_8bd16f70,
     &hs_method_51ce6231,
+    &hs_method_3bd450ae,
     &hs_method_5f0e1146,
     &hs_method_2d8ce31c,
     &hs_method_3a37112f,
@@ -117599,55 +120779,106 @@ const HosihikariBindingTableV1 kTable{
     &hs_method_e97f8189,
     &hs_method_4005e6a9,
     &hs_method_f033ca15,
+    &hs_method_046cdba8,
     &hs_method_8d6a011d,
     &hs_method_40ea8612,
+    &hs_method_a2ae2598,
     &hs_method_19b8d997,
     &hs_method_897e584f,
     &hs_method_90c1da3a,
     &hs_method_d03d7ecb,
+    &hs_method_a23f9759,
+    &hs_method_9b38a0a9,
+    &hs_method_2970328e,
     &hs_method_71057a52,
+    &hs_method_bf04afaa,
+    &hs_method_4b2105e0,
     &hs_method_1639486c,
     &hs_method_edd2d811,
     &hs_method_dd044206,
+    &hs_method_73c7eb3e,
+    &hs_method_1efd9bf8,
+    &hs_method_023aa9af,
+    &hs_method_f57ff1e4,
     &hs_method_c3198a62,
     &hs_method_6aeb1c51,
     &hs_method_34c8d5f0,
+    &hs_method_f155bbe5,
     &hs_method_55e6688a,
+    &hs_method_e2fea126,
     &hs_method_830ec74e,
     &hs_method_1e5adcb3,
     &hs_method_fbcbfbc4,
     &hs_method_41c31ecb,
+    &hs_method_d40b43cf,
+    &hs_method_0c7d9578,
     &hs_method_87929aba,
     &hs_method_3ad3b733,
+    &hs_method_ecd71216,
     &hs_method_9cf0c765,
+    &hs_method_c52997fd,
     &hs_method_5cff327b,
+    &hs_method_6ab68c11,
     &hs_method_0abd5316,
+    &hs_method_762ef357,
+    &hs_method_54b12ab8,
     &hs_method_fb1dbed4,
+    &hs_method_72c3770c,
     &hs_method_4c126758,
     &hs_method_0f1b7fba,
+    &hs_method_bec6be6c,
+    &hs_method_660df389,
+    &hs_method_58bd470d,
+    &hs_method_17631096,
     &hs_method_1417c656,
+    &hs_method_4fb99573,
+    &hs_method_294d0952,
     &hs_method_cf51e33a,
+    &hs_method_8b0f6dd1,
     &hs_method_8bac9ef2,
     &hs_method_e7810fb1,
     &hs_method_2da541be,
+    &hs_method_58218cb6,
     &hs_method_075ab277,
     &hs_method_7e9b723a,
     &hs_method_ecccccfa,
     &hs_method_7122feba,
+    &hs_method_585c05a6,
+    &hs_method_e2533a3c,
     &hs_method_ffc518a2,
+    &hs_method_da9e3ed1,
+    &hs_method_36bbd070,
+    &hs_method_0506758f,
     &hs_method_611ef7d1,
     &hs_method_3be10b7b,
+    &hs_method_ce763652,
     &hs_method_2ae581ca,
+    &hs_method_738aa253,
     &hs_method_515c6978,
     &hs_method_e8fee72d,
     &hs_method_a815fb25,
+    &hs_method_1d2658ec,
+    &hs_method_34600310,
+    &hs_method_aa6b894c,
+    &hs_method_bdb0801d,
+    &hs_method_ba91c675,
+    &hs_method_ca2eb7bb,
+    &hs_method_e3461d77,
+    &hs_method_9a316ce7,
+    &hs_method_35478b9d,
+    &hs_method_808c3eb8,
+    &hs_method_985a7f61,
     &hs_method_5fe9b05b,
     &hs_method_5acacdb4,
     &hs_method_2cf3c688,
+    &hs_method_507d9f29,
     &hs_method_9b500aaa,
+    &hs_method_475dedcc,
+    &hs_method_937230c1,
     &hs_method_04c53628,
     &hs_method_55109324,
     &hs_method_322b9c3b,
+    &hs_method_cfa02d96,
     &hs_method_2f7b84aa,
     &hs_method_e9923140,
     &hs_method_4a367d52,
@@ -117655,26 +120886,48 @@ const HosihikariBindingTableV1 kTable{
     &hs_method_15b06a11,
     &hs_method_946a22ca,
     &hs_method_8e788c80,
+    &hs_method_1909969c,
     &hs_method_c50cf10c,
+    &hs_method_f147be67,
+    &hs_method_f74ee436,
+    &hs_method_5b6ec8ff,
+    &hs_method_0f901873,
+    &hs_method_45d69cc7,
+    &hs_method_5431a1b6,
+    &hs_method_11a338bc,
     &hs_method_d6b9c97d,
+    &hs_method_2afc9607,
     &hs_method_1fc75758,
     &hs_method_20c5ef7d,
+    &hs_method_bdb65c7e,
+    &hs_method_1ef2fcef,
+    &hs_method_2881a241,
     &hs_method_b269f421,
     &hs_method_cc8daf21,
     &hs_method_5428cd99,
     &hs_method_e30e496e,
+    &hs_method_4edce4ef,
     &hs_method_a3f2108e,
+    &hs_method_6dd9fe1f,
+    &hs_method_0ae79116,
     &hs_method_2b005f10,
     &hs_method_5c26cb3c,
+    &hs_method_6d7f0976,
     &hs_method_d6826d8a,
     &hs_method_e2b875de,
+    &hs_method_44a5ee65,
     &hs_method_1df1f088,
     &hs_method_f78e0d11,
+    &hs_method_74b556eb,
     &hs_method_3e417567,
+    &hs_method_89cc7ee3,
     &hs_method_bfdf784d,
     &hs_method_511bde01,
+    &hs_method_7ba91a12,
     &hs_method_104c71af,
+    &hs_method_b3ad9f84,
     &hs_method_2f214e81,
+    &hs_method_9fe179bb,
     &hs_method_f2a6bb33,
     &hs_method_101d6f5c,
     &hs_method_32e6c40c,
@@ -117826,7 +121079,10 @@ const HosihikariBindingTableV1 kTable{
     &hs_set_08e1e252,
     &hs_get_324f3b80,
     &hs_set_324f3b80,
+    &hs_method_4fc15c7d,
+    &hs_method_ce864a4e,
     &hs_method_28460406,
+    &hs_method_a1fb353e,
     &hs_method_4a2603d2,
     &hs_method_d673d368,
     &hs_method_bcf074a8,
@@ -117837,8 +121093,12 @@ const HosihikariBindingTableV1 kTable{
     &hs_method_e79e5810,
     &hs_method_f690d2bf,
     &hs_method_e39fae66,
+    &hs_method_dc551b48,
     &hs_method_b6199d46,
+    &hs_method_8f81b22b,
     &hs_method_bb4a1b90,
+    &hs_method_ea6c86c5,
+    &hs_method_f4f39e19,
     &hs_method_f60edb6e,
     &hs_method_25e195a8,
     &hs_method_9e396bf9,
@@ -117846,30 +121106,56 @@ const HosihikariBindingTableV1 kTable{
     &hs_method_cc6e023c,
     &hs_method_01bd02d7,
     &hs_method_076d4454,
+    &hs_method_87376fb7,
+    &hs_method_a5aff3c1,
+    &hs_method_68284302,
+    &hs_method_f367535c,
     &hs_method_95c533df,
     &hs_method_7836cf80,
+    &hs_method_16ef0dd9,
     &hs_method_abfc59af,
+    &hs_method_604b493c,
     &hs_method_bd4f8dd4,
     &hs_method_077be9f4,
     &hs_method_a31f176a,
+    &hs_method_b6ff5875,
     &hs_method_4d6a9438,
+    &hs_method_0595bb90,
+    &hs_method_54bd1634,
+    &hs_method_b42910eb,
+    &hs_method_3133656c,
+    &hs_method_5f381a88,
+    &hs_method_198365ad,
     &hs_method_e8f1f4c4,
+    &hs_method_163f64aa,
     &hs_method_90d119de,
     &hs_method_1654f15c,
     &hs_method_260020ca,
+    &hs_method_22c863a9,
+    &hs_method_68d9b5b1,
     &hs_method_9d997108,
     &hs_method_d530c3cd,
     &hs_method_97c4c2d0,
     &hs_method_cb3c3feb,
+    &hs_method_2189b85d,
     &hs_method_46768dee,
+    &hs_method_db085a82,
+    &hs_method_9e17c933,
     &hs_method_fe81f83c,
+    &hs_method_b61d6a74,
+    &hs_method_617f4a11,
     &hs_method_568a2266,
     &hs_method_d7c65a1a,
     &hs_method_4bbc2491,
+    &hs_method_2bdbcd32,
     &hs_method_dc5d83d3,
     &hs_method_d2099e0e,
+    &hs_method_fe9b443d,
     &hs_method_26018ab4,
     &hs_method_b8c51d20,
+    &hs_method_9122bb9c,
+    &hs_method_ffc9041a,
+    &hs_method_53c2e8a3,
     &hs_method_e659ea33,
     &hs_get_ace3a67b,
     &hs_set_ace3a67b,
@@ -117906,6 +121192,7 @@ const HosihikariBindingTableV1 kTable{
     &hs_set_48916582,
     &hs_get_7cc793c2,
     &hs_set_7cc793c2,
+    &hs_method_2d51b3ec,
     &hs_get_af374993,
     &hs_get_36737c84,
     &hs_get_a5c37171,
@@ -118058,6 +121345,11 @@ const HosihikariBindingTableV1 kTable{
     &hs_method_71b6a8ac,
     &hs_method_635bd01f,
     &hs_method_913e1726,
+    &hs_method_a3852080,
+    &hs_method_9c8f0351,
+    &hs_method_fb6946ca,
+    &hs_method_12c1fd9f,
+    &hs_method_ca7d4f16,
     &hs_method_7f3e29ad,
     &hs_method_585698d4,
     &hs_method_7b7a5ab1,
@@ -118074,13 +121366,19 @@ const HosihikariBindingTableV1 kTable{
     &hs_method_a18cf773,
     &hs_method_49afa244,
     &hs_method_f64681e6,
+    &hs_method_7c220dd7,
     &hs_method_1450e0fd,
+    &hs_method_f138c536,
     &hs_method_1e2c389b,
     &hs_method_96c03dea,
+    &hs_method_de94d858,
+    &hs_method_f987457c,
     &hs_method_b213ef98,
+    &hs_method_7f80c710,
     &hs_method_b802effc,
     &hs_method_39ef6f49,
     &hs_method_57e10e9f,
+    &hs_method_8ccfb1dd,
     &hs_method_4dda20dd,
     &hs_method_9ea3a485,
     &hs_method_d710a814,
@@ -118095,8 +121393,13 @@ const HosihikariBindingTableV1 kTable{
     &hs_method_d59a3a71,
     &hs_method_c735d9a5,
     &hs_method_036fab74,
+    &hs_method_faa1e63b,
+    &hs_method_b63c2ce4,
     &hs_method_2ff076a9,
     &hs_method_e6500008,
+    &hs_method_33ae427e,
+    &hs_method_eceee545,
+    &hs_method_a4ce9c8e,
     &hs_method_b57742d1,
     &hs_method_444b2ad4,
     &hs_method_5ae96420,
@@ -118106,9 +121409,12 @@ const HosihikariBindingTableV1 kTable{
     &hs_method_73ecb26e,
     &hs_method_f19655bd,
     &hs_method_805b2e88,
+    &hs_method_d119327b,
     &hs_method_78c7f54a,
     &hs_method_02a0c991,
     &hs_method_70ec6502,
+    &hs_method_613788f8,
+    &hs_method_67358d94,
     &hs_method_d99860cc,
     &hs_method_c9f098ab,
     &hs_method_3328bba4,
@@ -118122,7 +121428,10 @@ const HosihikariBindingTableV1 kTable{
     &hs_method_2ba928c6,
     &hs_method_3e21957d,
     &hs_method_e407a0d2,
+    &hs_method_46e75d93,
     &hs_method_dedc3a0b,
+    &hs_method_4e62be90,
+    &hs_method_d2189a0a,
     &hs_method_1de3b44e,
     &hs_method_3c9e7cff,
     &hs_method_5a6884d9,
@@ -118141,15 +121450,20 @@ const HosihikariBindingTableV1 kTable{
     &hs_method_7fb79c3b,
     &hs_method_25a46cea,
     &hs_method_d59d0830,
+    &hs_method_31825bf1,
     &hs_method_de583baf,
     &hs_method_aa578abd,
     &hs_method_16365e70,
     &hs_method_daf99df2,
+    &hs_method_fff52845,
     &hs_method_61647b5d,
+    &hs_method_86d0066f,
+    &hs_method_6fde9d6f,
     &hs_method_26493ffb,
     &hs_method_736e90b5,
     &hs_method_c1bfb4bc,
     &hs_method_0ab1f757,
+    &hs_method_2dc2f555,
     &hs_method_0277e41e,
     &hs_method_0838c0c4,
     &hs_method_64c4849a,
@@ -118330,9 +121644,11 @@ const HosihikariBindingTableV1 kTable{
     &hs_method_9676b029,
     &hs_method_2ca239c3,
     &hs_method_94db43e4,
+    &hs_method_8e438f79,
     &hs_method_72b5ce6e,
     &hs_method_f759225c,
     &hs_method_b6caf04f,
+    &hs_method_19c9065f,
     &hs_method_e946bb94,
     &hs_method_672dd819,
     &hs_method_22309f89,
@@ -118345,24 +121661,42 @@ const HosihikariBindingTableV1 kTable{
     &hs_method_3183392e,
     &hs_method_4c2473f3,
     &hs_method_a92b96a1,
+    &hs_method_8ea8d533,
+    &hs_method_14fcdea5,
+    &hs_method_feaecf66,
+    &hs_method_336df3c2,
     &hs_method_613597db,
     &hs_method_39810077,
+    &hs_method_37485397,
     &hs_method_bc9c024e,
+    &hs_method_a7edecc4,
+    &hs_method_28337086,
     &hs_method_d4610334,
+    &hs_method_ef6e695b,
     &hs_method_08ae02ad,
     &hs_method_ac0d4ee1,
     &hs_method_9c44928b,
     &hs_method_b16f887d,
+    &hs_method_c96cfb92,
+    &hs_method_9dc1cb2f,
     &hs_method_b812e18c,
     &hs_method_668b2ce5,
     &hs_method_cd2ec86d,
+    &hs_method_d385534b,
+    &hs_method_fa037c17,
+    &hs_method_27ae425f,
     &hs_method_e644826d,
     &hs_method_6a6d8fa0,
     &hs_method_1cccbf31,
+    &hs_method_29c5f9fc,
     &hs_method_07f7f2c7,
+    &hs_method_47aace31,
     &hs_method_5fe03aaf,
     &hs_method_4362f7bb,
     &hs_method_680284db,
+    &hs_method_488c8c43,
+    &hs_method_47b8b779,
+    &hs_method_922ec3bc,
     &hs_method_a418fb3f,
     &hs_destroy_fa249692,
     &hs_get_6601ce84,
@@ -118462,6 +121796,7 @@ const HosihikariBindingTableV1 kTable{
     &hs_method_3429c22b,
     &hs_method_e6912a51,
     &hs_method_c5857cf0,
+    &hs_method_dc045485,
     &hs_method_9202a0ef,
     &hs_method_f986f792,
     &hs_method_63d61061,
@@ -118472,17 +121807,24 @@ const HosihikariBindingTableV1 kTable{
     &hs_method_6ac48c9d,
     &hs_method_e1c6c723,
     &hs_method_b2adf0e8,
+    &hs_method_4ef14b77,
     &hs_method_5190dd40,
     &hs_method_7acc11da,
     &hs_method_81db4567,
+    &hs_method_f668f84f,
+    &hs_method_6312eb97,
     &hs_method_9450b0c5,
     &hs_method_5a4810e7,
     &hs_method_37fcb727,
+    &hs_method_60b51daf,
     &hs_method_d7098788,
     &hs_method_58257d5a,
+    &hs_method_a4515ded,
     &hs_method_ed355b65,
+    &hs_method_b17af3a8,
     &hs_method_109bb28a,
     &hs_method_6db1271e,
+    &hs_method_1953cd75,
     &hs_method_a913520e,
     &hs_method_60c7c97c,
     &hs_method_870845ee,
@@ -118541,15 +121883,20 @@ const HosihikariBindingTableV1 kTable{
     &hs_method_a60e612a,
     &hs_method_f297c3ad,
     &hs_method_1f3e9ff2,
+    &hs_method_78b95103,
     &hs_method_4a8c2e0d,
     &hs_method_06a89404,
     &hs_method_7c11b30f,
+    &hs_method_270036c2,
     &hs_method_332ccdbc,
     &hs_method_e8623e64,
     &hs_method_6f5a5929,
     &hs_method_467a34cd,
     &hs_method_025ac4de,
+    &hs_method_0a060cbf,
+    &hs_method_bbc78207,
     &hs_method_49f40201,
+    &hs_method_7356e84a,
     &hs_method_c14f8a94,
     &hs_method_dd424b57,
     &hs_method_4c7e49a2,
@@ -124253,6 +127600,12 @@ const HosihikariBindingTableV1 kTable{
     &hs_method_3782fb1b,
     &hs_destroy_7a71c0d3,
     &hs_method_a5648673,
+    &hs_variant_c65c8da8_create_0,
+    &hs_variant_c65c8da8_create_1,
+    &hs_variant_c65c8da8_destroy,
+    &hs_variant_c65c8da8_get_0,
+    &hs_variant_c65c8da8_get_1,
+    &hs_variant_c65c8da8_index,
     &hs_variant_361b5093_create_0,
     &hs_variant_361b5093_create_1,
     &hs_variant_361b5093_create_2,
