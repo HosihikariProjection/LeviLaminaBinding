@@ -6,7 +6,10 @@ param(
     [string]$Output = "artifacts/regenerated",
     [string]$AbiRoot = "",
     # The check relinks, which is slow; a surface that is knowingly mid-change can skip it.
-    [switch]$SkipUnexportedCheck
+    [switch]$SkipUnexportedCheck,
+    # Raise the regression floor to the surface just generated. Deliberate, not automatic:
+    # the floor is what a later drop is measured against.
+    [switch]$UpdateBaseline
 )
 if ([string]::IsNullOrWhiteSpace($LeviLaminaRoot)) {
     $LeviLaminaRoot = Join-Path $PSScriptRoot "..\..\Third\LeviLamina"
@@ -118,10 +121,31 @@ $HashLines = foreach ($File in $HashFiles | Sort-Object FullName) {
     (New-Object System.Text.UTF8Encoding($false)))
 
 $Baseline = Get-Content (Join-Path $CoverageTarget "baseline.json") -Raw | ConvertFrom-Json
-if ($Summary.declarations.bound -lt $Baseline.declarationsBound -or
-    $Summary.members.bound -lt $Baseline.membersBound -or
-    $Functions -lt $Baseline.functions) {
-    Write-Warning "Generated coverage is below coverage/baseline.json; review the change before updating the baseline."
+if ($UpdateBaseline) {
+    $Baseline = [ordered]@{
+        irVersion         = $Summary.irVersion
+        configuration     = $Summary.configurations | Select-Object -First 1
+        declarationsBound = $Summary.declarations.bound
+        membersBound      = $Summary.members.bound
+        functions         = $Functions
+    }
+    [System.IO.File]::WriteAllText(
+        (Join-Path $CoverageTarget "baseline.json"),
+        ($Baseline | ConvertTo-Json) + [Environment]::NewLine,
+        (New-Object System.Text.UTF8Encoding($false)))
+    Write-Output "Baseline raised to $Functions functions, $($Summary.declarations.bound) declarations, $($Summary.members.bound) members at IR $($Summary.irVersion)."
+}
+else {
+    if ($Baseline.irVersion -ne $Summary.irVersion) {
+        # The counts are not comparable across an IR format change, so a floor from another
+        # version measures the wrong thing — say so rather than let it look like a guard.
+        Write-Warning "baseline.json is from IR $($Baseline.irVersion), this run is $($Summary.irVersion); re-run with -UpdateBaseline to restore the floor."
+    }
+    if ($Summary.declarations.bound -lt $Baseline.declarationsBound -or
+        $Summary.members.bound -lt $Baseline.membersBound -or
+        $Functions -lt $Baseline.functions) {
+        Write-Warning "Generated coverage is below coverage/baseline.json; review the change before updating the baseline."
+    }
 }
 
 Write-Output "Regenerated: $Functions functions, $($Summary.declarations.bound) bound declarations, $($Summary.members.bound) bound members."
