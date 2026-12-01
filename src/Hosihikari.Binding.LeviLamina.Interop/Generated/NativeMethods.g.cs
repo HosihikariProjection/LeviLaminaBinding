@@ -658,7 +658,6 @@ public static unsafe class NativeMethods
         public delegate* unmanaged[Cdecl]<void*> hs_create_35a72701;
         public delegate* unmanaged[Cdecl]<int, void*> hs_create_470d908a;
         public delegate* unmanaged[Cdecl]<void*, void*> hs_create_cabc8719;
-        public delegate* unmanaged[Cdecl]<void*, byte*, nuint, int, void**, nuint, void> hs_method_63063a45;
         public delegate* unmanaged[Cdecl]<void*, byte*, nuint, void**, nuint, void> hs_method_c595fcc8;
         public delegate* unmanaged[Cdecl]<void*, void*> hs_get_d9470435;
         public delegate* unmanaged[Cdecl]<void*, byte> hs_get_41f5a5a1;
@@ -670,6 +669,16 @@ public static unsafe class NativeMethods
         public delegate* unmanaged[Cdecl]<void*, int, void> hs_set_7cc793c2;
         public delegate* unmanaged[Cdecl]<void*, void*, void*> hs_method_8d23e2dd;
         public delegate* unmanaged[Cdecl]<void*, byte*, nuint, void**, nuint, void> hs_method_c9d0e73c;
+        public delegate* unmanaged[Cdecl]<void*, void> hs_destroy_fa170987;
+        public delegate* unmanaged[Cdecl]<void*, void*, void*> hs_method_ca214821;
+        public delegate* unmanaged[Cdecl]<void*> hs_create_e0eb725a;
+        public delegate* unmanaged[Cdecl]<int, byte*, nuint, global::Hosihikari.Binding.Abi.StringView*, nuint, void*> hs_create_aeadd198;
+        public delegate* unmanaged[Cdecl]<void*, void*> hs_create_e8f3e5a4;
+        public delegate* unmanaged[Cdecl]<void*, global::Hosihikari.Binding.Abi.StringView> hs_get_abf967c5;
+        public delegate* unmanaged[Cdecl]<void*, void*> hs_get_dd24aef6;
+        public delegate* unmanaged[Cdecl]<void*, int> hs_get_d8e170f3;
+        public delegate* unmanaged[Cdecl]<void*, int, void> hs_set_d8e170f3;
+        public delegate* unmanaged[Cdecl]<void*, void*, void*> hs_method_3dfaa69d;
         public delegate* unmanaged[Cdecl]<void*, void> hs_destroy_cabeef52;
         public delegate* unmanaged[Cdecl]<void*, void> hs_method_75ae53a2;
         public delegate* unmanaged[Cdecl]<void*, int> hs_get_fdb8c0bf;
