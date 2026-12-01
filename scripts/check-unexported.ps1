@@ -103,7 +103,7 @@ $Covered = '^(public|private|protected)?:?.*\b(Actor|Player|ServerPlayer|Express
 
 $OnSurface = $Undefined | Where-Object { $_ -match $Covered }
 $InList = @{}
-foreach ($line in Get-Content $ListPath) {
+foreach ($line in Get-Content -LiteralPath $ListPath -Encoding UTF8) {
     $columns = $line -split "`t"
     if ($columns.Count -lt 2) { continue }
     $InList[$columns[1]] = $columns[0]
@@ -169,7 +169,7 @@ if (-not $Update) {
     exit 0
 }
 
-$Header = Get-Content $ListPath | Where-Object { $_ -match '^#' -or $_ -eq "" }
+$Header = Get-Content -LiteralPath $ListPath -Encoding UTF8 | Where-Object { $_ -match '^#' -or $_ -eq "" }
 if ($CarrierCommit -and $CarrierCommit -ne $RecordedCarrier) {
     $Header = @(
         $Header | ForEach-Object {
@@ -207,7 +207,7 @@ $Body.GetEnumerator() |
     ForEach-Object { "$($_.Value)`t$($_.Key)" } |
     Set-Content -Path $ListPath -Encoding utf8
 $Header | Set-Content -Path $ListPath -Encoding utf8
-Get-Content $ListPath | Out-Null
+Get-Content -LiteralPath $ListPath -Encoding UTF8 | Out-Null
 
 $Sorted = @($Header) + @($Body.GetEnumerator() | Sort-Object { $_.Value }, { $_.Key } | ForEach-Object { "$($_.Value)`t$($_.Key)" })
 [System.IO.File]::WriteAllLines($ListPath, $Sorted, (New-Object System.Text.UTF8Encoding($false)))
