@@ -45,9 +45,9 @@ public sealed unsafe partial class Cancellable_ll__event__PlayerRightClickEvent_
         NativeMethods.TablePtr->C0.hs_method_9bdf5e98((void*)__hosihikari_shim_handle);
     }
 
-    public void deserialize(nint nbt)
+    public void deserialize(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag nbt)
     {
-        NativeMethods.TablePtr->C0.hs_method_a62fbf34((void*)__hosihikari_shim_handle, (void*)nbt);
+        NativeMethods.TablePtr->C0.hs_method_a62fbf34((void*)__hosihikari_shim_handle, (void*)nbt.Handle);
     }
 
     public bool isCancelled()
@@ -55,9 +55,9 @@ public sealed unsafe partial class Cancellable_ll__event__PlayerRightClickEvent_
         return NativeMethods.TablePtr->C0.hs_method_10ebe3d8((void*)__hosihikari_shim_handle) != 0;
     }
 
-    public void serialize(nint nbt)
+    public void serialize(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag nbt)
     {
-        NativeMethods.TablePtr->C0.hs_method_5b8ab5b6((void*)__hosihikari_shim_handle, (void*)nbt);
+        NativeMethods.TablePtr->C0.hs_method_5b8ab5b6((void*)__hosihikari_shim_handle, (void*)nbt.Handle);
     }
 
     public void setCancelled(bool cancelled)

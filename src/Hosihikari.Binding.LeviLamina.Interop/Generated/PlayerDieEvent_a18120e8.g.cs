@@ -52,9 +52,9 @@ public sealed unsafe partial class PlayerDieEvent : global::System.IDisposable
         return new PlayerDieEvent((nint)handle);
     }
 
-    public void serialize(nint arg0)
+    public void serialize(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag arg0)
     {
-        NativeMethods.TablePtr->C0.hs_method_87387cf1((void*)__hosihikari_shim_handle, (void*)arg0);
+        NativeMethods.TablePtr->C0.hs_method_87387cf1((void*)__hosihikari_shim_handle, (void*)arg0.Handle);
     }
 
     public global::Hosihikari.Binding.LeviLamina.Interop.ActorDamageSource? source()

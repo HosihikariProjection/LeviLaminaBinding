@@ -52,9 +52,9 @@ public sealed unsafe partial class ServerStoppingEvent : global::System.IDisposa
         return new ServerStoppingEvent((nint)handle);
     }
 
-    public void serialize(nint arg0)
+    public void serialize(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag arg0)
     {
-        NativeMethods.TablePtr->C0.hs_method_c366a36e((void*)__hosihikari_shim_handle, (void*)arg0);
+        NativeMethods.TablePtr->C0.hs_method_c366a36e((void*)__hosihikari_shim_handle, (void*)arg0.Handle);
     }
 
     public nint? server()

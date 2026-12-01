@@ -52,9 +52,9 @@ public sealed unsafe partial class PlayerChangePermEvent : global::System.IDispo
         return new PlayerChangePermEvent((nint)handle);
     }
 
-    public void deserialize(nint arg0)
+    public void deserialize(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag arg0)
     {
-        NativeMethods.TablePtr->C0.hs_method_e1588088((void*)__hosihikari_shim_handle, (void*)arg0);
+        NativeMethods.TablePtr->C0.hs_method_e1588088((void*)__hosihikari_shim_handle, (void*)arg0.Handle);
     }
 
     public nint? newPerm()
@@ -68,9 +68,9 @@ public sealed unsafe partial class PlayerChangePermEvent : global::System.IDispo
         return (nint)__hs_handle;
     }
 
-    public void serialize(nint arg0)
+    public void serialize(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag arg0)
     {
-        NativeMethods.TablePtr->C0.hs_method_214f7cb8((void*)__hosihikari_shim_handle, (void*)arg0);
+        NativeMethods.TablePtr->C0.hs_method_214f7cb8((void*)__hosihikari_shim_handle, (void*)arg0.Handle);
     }
 
     public global::Hosihikari.Binding.LeviLamina.Interop.ll.@event.ActorEvent? AsActorEvent()

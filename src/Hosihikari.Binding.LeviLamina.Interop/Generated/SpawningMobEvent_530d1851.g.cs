@@ -52,9 +52,9 @@ public sealed unsafe partial class SpawningMobEvent : global::System.IDisposable
         return new SpawningMobEvent((nint)handle);
     }
 
-    public void deserialize(nint arg0)
+    public void deserialize(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag arg0)
     {
-        NativeMethods.TablePtr->C0.hs_method_1a7776aa((void*)__hosihikari_shim_handle, (void*)arg0);
+        NativeMethods.TablePtr->C0.hs_method_1a7776aa((void*)__hosihikari_shim_handle, (void*)arg0.Handle);
     }
 
     public nint? fromSpawner()

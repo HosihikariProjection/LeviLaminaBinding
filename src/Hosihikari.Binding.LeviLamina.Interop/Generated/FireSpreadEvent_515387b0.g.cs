@@ -63,9 +63,9 @@ public sealed unsafe partial class FireSpreadEvent : global::System.IDisposable
         return new global::Hosihikari.Binding.LeviLamina.Interop.BlockPos((nint)__hs_handle, false);
     }
 
-    public void serialize(nint arg0)
+    public void serialize(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag arg0)
     {
-        NativeMethods.TablePtr->C0.hs_method_15ee8151((void*)__hosihikari_shim_handle, (void*)arg0);
+        NativeMethods.TablePtr->C0.hs_method_15ee8151((void*)__hosihikari_shim_handle, (void*)arg0.Handle);
     }
 
     public global::Hosihikari.Binding.LeviLamina.Interop.ll.@event.Cancellable_ll__event__WorldEvent_? AsCancellable_ll__event__WorldEvent_()

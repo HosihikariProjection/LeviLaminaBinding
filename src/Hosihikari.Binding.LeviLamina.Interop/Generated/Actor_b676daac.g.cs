@@ -69,9 +69,9 @@ public sealed unsafe partial class Actor
         return NativeMethods.TablePtr->C0.hs_method_d2f63c2a((void*)__hosihikari_shim_handle, (void*)item) != 0;
     }
 
-    public void _addAdditionalSaveData(nint tag)
+    public void _addAdditionalSaveData(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag tag)
     {
-        NativeMethods.TablePtr->C0.hs_method_3f571f19((void*)__hosihikari_shim_handle, (void*)tag);
+        NativeMethods.TablePtr->C0.hs_method_3f571f19((void*)__hosihikari_shim_handle, (void*)tag.Handle);
     }
 
     public void _addPassenger(global::Hosihikari.Binding.LeviLamina.Interop.Actor passenger)
@@ -608,9 +608,9 @@ public sealed unsafe partial class Actor
         NativeMethods.TablePtr->C0.hs_method_90338e4e((void*)__hosihikari_shim_handle, (void*)delta.Handle);
     }
 
-    public bool _load(nint tag, nint dataLoadHelper)
+    public bool _load(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag tag, nint dataLoadHelper)
     {
-        return NativeMethods.TablePtr->C0.hs_method_621d0e7a((void*)__hosihikari_shim_handle, (void*)tag, (void*)dataLoadHelper) != 0;
+        return NativeMethods.TablePtr->C0.hs_method_621d0e7a((void*)__hosihikari_shim_handle, (void*)tag.Handle, (void*)dataLoadHelper) != 0;
     }
 
     public void _normalTick()
@@ -689,9 +689,9 @@ public sealed unsafe partial class Actor
         return new global::Hosihikari.Binding.LeviLamina.Interop.HashedString((nint)__hs_handle, false);
     }
 
-    public void _readAdditionalSaveData(nint tag, nint dataLoadHelper)
+    public void _readAdditionalSaveData(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag tag, nint dataLoadHelper)
     {
-        NativeMethods.TablePtr->C0.hs_method_8bc10e53((void*)__hosihikari_shim_handle, (void*)tag, (void*)dataLoadHelper);
+        NativeMethods.TablePtr->C0.hs_method_8bc10e53((void*)__hosihikari_shim_handle, (void*)tag.Handle, (void*)dataLoadHelper);
     }
 
     public void _reloadComponents(byte arg0, nint arg1)
@@ -942,9 +942,9 @@ public sealed unsafe partial class Actor
         return NativeMethods.TablePtr->C0.hs_method_cbf6034f((void*)__hosihikari_shim_handle, (void*)item) != 0;
     }
 
-    public void addAdditionalSaveData(nint tag)
+    public void addAdditionalSaveData(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag tag)
     {
-        NativeMethods.TablePtr->C0.hs_method_37406623((void*)__hosihikari_shim_handle, (void*)tag);
+        NativeMethods.TablePtr->C0.hs_method_37406623((void*)__hosihikari_shim_handle, (void*)tag.Handle);
     }
 
     public void addEffect(nint effect)
@@ -2650,9 +2650,9 @@ public sealed unsafe partial class Actor
     public void lerpTo(nint pos, nint rot, int steps) =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
-    public bool load(nint tag, nint dataLoadHelper)
+    public bool load(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag tag, nint dataLoadHelper)
     {
-        return NativeMethods.TablePtr->C0.hs_method_32e6c40c((void*)__hosihikari_shim_handle, (void*)tag, (void*)dataLoadHelper) != 0;
+        return NativeMethods.TablePtr->C0.hs_method_32e6c40c((void*)__hosihikari_shim_handle, (void*)tag.Handle, (void*)dataLoadHelper) != 0;
     }
 
     [global::System.Obsolete("BindingShim cannot project this member: vector parameter type 'ActorLink' is not supported.", false)]
@@ -3344,9 +3344,9 @@ public sealed unsafe partial class Actor
         return new global::Hosihikari.Binding.LeviLamina.Interop.HashedString((nint)__hs_handle, false);
     }
 
-    public void readAdditionalSaveData(nint tag, nint dataLoadHelper)
+    public void readAdditionalSaveData(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag tag, nint dataLoadHelper)
     {
-        NativeMethods.TablePtr->C0.hs_method_25e195a8((void*)__hosihikari_shim_handle, (void*)tag, (void*)dataLoadHelper);
+        NativeMethods.TablePtr->C0.hs_method_25e195a8((void*)__hosihikari_shim_handle, (void*)tag.Handle, (void*)dataLoadHelper);
     }
 
     public void refresh()
@@ -3422,9 +3422,9 @@ public sealed unsafe partial class Actor
         NativeMethods.TablePtr->C0.hs_method_7836cf80((void*)__hosihikari_shim_handle, resetRule);
     }
 
-    public bool save(nint entityTag)
+    public bool save(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag entityTag)
     {
-        return NativeMethods.TablePtr->C0.hs_method_16ef0dd9((void*)__hosihikari_shim_handle, (void*)entityTag) != 0;
+        return NativeMethods.TablePtr->C0.hs_method_16ef0dd9((void*)__hosihikari_shim_handle, (void*)entityTag.Handle) != 0;
     }
 
     public void sendMotionPacketIfNeeded()

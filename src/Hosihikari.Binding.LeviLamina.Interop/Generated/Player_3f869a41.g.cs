@@ -75,9 +75,9 @@ public sealed unsafe partial class Player
         return NativeMethods.TablePtr->C0.hs_method_e8a2da11((void*)__hosihikari_shim_handle, (void*)item) != 0;
     }
 
-    public void _addAdditionalSaveData(nint entityTag)
+    public void _addAdditionalSaveData(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag entityTag)
     {
-        NativeMethods.TablePtr->C0.hs_method_02fd88b6((void*)__hosihikari_shim_handle, (void*)entityTag);
+        NativeMethods.TablePtr->C0.hs_method_02fd88b6((void*)__hosihikari_shim_handle, (void*)entityTag.Handle);
     }
 
     [global::System.Obsolete("BindingShim cannot project this member: vector parameter type 'ChunkPos' is not supported.", false)]
@@ -866,9 +866,9 @@ public sealed unsafe partial class Player
         NativeMethods.TablePtr->C0.hs_method_c6dc4041((void*)__hosihikari_shim_handle, (void*)mainChunkSource);
     }
 
-    public void _readAdditionalSaveData(nint tag, nint dataLoadHelper)
+    public void _readAdditionalSaveData(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag tag, nint dataLoadHelper)
     {
-        NativeMethods.TablePtr->C0.hs_method_aece1b38((void*)__hosihikari_shim_handle, (void*)tag, (void*)dataLoadHelper);
+        NativeMethods.TablePtr->C0.hs_method_aece1b38((void*)__hosihikari_shim_handle, (void*)tag.Handle, (void*)dataLoadHelper);
     }
 
     public void _reloadHardcoded(byte method, nint @params)
@@ -1156,9 +1156,9 @@ public sealed unsafe partial class Player
         return NativeMethods.TablePtr->C0.hs_method_b16a7cb6((void*)__hosihikari_shim_handle, (void*)item) != 0;
     }
 
-    public void addAdditionalSaveData(nint entityTag)
+    public void addAdditionalSaveData(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag entityTag)
     {
-        NativeMethods.TablePtr->C0.hs_method_6164db73((void*)__hosihikari_shim_handle, (void*)entityTag);
+        NativeMethods.TablePtr->C0.hs_method_6164db73((void*)__hosihikari_shim_handle, (void*)entityTag.Handle);
     }
 
     public bool addAndRefresh(nint item)
@@ -1322,9 +1322,10 @@ public sealed unsafe partial class Player
         NativeMethods.TablePtr->C0.hs_method_d710a814((void*)__hosihikari_shim_handle);
     }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
-    public void destroyEditorPlayer() =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+    public void destroyEditorPlayer()
+    {
+        NativeMethods.TablePtr->C0.hs_method_1746ec3d((void*)__hosihikari_shim_handle);
+    }
 
     public void destroyRegion()
     {
@@ -1604,9 +1605,10 @@ public sealed unsafe partial class Player
         NativeMethods.TablePtr->C0.hs_method_33ae427e((void*)__hosihikari_shim_handle, (void*)fromDimension.Handle, (void*)toDimension.Handle);
     }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
-    public void frameUpdate(nint frameUpdateContextBase) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+    public void frameUpdate(nint frameUpdateContextBase)
+    {
+        NativeMethods.TablePtr->C0.hs_method_68b99416((void*)__hosihikari_shim_handle, (void*)frameUpdateContextBase);
+    }
 
     public nint? getAbilities_eceee545()
     {
@@ -1752,9 +1754,9 @@ public sealed unsafe partial class Player
         return NativeMethods.TablePtr->C0.hs_method_d119327b((void*)__hosihikari_shim_handle, (void*)block);
     }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
+    [global::System.Obsolete("BindingShim cannot project this member: by-value return type 'Bedrock::NonOwnerPointer<Editor::IEditorPlayer>' is not a known bindable declaration.", false)]
     public nint getEditorPlayer() =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: by-value return type 'Bedrock::NonOwnerPointer<Editor::IEditorPlayer>' is not a known bindable declaration.");
 
     public nint? getEnderChestContainer()
     {
@@ -1961,9 +1963,16 @@ public sealed unsafe partial class Player
         return global::System.Text.Encoding.UTF8.GetString(__hs_view.Data, checked((int)__hs_view.Size));
     }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
-    public nint getPlayerEventCoordinator() =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+    public nint? getPlayerEventCoordinator()
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_method_4c5adb75((void*)__hosihikari_shim_handle);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return (nint)__hs_handle;
+    }
 
     public int getPlayerGameType()
     {
@@ -2151,9 +2160,10 @@ public sealed unsafe partial class Player
         return NativeMethods.TablePtr->C0.hs_method_fff52845((void*)__hosihikari_shim_handle) != 0;
     }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
-    public bool isExternalCommunicationAllowed() =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+    public bool isExternalCommunicationAllowed()
+    {
+        return NativeMethods.TablePtr->C0.hs_method_30ff5cce((void*)__hosihikari_shim_handle) != 0;
+    }
 
     public bool isFireImmune()
     {
@@ -2225,9 +2235,10 @@ public sealed unsafe partial class Player
         return NativeMethods.TablePtr->C0.hs_method_34670299((void*)__hosihikari_shim_handle) != 0;
     }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
-    public bool isTeacher() =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+    public bool isTeacher()
+    {
+        return NativeMethods.TablePtr->C0.hs_method_182beb44((void*)__hosihikari_shim_handle) != 0;
+    }
 
     // The native field type is not projected; this is the address of the field storage.
     public nint mBlastFurnaceOptions_Address
@@ -3003,14 +3014,15 @@ public sealed unsafe partial class Player
         NativeMethods.TablePtr->C0.hs_method_2ca239c3((void*)__hosihikari_shim_handle, (void*)mainChunkSource);
     }
 
-    public void readAdditionalSaveData(nint tag, nint dataLoadHelper)
+    public void readAdditionalSaveData(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag tag, nint dataLoadHelper)
     {
-        NativeMethods.TablePtr->C0.hs_method_94db43e4((void*)__hosihikari_shim_handle, (void*)tag, (void*)dataLoadHelper);
+        NativeMethods.TablePtr->C0.hs_method_94db43e4((void*)__hosihikari_shim_handle, (void*)tag.Handle, (void*)dataLoadHelper);
     }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
-    public void refreshContainer(nint menu) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+    public void refreshContainer(nint menu)
+    {
+        NativeMethods.TablePtr->C0.hs_method_b6a2eb29((void*)__hosihikari_shim_handle, (void*)menu);
+    }
 
     public void releaseUsingItem()
     {
@@ -3052,9 +3064,9 @@ public sealed unsafe partial class Player
         NativeMethods.TablePtr->C0.hs_method_22309f89((void*)__hosihikari_shim_handle);
     }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
+    [global::System.Obsolete("BindingShim cannot project this member: unique_ptr parameter pointee 'ComplexInventoryTransaction' has no generated wrapper.", false)]
     public void sendComplexInventoryTransaction(nint transaction) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: unique_ptr parameter pointee 'ComplexInventoryTransaction' has no generated wrapper.");
 
     [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
     public void sendEventPacket(nint packet) =>
@@ -3065,9 +3077,10 @@ public sealed unsafe partial class Player
         NativeMethods.TablePtr->C0.hs_method_8421f4d2((void*)__hosihikari_shim_handle, shouldSelectSlot);
     }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
-    public void sendInventoryTransaction(nint transaction) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+    public void sendInventoryTransaction(nint transaction)
+    {
+        NativeMethods.TablePtr->C0.hs_method_ff349ec7((void*)__hosihikari_shim_handle, (void*)transaction);
+    }
 
     public void sendMessage(string msg)
     {
@@ -3151,9 +3164,10 @@ public sealed unsafe partial class Player
         NativeMethods.TablePtr->C0.hs_method_14fcdea5((void*)__hosihikari_shim_handle, permissions);
     }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
-    public void setContainerData(nint menu, int id, int value) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+    public void setContainerData(nint menu, int id, int value)
+    {
+        NativeMethods.TablePtr->C0.hs_method_b68e40c7((void*)__hosihikari_shim_handle, (void*)menu, id, value);
+    }
 
     public void setContainerManagerModel(global::Hosihikari.Binding.Abi.SharedHandle? manager)
     {
@@ -3249,9 +3263,10 @@ public sealed unsafe partial class Player
         return NativeMethods.TablePtr->C0.hs_method_b16f887d((void*)__hosihikari_shim_handle) != 0;
     }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
-    public void slotChanged(nint menu, nint container, int slot, nint oldItem, nint newItem, bool isResultSlot) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+    public void slotChanged(nint menu, nint container, int slot, nint oldItem, nint newItem, bool isResultSlot)
+    {
+        NativeMethods.TablePtr->C0.hs_method_7c692b88((void*)__hosihikari_shim_handle, (void*)menu, (void*)container, slot, (void*)oldItem, (void*)newItem, isResultSlot);
+    }
 
     public void startGliding()
     {

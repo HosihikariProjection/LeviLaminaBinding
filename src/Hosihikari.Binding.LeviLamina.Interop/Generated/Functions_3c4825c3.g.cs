@@ -6,9 +6,9 @@ namespace Hosihikari.Binding.LeviLamina.Interop.ll.@event;
 
 public static unsafe partial class Functions
 {
-    public static bool isEventSerializedObj_3ec798b4(nint tag)
+    public static bool isEventSerializedObj_3ec798b4(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag tag)
     {
-        return NativeMethods.TablePtr->C0.hs_function_3ec798b4((void*)tag) != 0;
+        return NativeMethods.TablePtr->C0.hs_function_3ec798b4((void*)tag.Handle) != 0;
     }
 
     public static bool isEventSerializedObj_ec91eaf2(nint tag)

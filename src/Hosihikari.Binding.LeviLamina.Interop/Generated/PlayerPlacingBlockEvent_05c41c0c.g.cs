@@ -63,9 +63,9 @@ public sealed unsafe partial class PlayerPlacingBlockEvent : global::System.IDis
         return (nint)__hs_handle;
     }
 
-    public void serialize(nint arg0)
+    public void serialize(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag arg0)
     {
-        NativeMethods.TablePtr->C0.hs_method_4f669ef3((void*)__hosihikari_shim_handle, (void*)arg0);
+        NativeMethods.TablePtr->C0.hs_method_4f669ef3((void*)__hosihikari_shim_handle, (void*)arg0.Handle);
     }
 
     public global::Hosihikari.Binding.LeviLamina.Interop.ll.@event.ActorEvent? AsActorEvent()

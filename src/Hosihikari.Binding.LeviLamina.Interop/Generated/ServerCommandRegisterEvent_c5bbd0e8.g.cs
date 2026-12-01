@@ -57,9 +57,9 @@ public sealed unsafe partial class ServerCommandRegisterEvent : global::System.I
         return NativeMethods.TablePtr->C0.hs_method_b38fe1da((void*)__hosihikari_shim_handle) != 0;
     }
 
-    public void serialize(nint arg0)
+    public void serialize(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag arg0)
     {
-        NativeMethods.TablePtr->C0.hs_method_82dc3b60((void*)__hosihikari_shim_handle, (void*)arg0);
+        NativeMethods.TablePtr->C0.hs_method_82dc3b60((void*)__hosihikari_shim_handle, (void*)arg0.Handle);
     }
 
     public global::Hosihikari.Binding.LeviLamina.Interop.ll.@event.CommandRegisterEvent? AsCommandRegisterEvent()

@@ -44,9 +44,9 @@ public sealed unsafe partial class PlayerChatEvent : global::System.IDisposable
     public static PlayerChatEvent Create(nint player, nint message) =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: constructors do not accept mutable string references.");
 
-    public void deserialize(nint arg0)
+    public void deserialize(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag arg0)
     {
-        NativeMethods.TablePtr->C0.hs_method_a9a2333a((void*)__hosihikari_shim_handle, (void*)arg0);
+        NativeMethods.TablePtr->C0.hs_method_a9a2333a((void*)__hosihikari_shim_handle, (void*)arg0.Handle);
     }
 
     public string message()
@@ -55,9 +55,9 @@ public sealed unsafe partial class PlayerChatEvent : global::System.IDisposable
         return global::System.Text.Encoding.UTF8.GetString(__hs_view.Data, checked((int)__hs_view.Size));
     }
 
-    public void serialize(nint arg0)
+    public void serialize(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag arg0)
     {
-        NativeMethods.TablePtr->C0.hs_method_a9de3e73((void*)__hosihikari_shim_handle, (void*)arg0);
+        NativeMethods.TablePtr->C0.hs_method_a9de3e73((void*)__hosihikari_shim_handle, (void*)arg0.Handle);
     }
 
     public global::Hosihikari.Binding.LeviLamina.Interop.ll.@event.ActorEvent? AsActorEvent()

@@ -42,23 +42,38 @@ public sealed unsafe partial class AnyFunctionObjBase
 
     public const ulong anyFnSizeNumPtrs = 8;
 
-    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
-    public nint copy(nint to) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+    public global::Hosihikari.Binding.LeviLamina.Interop.ll.data.AnyFunctionObjBase? copy(nint to)
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_method_8e1b15f7((void*)__hosihikari_shim_handle, (void*)to);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.ll.data.AnyFunctionObjBase((nint)__hs_handle, false);
+    }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
+    [global::System.Obsolete("BindingShim cannot project this member: by-value return type 'std::any' is not a known bindable declaration.", false)]
     public nint invoke(nint arg0) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: by-value return type 'std::any' is not a known bindable declaration.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
-    public nint move(nint to) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+    public global::Hosihikari.Binding.LeviLamina.Interop.ll.data.AnyFunctionObjBase? move(nint to)
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_method_bf9cf24a((void*)__hosihikari_shim_handle, (void*)to);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.ll.data.AnyFunctionObjBase((nint)__hs_handle, false);
+    }
 
     public const ulong smallObjSize = 56;
 
-    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
-    public void tidy() =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+    public void tidy()
+    {
+        NativeMethods.TablePtr->C0.hs_method_b9e75b28((void*)__hosihikari_shim_handle);
+    }
 
     public global::Hosihikari.Binding.LeviLamina.Interop.ll.data.AnyObjBase? AsAnyObjBase()
     {

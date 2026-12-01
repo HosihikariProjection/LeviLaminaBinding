@@ -40,6 +40,28 @@ public sealed unsafe partial class CommandOutput : global::System.IDisposable
         return __hs_handle;
     }
 
+    public nint? _ctor(int type)
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_method_16cc27f4((void*)__hosihikari_shim_handle, type);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return (nint)__hs_handle;
+    }
+
+    public nint? _ctor(global::Hosihikari.Binding.LeviLamina.Interop.CommandOutput rhs)
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_method_d02077b8((void*)__hosihikari_shim_handle, (void*)rhs.Handle);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return (nint)__hs_handle;
+    }
+
     public static CommandOutput? Create()
     {
         var handle = NativeMethods.TablePtr->C0.hs_create_35a72701();
@@ -76,6 +98,80 @@ public sealed unsafe partial class CommandOutput : global::System.IDisposable
         return new CommandOutput((nint)handle);
     }
 
+    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
+    public static nint _mDataGetter(nint payload) =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+
+    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
+    public static void _mDataSetter(nint payload, nint jsonString) =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+
+    public void addMessage(string msgId, global::Hosihikari.Binding.LeviLamina.Interop.CommandOutputParameter[] @params, int type)
+    {
+        var __hs_stringByteCount0 = global::System.Text.Encoding.UTF8.GetByteCount(msgId);
+        scoped global::System.Span<byte> __hs_stringBytes0;
+        if (__hs_stringByteCount0 <= 256)
+        {
+            __hs_stringBytes0 = stackalloc byte[__hs_stringByteCount0 == 0 ? 1 : __hs_stringByteCount0];
+        }
+        else
+        {
+            __hs_stringBytes0 = new byte[__hs_stringByteCount0];
+        }
+        global::System.Text.Encoding.UTF8.GetBytes(msgId, __hs_stringBytes0);
+        var __hs_vectorItems1 = @params;
+        var __hs_vectorHandles1 = new nint[__hs_vectorItems1?.Length ?? 0];
+        for (var __hs_i1 = 0; __hs_i1 < __hs_vectorHandles1.Length; __hs_i1++)
+        {
+            __hs_vectorHandles1[__hs_i1] = __hs_vectorItems1![__hs_i1]?.Handle ?? 0;
+        }
+        fixed (nint* __hs_vectorHandleData1 = __hs_vectorHandles1)
+        {
+            var __hs_vectorData1 = (void**)__hs_vectorHandleData1;
+            fixed (byte* __hs_stringData0 = __hs_stringBytes0)
+            {
+                NativeMethods.TablePtr->C0.hs_method_63063a45((void*)__hosihikari_shim_handle, __hs_stringData0, (nuint)__hs_stringByteCount0, type, __hs_vectorData1, (nuint)(@params?.Length ?? 0));
+            }
+        }
+    }
+
+    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
+    public void addToResultList_6b4dbee8(nint key, nint element) =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+
+    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
+    public void addToResultList_53fe5161(nint key, nint element) =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+
+    public void error(string msgId, global::Hosihikari.Binding.LeviLamina.Interop.CommandOutputParameter[] @params)
+    {
+        var __hs_stringByteCount0 = global::System.Text.Encoding.UTF8.GetByteCount(msgId);
+        scoped global::System.Span<byte> __hs_stringBytes0;
+        if (__hs_stringByteCount0 <= 256)
+        {
+            __hs_stringBytes0 = stackalloc byte[__hs_stringByteCount0 == 0 ? 1 : __hs_stringByteCount0];
+        }
+        else
+        {
+            __hs_stringBytes0 = new byte[__hs_stringByteCount0];
+        }
+        global::System.Text.Encoding.UTF8.GetBytes(msgId, __hs_stringBytes0);
+        var __hs_vectorItems1 = @params;
+        var __hs_vectorHandles1 = new nint[__hs_vectorItems1?.Length ?? 0];
+        for (var __hs_i1 = 0; __hs_i1 < __hs_vectorHandles1.Length; __hs_i1++)
+        {
+            __hs_vectorHandles1[__hs_i1] = __hs_vectorItems1![__hs_i1]?.Handle ?? 0;
+        }
+        fixed (nint* __hs_vectorHandleData1 = __hs_vectorHandles1)
+        {
+            var __hs_vectorData1 = (void**)__hs_vectorHandleData1;
+            fixed (byte* __hs_stringData0 = __hs_stringBytes0)
+            {
+                NativeMethods.TablePtr->C0.hs_method_c595fcc8((void*)__hosihikari_shim_handle, __hs_stringData0, (nuint)__hs_stringByteCount0, __hs_vectorData1, (nuint)(@params?.Length ?? 0));
+            }
+        }
+    }
+
     // The native field type is not projected; this is the address of the field storage.
     public nint mBag_Address
     {
@@ -104,6 +200,46 @@ public sealed unsafe partial class CommandOutput : global::System.IDisposable
     {
         get => NativeMethods.TablePtr->C0.hs_get_7cc793c2((void*)__hosihikari_shim_handle);
         set => NativeMethods.TablePtr->C0.hs_set_7cc793c2((void*)__hosihikari_shim_handle, value);
+    }
+
+    public global::Hosihikari.Binding.LeviLamina.Interop.CommandOutput? operator_assign(global::Hosihikari.Binding.LeviLamina.Interop.CommandOutput rhs)
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_method_8d23e2dd((void*)__hosihikari_shim_handle, (void*)rhs.Handle);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.CommandOutput((nint)__hs_handle, false);
+    }
+
+    public void success(string msgId, global::Hosihikari.Binding.LeviLamina.Interop.CommandOutputParameter[] @params)
+    {
+        var __hs_stringByteCount0 = global::System.Text.Encoding.UTF8.GetByteCount(msgId);
+        scoped global::System.Span<byte> __hs_stringBytes0;
+        if (__hs_stringByteCount0 <= 256)
+        {
+            __hs_stringBytes0 = stackalloc byte[__hs_stringByteCount0 == 0 ? 1 : __hs_stringByteCount0];
+        }
+        else
+        {
+            __hs_stringBytes0 = new byte[__hs_stringByteCount0];
+        }
+        global::System.Text.Encoding.UTF8.GetBytes(msgId, __hs_stringBytes0);
+        var __hs_vectorItems1 = @params;
+        var __hs_vectorHandles1 = new nint[__hs_vectorItems1?.Length ?? 0];
+        for (var __hs_i1 = 0; __hs_i1 < __hs_vectorHandles1.Length; __hs_i1++)
+        {
+            __hs_vectorHandles1[__hs_i1] = __hs_vectorItems1![__hs_i1]?.Handle ?? 0;
+        }
+        fixed (nint* __hs_vectorHandleData1 = __hs_vectorHandles1)
+        {
+            var __hs_vectorData1 = (void**)__hs_vectorHandleData1;
+            fixed (byte* __hs_stringData0 = __hs_stringBytes0)
+            {
+                NativeMethods.TablePtr->C0.hs_method_c9d0e73c((void*)__hosihikari_shim_handle, __hs_stringData0, (nuint)__hs_stringByteCount0, __hs_vectorData1, (nuint)(@params?.Length ?? 0));
+            }
+        }
     }
 
     public void Dispose()

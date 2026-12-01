@@ -93,13 +93,39 @@ $ErrorActionPreference = "Continue"
 # A failed link is the normal case here — that is what the check looks for.
 $ErrorActionPreference = $PreviousPreference
 
-$Undefined = Select-String -Path $Log -Pattern 'undefined symbol: (.+)$' |
-    ForEach-Object { $_.Matches[0].Groups[1].Value.Trim() } |
-    Sort-Object -Unique
+# lld wraps a symbol that does not fit the console width, continuing it on the next line — and
+# the continuation starts at column 0, mid-identifier, so nothing marks it. Parsing per physical
+# line therefore stores half a name for anything long, the row never matches, and the member it
+# was meant to refuse stays broken. Accumulate until a line that starts a new entry: a blank, a
+# `>>> referenced by`, or another `lld-link:`/diagnostic line.
+$Undefined = @(
+    $symbols = @()
+    $current = $null
+    foreach ($line in Get-Content -LiteralPath $Log -Encoding UTF8) {
+        if ($line -match 'undefined symbol: (.*)$') {
+            if ($null -ne $current) { $symbols += $current }
+            $current = $Matches[1]
+            if ($current -match '(\)|\bconst)$') {
+                $symbols += $current
+                $current = $null
+            }
+        }
+        elseif ($null -ne $current) {
+            $current += $line
+            if ($current -match '(\)|\bconst)$') {
+                $symbols += $current
+                $current = $null
+            }
+        }
+    }
+    if ($null -ne $current) { $symbols += $current }
+    $symbols | ForEach-Object { $_.Trim() } | Where-Object { $_ } | Sort-Object -Unique
+)
 
 # Only the classes this list covers; the carrier-free fixture and third-party libraries have
-# their own reasons for missing symbols.
-$Covered = '^(public|private|protected)?:?.*\b(Actor|Player|ServerPlayer|ExpressionNode|CommonResourceDefinitionMap|AnimationScriptsDescription|ActorAnimationControllerPtr|ActorSkeletalAnimationPtr)::'
+# their own reasons for missing symbols. A header added to the IR filter must have its classes
+# added here too — otherwise its symbols fall outside the check and it reports them clean.
+$Covered = '^(public|private|protected)?:?.*\b(Actor|Player|ServerPlayer|CommandOrigin|CommandOutputParameter|CommandOutput|ExpressionNode|CommonResourceDefinitionMap|AnimationScriptsDescription|ActorAnimationControllerPtr|ActorSkeletalAnimationPtr)::'
 
 $OnSurface = $Undefined | Where-Object { $_ -match $Covered }
 $InList = @{}

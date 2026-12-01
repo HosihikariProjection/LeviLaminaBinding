@@ -44,13 +44,16 @@ public sealed unsafe partial class Executor : global::System.IDisposable
     public static Executor Create(nint name) =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the class is abstract.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
-    public void execute(nint arg0) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+    public void execute(nint arg0Invoke, nint arg0UserData, nint arg0Release)
+    {
+        NativeMethods.TablePtr->C0.hs_method_a7b33d56((void*)__hosihikari_shim_handle, (void*)arg0Invoke, (void*)arg0UserData, (void*)arg0Release);
+    }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
-    public nint executeAfter(nint arg0, nint arg1) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+    public global::Hosihikari.Binding.Abi.SharedHandle? executeAfter(nint arg0Invoke, nint arg0UserData, nint arg0Release, long arg1)
+    {
+        var __hs_shared = NativeMethods.TablePtr->C0.hs_method_35be1c05((void*)__hosihikari_shim_handle, (void*)arg0Invoke, (void*)arg0UserData, (void*)arg0Release, arg1);
+        return global::Hosihikari.Binding.Abi.SharedHandle.FromNative(__hs_shared);
+    }
 
     public string getName()
     {

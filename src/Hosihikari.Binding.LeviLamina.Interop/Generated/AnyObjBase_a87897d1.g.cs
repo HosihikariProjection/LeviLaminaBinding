@@ -44,17 +44,32 @@ public sealed unsafe partial class AnyObjBase : global::System.IDisposable
     public static AnyObjBase Create() =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the class is abstract.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
-    public nint copy(nint to) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+    public global::Hosihikari.Binding.LeviLamina.Interop.ll.data.AnyObjBase? copy(nint to)
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_method_6fe3fbc5((void*)__hosihikari_shim_handle, (void*)to);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.ll.data.AnyObjBase((nint)__hs_handle, false);
+    }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
-    public nint move(nint to) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+    public global::Hosihikari.Binding.LeviLamina.Interop.ll.data.AnyObjBase? move(nint to)
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_method_995888e6((void*)__hosihikari_shim_handle, (void*)to);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.ll.data.AnyObjBase((nint)__hs_handle, false);
+    }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
-    public void tidy() =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+    public void tidy()
+    {
+        NativeMethods.TablePtr->C0.hs_method_a50604b3((void*)__hosihikari_shim_handle);
+    }
 
 
     public global::Hosihikari.Binding.LeviLamina.Interop.ll.data.AnyFunctionObjBase? TryAsAnyFunctionObjBase()

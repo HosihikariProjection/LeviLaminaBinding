@@ -59,9 +59,9 @@ public sealed unsafe partial class SpawnedMobEvent : global::System.IDisposable
         return __hs_hasValue ? (nint)__hs_handle : null;
     }
 
-    public void serialize(nint arg0)
+    public void serialize(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag arg0)
     {
-        NativeMethods.TablePtr->C0.hs_method_40474363((void*)__hosihikari_shim_handle, (void*)arg0);
+        NativeMethods.TablePtr->C0.hs_method_40474363((void*)__hosihikari_shim_handle, (void*)arg0.Handle);
     }
 
     public global::Hosihikari.Binding.LeviLamina.Interop.ll.@event.Event? AsEvent()

@@ -63,9 +63,9 @@ public sealed unsafe partial class PlayerJumpEvent : global::System.IDisposable
         return new global::Hosihikari.Binding.LeviLamina.Interop.Vec3((nint)__hs_handle, false);
     }
 
-    public void serialize(nint nbt)
+    public void serialize(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag nbt)
     {
-        NativeMethods.TablePtr->C0.hs_method_86485622((void*)__hosihikari_shim_handle, (void*)nbt);
+        NativeMethods.TablePtr->C0.hs_method_86485622((void*)__hosihikari_shim_handle, (void*)nbt.Handle);
     }
 
     public global::Hosihikari.Binding.LeviLamina.Interop.Vec3? toPosition()

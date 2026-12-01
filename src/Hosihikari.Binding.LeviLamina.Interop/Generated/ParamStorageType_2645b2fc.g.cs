@@ -50,6 +50,27 @@ public sealed unsafe partial class ParamStorageType : global::System.IDisposable
         return NativeMethods.TablePtr->C0.hs_method_95601f24((void*)__hosihikari_shim_handle);
     }
 
+    public bool get_bool()
+    {
+        return NativeMethods.TablePtr->C0.hs_method_cf0a2449((void*)__hosihikari_shim_handle) != 0;
+    }
+
+    public float get_float()
+    {
+        return NativeMethods.TablePtr->C0.hs_method_43fad53c((void*)__hosihikari_shim_handle);
+    }
+
+    public int get_int()
+    {
+        return NativeMethods.TablePtr->C0.hs_method_e630eb94((void*)__hosihikari_shim_handle);
+    }
+
+    public string get_string()
+    {
+        var __hs_view = NativeMethods.TablePtr->C0.hs_method_b3f6bb6a((void*)__hosihikari_shim_handle);
+        return global::System.Text.Encoding.UTF8.GetString(__hs_view.Data, checked((int)__hs_view.Size));
+    }
+
     public global::Hosihikari.Binding.LeviLamina.Interop.ll.command.Optional_std__variant_int__bool__float__DimensionType__std__basic_string_char___ll__command__Run_f92af424? AsOptional_std__variant_int__bool__float__DimensionType__std__basic_string_char___ll__command__Run_f92af424()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_cast_31f1bb95((void*)__hosihikari_shim_handle);

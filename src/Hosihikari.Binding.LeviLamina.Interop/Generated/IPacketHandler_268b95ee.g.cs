@@ -40,9 +40,10 @@ public sealed unsafe partial class IPacketHandler : global::System.IDisposable
         return __hs_handle;
     }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
-    public void handle(nint netId, nint callback, nint side, nint packet) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+    public void handle(nint netId, nint callback, byte side, global::Hosihikari.Binding.LeviLamina.Interop.ll.network.Packet packet)
+    {
+        NativeMethods.TablePtr->C0.hs_method_efb2bb8a((void*)__hosihikari_shim_handle, (void*)netId, (void*)callback, side, (void*)packet.Handle);
+    }
 
 
     public static global::Hosihikari.Binding.Abi.SharedHandle? CreateDirector(nint invoke, nint userData, nint release)

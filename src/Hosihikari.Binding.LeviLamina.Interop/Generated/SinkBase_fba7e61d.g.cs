@@ -40,9 +40,10 @@ public sealed unsafe partial class SinkBase : global::System.IDisposable
         return __hs_handle;
     }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
-    public void append(nint view) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+    public void append(global::Hosihikari.Binding.LeviLamina.Interop.ll.io.LogMessageView view)
+    {
+        NativeMethods.TablePtr->C0.hs_method_60c4aaa6((void*)__hosihikari_shim_handle, (void*)view.Handle);
+    }
 
     public void flush()
     {
@@ -54,9 +55,9 @@ public sealed unsafe partial class SinkBase : global::System.IDisposable
         NativeMethods.TablePtr->C0.hs_method_bbd40ef8((void*)__hosihikari_shim_handle, arg0);
     }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
+    [global::System.Obsolete("BindingShim cannot project this member: by-value record parameter 'll::data::IndirectValue<ll::io::Formatter, ll::data::polymorphicCopy<ll::io::Formatter>>' is not a known bindable declaration.", false)]
     public void setFormatter(nint fmter) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: by-value record parameter 'll::data::IndirectValue<ll::io::Formatter, ll::data::polymorphicCopy<ll::io::Formatter>>' is not a known bindable declaration.");
 
 
     public global::Hosihikari.Binding.LeviLamina.Interop.ll.io.ConsoleSink? TryAsConsoleSink()

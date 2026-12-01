@@ -50,9 +50,16 @@ public sealed unsafe partial class Service : global::System.IDisposable
         get => (nint)NativeMethods.TablePtr->C0.hs_get_c1507ac8();
     }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
-    public nint getServiceId() =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+    public global::Hosihikari.Binding.LeviLamina.Interop.ll.service.ServiceId? getServiceId()
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_method_e85264b0((void*)__hosihikari_shim_handle);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.ll.service.ServiceId((nint)__hs_handle);
+    }
 
     public void invalidate()
     {

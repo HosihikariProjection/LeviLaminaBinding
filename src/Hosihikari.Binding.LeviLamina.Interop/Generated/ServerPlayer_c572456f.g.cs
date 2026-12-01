@@ -394,9 +394,9 @@ public sealed unsafe partial class ServerPlayer : global::System.IDisposable
     public void _knockback(nint source, float damage, float xd, float zd, nint parameters) =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
-    public bool _load(nint tag, nint dataLoadHelper)
+    public bool _load(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag tag, nint dataLoadHelper)
     {
-        return NativeMethods.TablePtr->C0.hs_method_adf192f7((void*)__hosihikari_shim_handle, (void*)tag, (void*)dataLoadHelper) != 0;
+        return NativeMethods.TablePtr->C0.hs_method_adf192f7((void*)__hosihikari_shim_handle, (void*)tag.Handle, (void*)dataLoadHelper) != 0;
     }
 
     public void _moveSpawnView(global::Hosihikari.Binding.LeviLamina.Interop.Vec3 spawnPosition, global::Hosihikari.Binding.LeviLamina.Interop.DimensionType dimension)
@@ -926,9 +926,9 @@ public sealed unsafe partial class ServerPlayer : global::System.IDisposable
     public void knockback(nint source, float damage, float xd, float zd, nint parameters) =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
 
-    public bool load(nint tag, nint dataLoadHelper)
+    public bool load(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag tag, nint dataLoadHelper)
     {
-        return NativeMethods.TablePtr->C0.hs_method_fcc507f8((void*)__hosihikari_shim_handle, (void*)tag, (void*)dataLoadHelper) != 0;
+        return NativeMethods.TablePtr->C0.hs_method_fcc507f8((void*)__hosihikari_shim_handle, (void*)tag.Handle, (void*)dataLoadHelper) != 0;
     }
 
     public uint mClientRequestedRadius

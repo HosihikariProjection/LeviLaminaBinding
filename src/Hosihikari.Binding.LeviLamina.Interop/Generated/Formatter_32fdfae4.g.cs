@@ -40,9 +40,9 @@ public sealed unsafe partial class Formatter : global::System.IDisposable
         return __hs_handle;
     }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
+    [global::System.Obsolete("BindingShim cannot project this member: mutable string references require symbol dispatch.", false)]
     public void format(nint view, nint buffer) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: mutable string references require symbol dispatch.");
 
     public static bool supportColorLog()
     {

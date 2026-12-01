@@ -92,9 +92,11 @@ public sealed unsafe partial class Packet : global::System.IDisposable
         return NativeMethods.TablePtr->C0.hs_method_9cc4db1f(runtimeId) != 0;
     }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
-    public nint getName() =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+    public string getName()
+    {
+        var __hs_view = NativeMethods.TablePtr->C0.hs_method_652f528c((void*)__hosihikari_shim_handle);
+        return global::System.Text.Encoding.UTF8.GetString(__hs_view.Data, checked((int)__hs_view.Size));
+    }
 
     public ulong getRuntimeId()
     {
@@ -125,9 +127,9 @@ public sealed unsafe partial class Packet : global::System.IDisposable
         set => NativeMethods.TablePtr->C0.hs_set_da8873c4((void*)__hosihikari_shim_handle, value);
     }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
+    [global::System.Obsolete("BindingShim cannot project this member: by-value return type 'Bedrock::Result<void>' is not a known bindable declaration.", false)]
     public nint read(nint arg0) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: by-value return type 'Bedrock::Result<void>' is not a known bindable declaration.");
 
     public void sendTo(global::Hosihikari.Binding.LeviLamina.Interop.Actor actor, global::Hosihikari.Binding.LeviLamina.Interop.Player? except)
     {
@@ -169,9 +171,10 @@ public sealed unsafe partial class Packet : global::System.IDisposable
         NativeMethods.TablePtr->C0.hs_method_67229f07((void*)__hosihikari_shim_handle);
     }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
-    public void write(nint arg0) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+    public void write(nint arg0)
+    {
+        NativeMethods.TablePtr->C0.hs_method_9401db13((void*)__hosihikari_shim_handle, (void*)arg0);
+    }
 
 
     public void Dispose()
