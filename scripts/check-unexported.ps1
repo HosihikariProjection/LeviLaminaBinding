@@ -115,10 +115,24 @@ $Gone = $InList.Keys | Where-Object { $OnSurface -notcontains $_ }
 Write-Output "undefined on the covered classes: $($OnSurface.Count)"
 Write-Output "in the list: $($InList.Count)"
 
+function Get-ShortKey([string]$symbol) {
+    # Mirrors the generator's own key: the last `A::b(` in the demangled signature. Splitting
+    # at the first `(` is wrong — `__declspec(dllimport)` carries one.
+    $matches = [regex]::Matches($symbol, '([A-Za-z_]\w*)::([^\s(]+)\(')
+    if ($matches.Count -eq 0) { return $symbol }
+    $last = $matches[$matches.Count - 1]
+    return "$($last.Groups[1].Value)::$($last.Groups[2].Value)"
+}
+
 # A clean link still has something to write when only the carrier line is stale, so the
 # shortcuts below must not fire then.
 $HeaderStale = [bool]($CarrierCommit -and $RecordedCarrier -and $CarrierCommit -ne $RecordedCarrier)
-$Write = $Update -and ($Missing.Count -gt 0 -or $HeaderStale)
+# Two rows sharing a key are a write too: the generator takes whichever sorts last, so the file
+# carries an ambiguity that only a fold removes.
+$Collapsible = [bool](
+    $InList.Keys | ForEach-Object { Get-ShortKey $_ } | Group-Object | Where-Object Count -gt 1
+)
+$Write = $Update -and ($Missing.Count -gt 0 -or $HeaderStale -or $Collapsible)
 
 if ($Missing.Count -eq 0 -and $Gone.Count -eq 0) {
     if (-not $Write) {
@@ -167,13 +181,26 @@ if ($CarrierCommit -and $CarrierCommit -ne $RecordedCarrier) {
 # Everything already listed stays listed. A listed member is refused, so it never reaches the
 # link again — dropping the entries that are not undefined right now would empty the list on
 # the first clean run.
-$Body = @{}
-foreach ($pair in $InList.GetEnumerator()) { $Body[$pair.Key] = $pair.Value }
+# The generator looks the list up by `Class::member`, not by whole signature, so two overloads
+# share one entry and two rows for one key mean whichever sits last in the file wins. The file is
+# sorted by kind, so the winner is decided by the sort order rather than by anything true —
+# `Actor::distanceTo` carried both an absent and a signature row and only worked because
+# `signature` sorted second. Fold to one row per key, most permissive kind first: the link has
+# already shown these members resolve.
+$Rank = @{ spelling = 0; signature = 1; absent = 2 }
+$ByKey = @{}
+function Add-Kind([string]$symbol, [string]$kind) {
+    $key = Get-ShortKey $symbol
+    if (-not $ByKey.ContainsKey($key) -or $Rank[$kind] -lt $Rank[$ByKey[$key].Kind]) {
+        $ByKey[$key] = [pscustomobject]@{ Kind = $kind; Symbol = $symbol }
+    }
+}
+foreach ($pair in $InList.GetEnumerator()) { Add-Kind $pair.Key $pair.Value }
 # A member that is new here has no recorded kind. Default it to absent, which refuses; the
 # spelling/signature split needs the classification pass to be re-run.
-foreach ($symbol in $Missing) {
-    if (-not $Body.ContainsKey($symbol)) { $Body[$symbol] = "absent" }
-}
+foreach ($symbol in $Missing) { Add-Kind $symbol "absent" }
+$Body = @{}
+foreach ($entry in $ByKey.Values) { $Body[$entry.Symbol] = $entry.Kind }
 
 $Body.GetEnumerator() |
     Sort-Object { $_.Value }, { $_.Key } |
