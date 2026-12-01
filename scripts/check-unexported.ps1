@@ -25,6 +25,28 @@ $ListPath = [System.IO.Path]::GetFullPath($ListPath)
 $ShimDirectory = Join-Path $RepoRoot "native\BindingShim\generated\win-x64-server\levilamina"
 $Object = Join-Path $RepoRoot "artifacts\native\Hosihikari.Binding.LeviLamina.Shim.obj"
 
+# The list describes one carrier commit. Its header records which, but until now nothing read
+# it, so a carrier bump left the entries silently measuring a library that no longer exists:
+# members the new carrier exports stay refused and no step complains. Compare before the link,
+# which is expensive and would otherwise be the first thing to notice — and only run at this
+# carrier, so the numbers mean something.
+$CarrierCommit = ""
+if (Test-Path (Join-Path $LeviLaminaRoot ".git")) {
+    $CarrierCommit = (& git -C $LeviLaminaRoot rev-parse HEAD 2>$null | Select-Object -First 1)
+}
+$RecordedCarrier = ""
+$carrierLine = Select-String -Path $ListPath -Pattern '^# Carrier: (\S+)' -List
+if ($carrierLine) {
+    $RecordedCarrier = $carrierLine.Matches[0].Groups[1].Value
+}
+if ($CarrierCommit -and $RecordedCarrier -and $CarrierCommit -ne $RecordedCarrier) {
+    Write-Output "The list was taken against $RecordedCarrier; this carrier is $CarrierCommit."
+    if (-not $Update) {
+        Write-Output "Re-run with -Update to record the new carrier and refold the link result."
+        if (-not $AllowStale) { exit 1 }
+    }
+}
+
 $CarrierLibrary = Join-Path $LeviLaminaRoot "build\windows\x64\release\LeviLamina.lib"
 if (-not (Test-Path $CarrierLibrary)) {
     throw "LeviLamina.lib was not found at $CarrierLibrary."
@@ -93,16 +115,24 @@ $Gone = $InList.Keys | Where-Object { $OnSurface -notcontains $_ }
 Write-Output "undefined on the covered classes: $($OnSurface.Count)"
 Write-Output "in the list: $($InList.Count)"
 
+# A clean link still has something to write when only the carrier line is stale, so the
+# shortcuts below must not fire then.
+$HeaderStale = [bool]($CarrierCommit -and $RecordedCarrier -and $CarrierCommit -ne $RecordedCarrier)
+$Write = $Update -and ($Missing.Count -gt 0 -or $HeaderStale)
+
 if ($Missing.Count -eq 0 -and $Gone.Count -eq 0) {
+    if (-not $Write) {
+        Write-Output "The export list matches the link."
+        exit 0
+    }
     Write-Output "The export list matches the link."
-    exit 0
 }
 
 # A listed member produces no reference at all — it is refused — so it can never show up as
 # undefined. `Gone` therefore only means "nothing references this any more", which is normal
 # for entries whose class left the surface. Only `Missing` is a hard signal: it is a member
 # that reaches the link and has no entry, so the list is behind and the build would fail.
-if ($Missing.Count -eq 0) {
+if ($Missing.Count -eq 0 -and -not $Write) {
     Write-Output "Nothing undefined outside the list; the list has $($Gone.Count) entries with no current reference."
     exit 0
 }
@@ -126,6 +156,14 @@ if (-not $Update) {
 }
 
 $Header = Get-Content $ListPath | Where-Object { $_ -match '^#' -or $_ -eq "" }
+if ($CarrierCommit -and $CarrierCommit -ne $RecordedCarrier) {
+    $Header = @(
+        $Header | ForEach-Object {
+            if ($_ -match '^# Carrier: ') { "# Carrier: $CarrierCommit" } else { $_ }
+        }
+        if (-not ($Header -match '^# Carrier: ')) { "# Carrier: $CarrierCommit" }
+    )
+}
 # Everything already listed stays listed. A listed member is refused, so it never reaches the
 # link again — dropping the entries that are not undefined right now would empty the list on
 # the first clean run.
