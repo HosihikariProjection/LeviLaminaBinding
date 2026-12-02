@@ -107,9 +107,13 @@ public sealed class ShimSmokePlugin : IPlugin
         GCHandle.FromIntPtr(userData).Free();
     }
 
-    public void OnLoad(IPluginContext context) => _context = context;
+    public ValueTask OnLoad(IPluginContext context, CancellationToken ct)
+    {
+        _context = context;
+        return default;
+    }
 
-    public PluginHookResult OnEnable()
+    public ValueTask<PluginHookResult> OnEnable(CancellationToken ct)
     {
         Directory.CreateDirectory(_context.DataDirectory);
         var resultPath = Path.Combine(_context.DataDirectory, "shim-smoke.txt");
@@ -474,10 +478,10 @@ public sealed class ShimSmokePlugin : IPlugin
         }
 
         File.WriteAllText(resultPath, log.ToString());
-        return PluginHookResult.Allow();
+        return ValueTask.FromResult(PluginHookResult.Allow());
     }
 
-    public PluginHookResult OnDisable() => PluginHookResult.Allow();
+    public ValueTask<PluginHookResult> OnDisable(CancellationToken ct) => ValueTask.FromResult(PluginHookResult.Allow());
 
-    public void OnUnload() { }
+    public ValueTask OnUnload(CancellationToken ct) => default;
 }

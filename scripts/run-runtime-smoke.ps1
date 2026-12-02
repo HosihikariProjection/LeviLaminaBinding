@@ -34,10 +34,10 @@ $InteropDll = Join-Path $RepoRoot "src\Hosihikari.Binding.LeviLamina.Interop\bin
 $AbiDll = Join-Path (Split-Path $InteropDll -Parent) "Hosihikari.Binding.Abi.dll"
 $ShimDll = Join-Path $RepoRoot "artifacts\native\Hosihikari.Binding.LeviLamina.Shim.dll"
 $PluginSource = Join-Path $RepoRoot "tests\runtime-smoke"
-$PluginTarget = Join-Path $ServerRoot "plugins\shim-smoke"
+$PluginTarget = Join-Path $ServerRoot "mods\shim-smoke"
 $DataTarget = Join-Path $ServerRoot "data\hosihikari\shim-smoke"
 
-foreach ($file in @($InteropDll, $AbiDll, $ShimDll, (Join-Path $PluginSource "main.cs"), (Join-Path $PluginSource "manifest.json"))) {
+foreach ($file in @($InteropDll, $AbiDll, $ShimDll, (Join-Path $PluginSource "main.cs"), (Join-Path $PluginSource "manifest.json"), (Join-Path $PluginSource "hosihikari.json"))) {
     if (-not (Test-Path $file)) {
         throw "Runtime smoke input is missing: $file"
     }
@@ -49,6 +49,7 @@ if (Test-Path $PluginTarget) {
 New-Item -ItemType Directory -Force -Path $PluginTarget | Out-Null
 Copy-Item (Join-Path $PluginSource "main.cs") $PluginTarget -Force
 Copy-Item (Join-Path $PluginSource "manifest.json") $PluginTarget -Force
+Copy-Item (Join-Path $PluginSource "hosihikari.json") $PluginTarget -Force
 Copy-Item $InteropDll $PluginTarget -Force
 Copy-Item $AbiDll $PluginTarget -Force
 Copy-Item $ShimDll $PluginTarget -Force
