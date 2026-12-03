@@ -106,9 +106,34 @@ public sealed unsafe partial class CommandOutput : global::System.IDisposable
     public static void _mDataSetter(nint payload, nint jsonString) =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public void addMessage(nint msgId, nint @params, nint type) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public void addMessage(string msgId, global::Hosihikari.Binding.LeviLamina.Interop.CommandOutputParameter[] @params, int type)
+    {
+        var __hs_stringByteCount0 = global::System.Text.Encoding.UTF8.GetByteCount(msgId);
+        scoped global::System.Span<byte> __hs_stringBytes0;
+        if (__hs_stringByteCount0 <= 256)
+        {
+            __hs_stringBytes0 = stackalloc byte[__hs_stringByteCount0 == 0 ? 1 : __hs_stringByteCount0];
+        }
+        else
+        {
+            __hs_stringBytes0 = new byte[__hs_stringByteCount0];
+        }
+        global::System.Text.Encoding.UTF8.GetBytes(msgId, __hs_stringBytes0);
+        var __hs_vectorItems1 = @params;
+        var __hs_vectorHandles1 = new nint[__hs_vectorItems1?.Length ?? 0];
+        for (var __hs_i1 = 0; __hs_i1 < __hs_vectorHandles1.Length; __hs_i1++)
+        {
+            __hs_vectorHandles1[__hs_i1] = __hs_vectorItems1![__hs_i1]?.Handle ?? 0;
+        }
+        fixed (nint* __hs_vectorHandleData1 = __hs_vectorHandles1)
+        {
+            var __hs_vectorData1 = (void**)__hs_vectorHandleData1;
+            fixed (byte* __hs_stringData0 = __hs_stringBytes0)
+            {
+                NativeMethods.TablePtr->C0.hs_method_63063a45((void*)__hosihikari_shim_handle, __hs_stringData0, (nuint)__hs_stringByteCount0, type, __hs_vectorData1, (nuint)(@params?.Length ?? 0));
+            }
+        }
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
     public void addToResultList_6b4dbee8(nint key, nint element) =>

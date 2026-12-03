@@ -455,9 +455,10 @@ public sealed unsafe partial class Player
         NativeMethods.TablePtr->C0.hs_method_e87f56c1((void*)__hosihikari_shim_handle, (void*)source.Handle);
     }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public void _dtor() =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public void _dtor()
+    {
+        NativeMethods.TablePtr->C0.hs_method_c9bb5d2d((void*)__hosihikari_shim_handle);
+    }
 
     public void _emitCriticalHitParticles(global::Hosihikari.Binding.LeviLamina.Interop.Actor target, int particleCount)
     {

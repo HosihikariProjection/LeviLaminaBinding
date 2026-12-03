@@ -60,21 +60,24 @@ public sealed unsafe partial class Mob
     public void _addAdditionalSaveData(nint entityTag) =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public void _addPassenger(nint newPassenger) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public void _addPassenger(global::Hosihikari.Binding.LeviLamina.Interop.Actor newPassenger)
+    {
+        NativeMethods.TablePtr->C0.hs_method_dbb81590((void*)__hosihikari_shim_handle, (void*)newPassenger.Handle);
+    }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public void _aiStep() =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public void _aiStep()
+    {
+        NativeMethods.TablePtr->C0.hs_method_ea37ddc0((void*)__hosihikari_shim_handle);
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: by-value return type 'ActorHurtResult' is not a known bindable declaration.", false)]
     public nint _attack(nint target, nint cause) =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: by-value return type 'ActorHurtResult' is not a known bindable declaration.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public void _baseTick() =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public void _baseTick()
+    {
+        NativeMethods.TablePtr->C0.hs_method_b7e58c7e((void*)__hosihikari_shim_handle);
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
     public void _blockedByShield(nint source, nint blocker) =>
@@ -88,9 +91,10 @@ public sealed unsafe partial class Mob
     public bool _canBePulledIntoVehicle() =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public bool _canChangeDimensionsUsingPortal() =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public bool _canChangeDimensionsUsingPortal()
+    {
+        return NativeMethods.TablePtr->C0.hs_method_778c8a34((void*)__hosihikari_shim_handle) != 0;
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
     public bool _canExistWhenDisallowMob() =>
@@ -100,17 +104,20 @@ public sealed unsafe partial class Mob
     public bool _canPowerJump() =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public float _causeFallDamageToActor(float distance, float multiplier, nint source) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public float _causeFallDamageToActor(float distance, float multiplier, global::Hosihikari.Binding.LeviLamina.Interop.ActorDamageSource source)
+    {
+        return NativeMethods.TablePtr->C0.hs_method_8eeb6e17((void*)__hosihikari_shim_handle, distance, multiplier, (void*)source.Handle);
+    }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public bool _checkSpawnObstruction() =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public bool _checkSpawnObstruction()
+    {
+        return NativeMethods.TablePtr->C0.hs_method_8f990ae1((void*)__hosihikari_shim_handle) != 0;
+    }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public bool _checkSpawnRules(bool fromSpawner) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public bool _checkSpawnRules(bool fromSpawner)
+    {
+        return NativeMethods.TablePtr->C0.hs_method_1836912f((void*)__hosihikari_shim_handle, fromSpawner) != 0;
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
     public void _clearVanishEnchantedItemsOnDeath() =>
@@ -132,9 +139,10 @@ public sealed unsafe partial class Mob
     public void _damageCarriedItemOnAttack(nint target, float damageDealtToTarget) =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public void _die(nint source) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public void _die(global::Hosihikari.Binding.LeviLamina.Interop.ActorDamageSource source)
+    {
+        NativeMethods.TablePtr->C0.hs_method_08c7cd4d((void*)__hosihikari_shim_handle, (void*)source.Handle);
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: by-value return type 'ActorHurtResult' is not a known bindable declaration.", false)]
     public nint _doFireHurt(int amount) =>
@@ -144,13 +152,15 @@ public sealed unsafe partial class Mob
     public nint _doHurtTarget(nint target, nint cause) =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: by-value return type 'ActorHurtResult' is not a known bindable declaration.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public void _dropEquipmentOnDeath() =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public void _dropEquipmentOnDeath()
+    {
+        NativeMethods.TablePtr->C0.hs_method_b65b8ea8((void*)__hosihikari_shim_handle);
+    }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public void _dropEquipmentOnDeath(nint source) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public void _dropEquipmentOnDeath(global::Hosihikari.Binding.LeviLamina.Interop.ActorDamageSource source)
+    {
+        NativeMethods.TablePtr->C0.hs_method_71a728cb((void*)__hosihikari_shim_handle, (void*)source.Handle);
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
     public void _dtor() =>
@@ -184,9 +194,10 @@ public sealed unsafe partial class Mob
     public nint _getBlockDamageCause(nint block) =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public float _getDamageAfterEnchantReduction(nint source, float damage) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public float _getDamageAfterEnchantReduction(global::Hosihikari.Binding.LeviLamina.Interop.ActorDamageSource source, float damage)
+    {
+        return NativeMethods.TablePtr->C0.hs_method_ef31ce9a((void*)__hosihikari_shim_handle, (void*)source.Handle, damage);
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
     public int _getDeathTime() =>
@@ -252,9 +263,10 @@ public sealed unsafe partial class Mob
     public nint _initBodyControl() =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: unique_ptr return type 'BodyControl' is not a known bindable declaration.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public void _initializeComponents(nint method, nint @params) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public void _initializeComponents(byte method, nint @params)
+    {
+        NativeMethods.TablePtr->C0.hs_method_965a7a03((void*)__hosihikari_shim_handle, method, (void*)@params);
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
     public bool _isAlive() =>
@@ -284,29 +296,33 @@ public sealed unsafe partial class Mob
     public void _kill() =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public void _knockback(nint source, float damage, float xd, float zd, nint parameters) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public void _knockback(global::Hosihikari.Binding.LeviLamina.Interop.Actor? source, float damage, float xd, float zd, nint parameters)
+    {
+        NativeMethods.TablePtr->C0.hs_method_cb4772a7((void*)__hosihikari_shim_handle, (void*)(source?.Handle ?? 0), damage, xd, zd, (void*)parameters);
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
     public void _newServerAiStep() =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public void _normalTick() =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public void _normalTick()
+    {
+        NativeMethods.TablePtr->C0.hs_method_a2f46475((void*)__hosihikari_shim_handle);
+    }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public void _onBorn(nint arg0, nint arg1) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public void _onBorn(global::Hosihikari.Binding.LeviLamina.Interop.Actor arg0, global::Hosihikari.Binding.LeviLamina.Interop.Actor arg1)
+    {
+        NativeMethods.TablePtr->C0.hs_method_081237ab((void*)__hosihikari_shim_handle, (void*)arg0.Handle, (void*)arg1.Handle);
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
     public void _outOfWorld() =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public void _pushActors() =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public void _pushActors()
+    {
+        NativeMethods.TablePtr->C0.hs_method_993e5050((void*)__hosihikari_shim_handle);
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
     public void _readAdditionalSaveData(nint tag, nint dataLoadHelper) =>
@@ -340,13 +356,15 @@ public sealed unsafe partial class Mob
     public void _setDamagedArmor(nint slot, nint item) =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public void _setEquippedSlot(nint slot, nint item) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public void _setEquippedSlot(int slot, nint item)
+    {
+        NativeMethods.TablePtr->C0.hs_method_9f171d28((void*)__hosihikari_shim_handle, slot, (void*)item);
+    }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public bool _setItemSlot(nint slot, nint item) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public bool _setItemSlot(int slot, nint item)
+    {
+        return NativeMethods.TablePtr->C0.hs_method_8598df33((void*)__hosihikari_shim_handle, slot, (void*)item) != 0;
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
     public void _setSleeping(bool val) =>
@@ -356,13 +374,15 @@ public sealed unsafe partial class Mob
     public void _setSpeed(float speed) =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public void _setSprinting(bool shouldSprint) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public void _setSprinting(bool shouldSprint)
+    {
+        NativeMethods.TablePtr->C0.hs_method_63715d31((void*)__hosihikari_shim_handle, shouldSprint);
+    }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public void _setTarget(nint target) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public void _setTarget(global::Hosihikari.Binding.LeviLamina.Interop.Actor? target)
+    {
+        NativeMethods.TablePtr->C0.hs_method_115f8d86((void*)__hosihikari_shim_handle, (void*)(target?.Handle ?? 0));
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
     public void _setTransitioningSitting(bool value) =>
@@ -376,17 +396,19 @@ public sealed unsafe partial class Mob
     public void _spawnAnim() =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public bool _startRiding(nint vehicle, bool forceRiding) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public bool _startRiding(global::Hosihikari.Binding.LeviLamina.Interop.Actor vehicle, bool forceRiding)
+    {
+        return NativeMethods.TablePtr->C0.hs_method_cd7c3f4f((void*)__hosihikari_shim_handle, (void*)vehicle.Handle, forceRiding) != 0;
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
     public bool _swing(nint swingSource, nint handSlot) =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public void _teleportTo(nint pos, bool shouldStopRiding, int cause, int sourceEntityType, bool keepVelocity) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public void _teleportTo(global::Hosihikari.Binding.LeviLamina.Interop.Vec3 pos, bool shouldStopRiding, int cause, int sourceEntityType, bool keepVelocity)
+    {
+        NativeMethods.TablePtr->C0.hs_method_14637b2d((void*)__hosihikari_shim_handle, (void*)pos.Handle, shouldStopRiding, cause, sourceEntityType, keepVelocity);
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
     public static nint _vftable() =>
@@ -464,9 +486,24 @@ public sealed unsafe partial class Mob
     public void addPassenger(nint newPassenger) =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public void addSpeedModifier(nint attributeID, nint attributeName, float speedModifier) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public void addSpeedModifier(global::Hosihikari.Binding.LeviLamina.Interop.mce.UUID attributeID, string attributeName, float speedModifier)
+    {
+        var __hs_stringByteCount1 = global::System.Text.Encoding.UTF8.GetByteCount(attributeName);
+        scoped global::System.Span<byte> __hs_stringBytes1;
+        if (__hs_stringByteCount1 <= 256)
+        {
+            __hs_stringBytes1 = stackalloc byte[__hs_stringByteCount1 == 0 ? 1 : __hs_stringByteCount1];
+        }
+        else
+        {
+            __hs_stringBytes1 = new byte[__hs_stringByteCount1];
+        }
+        global::System.Text.Encoding.UTF8.GetBytes(attributeName, __hs_stringBytes1);
+        fixed (byte* __hs_stringData1 = __hs_stringBytes1)
+        {
+            NativeMethods.TablePtr->C0.hs_method_9b012b2b((void*)__hosihikari_shim_handle, (void*)attributeID.Handle, __hs_stringData1, (nuint)__hs_stringByteCount1, speedModifier);
+        }
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
     public void aiStep() =>
@@ -492,9 +529,10 @@ public sealed unsafe partial class Mob
     public float calcMoveRelativeSpeed(nint travelType) =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public float calculateAttackDamage(nint target, nint settings) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public float calculateAttackDamage(global::Hosihikari.Binding.LeviLamina.Interop.Actor target, nint settings)
+    {
+        return NativeMethods.TablePtr->C0.hs_method_b8896d51((void*)__hosihikari_shim_handle, (void*)target.Handle, (void*)settings);
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
     public bool canBePulledIntoVehicle() =>
@@ -524,13 +562,17 @@ public sealed unsafe partial class Mob
     public bool checkSpawnRules(bool fromSpawner) =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public nint checkTotemDeathProtection(nint killingDamage) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public float? checkTotemDeathProtection(global::Hosihikari.Binding.LeviLamina.Interop.ActorDamageSource killingDamage)
+    {
+        var __hs_hasValue = false;
+        var __hs_value = NativeMethods.TablePtr->C0.hs_method_ad434ee2((void*)__hosihikari_shim_handle, (void*)killingDamage.Handle, &__hs_hasValue);
+        return __hs_hasValue ? __hs_value : (float?)null;
+    }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public void clearMainHandSlot() =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public void clearMainHandSlot()
+    {
+        NativeMethods.TablePtr->C0.hs_method_dcde6ab0((void*)__hosihikari_shim_handle);
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
     public void clearVanishEnchantedItemsOnDeath() =>
@@ -616,9 +658,10 @@ public sealed unsafe partial class Mob
     public int getCarriedItemKnockbackBonus() =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public float getDamageAfterArmorReduction(nint source, float damage) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public float getDamageAfterArmorReduction(global::Hosihikari.Binding.LeviLamina.Interop.ActorDamageSource source, float damage)
+    {
+        return NativeMethods.TablePtr->C0.hs_method_ad88c8e5((void*)__hosihikari_shim_handle, (void*)source.Handle, damage);
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
     public float getDamageAfterDamageSensorComponentAdjustments(nint source, float damage) =>
@@ -671,9 +714,10 @@ public sealed unsafe partial class Mob
     public float getJumpEffectAmplifierValue() =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public float getJumpMultiplier() =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public float getJumpMultiplier()
+    {
+        return NativeMethods.TablePtr->C0.hs_method_d0c5cbdb((void*)__hosihikari_shim_handle);
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: by-value return type 'JumpPreventionResult' is not a known bindable declaration.", false)]
     public nint getJumpPrevention() =>
@@ -707,9 +751,10 @@ public sealed unsafe partial class Mob
     public nint getTravelType() =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public float getYBodyRotation() =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public float getYBodyRotation()
+    {
+        return NativeMethods.TablePtr->C0.hs_method_eaae93ff((void*)__hosihikari_shim_handle);
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
     public float getYawSpeedInDegreesPerSecond() =>
@@ -723,9 +768,10 @@ public sealed unsafe partial class Mob
     public bool hasComponent(nint name) =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public void hurtArmor(nint source, int damage) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public void hurtArmor(global::Hosihikari.Binding.LeviLamina.Interop.ActorDamageSource source, int damage)
+    {
+        NativeMethods.TablePtr->C0.hs_method_d83eda25((void*)__hosihikari_shim_handle, (void*)source.Handle, damage);
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
     public void hurtArmorSlots(nint source, int damage, nint hurtSlots) =>
@@ -747,9 +793,10 @@ public sealed unsafe partial class Mob
     public void initializeComponents(nint method, nint @params) =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public bool isAbleToMove() =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public bool isAbleToMove()
+    {
+        return NativeMethods.TablePtr->C0.hs_method_5fd5f02a((void*)__hosihikari_shim_handle) != 0;
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
     public bool isAlive() =>
@@ -783,9 +830,10 @@ public sealed unsafe partial class Mob
     public void joinCaravan(nint head) =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public void jumpFromGround() =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public void jumpFromGround()
+    {
+        NativeMethods.TablePtr->C0.hs_method_131dafae((void*)__hosihikari_shim_handle);
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
     public void kill() =>
@@ -799,9 +847,10 @@ public sealed unsafe partial class Mob
     public void leaveCaravan() =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public void lookAt(nint lookAt, float yMax, float xMax) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public void lookAt(global::Hosihikari.Binding.LeviLamina.Interop.Actor? lookAt, float yMax, float xMax)
+    {
+        NativeMethods.TablePtr->C0.hs_method_9a4ad349((void*)__hosihikari_shim_handle, (void*)(lookAt?.Handle ?? 0), yMax, xMax);
+    }
 
     public float mAttackAnim
     {
@@ -980,9 +1029,10 @@ public sealed unsafe partial class Mob
     public void renderDebugServerState(nint options) =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public void resetAttributes() =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public void resetAttributes()
+    {
+        NativeMethods.TablePtr->C0.hs_method_ba9a173d((void*)__hosihikari_shim_handle);
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
     public void resetNoActionTime() =>
@@ -1028,9 +1078,10 @@ public sealed unsafe partial class Mob
     public void setSpeed(float speed) =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public void setSpeedModifier(float speed) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public void setSpeedModifier(float speed)
+    {
+        NativeMethods.TablePtr->C0.hs_method_41bb91f7((void*)__hosihikari_shim_handle, speed);
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
     public void setSprinting(bool shouldSprint) =>
@@ -1044,13 +1095,15 @@ public sealed unsafe partial class Mob
     public void setTransitioningSitting(bool value) =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public void setYBodyRotation(float rotation) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public void setYBodyRotation(float rotation)
+    {
+        NativeMethods.TablePtr->C0.hs_method_bb974fb7((void*)__hosihikari_shim_handle, rotation);
+    }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public void setYBodyRotations(float rotation, float oldRotation) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public void setYBodyRotations(float rotation, float oldRotation)
+    {
+        NativeMethods.TablePtr->C0.hs_method_750db8e4((void*)__hosihikari_shim_handle, rotation, oldRotation);
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
     public bool shouldApplyWaterGravity() =>
@@ -1095,9 +1148,10 @@ public sealed unsafe partial class Mob
         return new global::Hosihikari.Binding.LeviLamina.Interop.Mob((nint)__hs_handle, false);
     }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public void updateEquipment() =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public void updateEquipment()
+    {
+        NativeMethods.TablePtr->C0.hs_method_14832927((void*)__hosihikari_shim_handle);
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
     public void updateGlidingDurability() =>

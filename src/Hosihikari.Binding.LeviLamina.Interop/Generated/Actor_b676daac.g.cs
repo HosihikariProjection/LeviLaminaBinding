@@ -809,9 +809,10 @@ public sealed unsafe partial class Actor
         return NativeMethods.TablePtr->C0.hs_method_97d97b98((void*)__hosihikari_shim_handle, swingSource, handSlot) != 0;
     }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public void _teleportTo(nint pos, bool shouldStopRiding, int cause, int sourceEntityType, bool keepVelocity) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public void _teleportTo(global::Hosihikari.Binding.LeviLamina.Interop.Vec3 pos, bool shouldStopRiding, int cause, int sourceEntityType, bool keepVelocity)
+    {
+        NativeMethods.TablePtr->C0.hs_method_ed9c3aa7((void*)__hosihikari_shim_handle, (void*)pos.Handle, shouldStopRiding, cause, sourceEntityType, keepVelocity);
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: unique_ptr return type 'Packet' is not a known bindable declaration.", false)]
     public nint _tryCreateAddActorPacket() =>
