@@ -7,7 +7,7 @@ param(
     [switch]$AllowStale
 )
 if ([string]::IsNullOrWhiteSpace($LeviLaminaRoot)) {
-    $LeviLaminaRoot = Join-Path $PSScriptRoot "..\..\..\Third\LeviLamina"
+    $LeviLaminaRoot = Join-Path $PSScriptRoot "..\..\Third\LeviLamina"
 }
 
 $ErrorActionPreference = "Stop"
