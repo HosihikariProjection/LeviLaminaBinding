@@ -390,9 +390,10 @@ public sealed unsafe partial class ServerPlayer : global::System.IDisposable
         return NativeMethods.TablePtr->C0.hs_method_9e74306e((void*)__hosihikari_shim_handle, (void*)(attacker?.Handle ?? 0)) != 0;
     }
 
-    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public void _knockback(nint source, float damage, float xd, float zd, nint parameters) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+    public void _knockback(global::Hosihikari.Binding.LeviLamina.Interop.Actor? source, float damage, float xd, float zd, nint parameters)
+    {
+        NativeMethods.TablePtr->C0.hs_method_19553fdc((void*)__hosihikari_shim_handle, (void*)(source?.Handle ?? 0), damage, xd, zd, (void*)parameters);
+    }
 
     public bool _load(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag tag, nint dataLoadHelper)
     {

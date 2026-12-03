@@ -86,6 +86,44 @@ if (-not $FmtLib) {
     throw "fmt.lib was not found; pass a carrier that pins fmt, or build first."
 }
 
+# prelink stubs only the symbols its input objects reference, so the runtime import library
+# left behind by the last build names exactly what that build's surface called. An emit that
+# newly binds a member produces an object the library has never heard of; linked against it,
+# the member comes back undefined and the fold refuses it for good — although the real build
+# would have stubbed it from the export data. Refresh the library from this object first,
+# mirroring the build's own prelink step, so `Missing` means what it claims: the link would
+# fail.
+$PrelinkExe = Get-ChildItem "$env:LOCALAPPDATA\.xmake\packages\p\prelink" -Recurse -Filter prelink.exe -ErrorAction SilentlyContinue |
+    Sort-Object FullName -Descending |
+    Select-Object -First 1
+if (-not $PrelinkExe) {
+    throw "prelink.exe was not found; the check cannot refresh the runtime import library."
+}
+$CarrierLua = Join-Path $LeviLaminaRoot "xmake.lua"
+if (-not (Test-Path $CarrierLua)) {
+    throw "$CarrierLua was not found, so the pinned bedrockdata revision is unknown."
+}
+$DataPin = Select-String -Path $CarrierLua -Pattern 'bedrockdata\s+(v[0-9.]+-server\.\d+)' | Select-Object -First 1
+if (-not $DataPin) {
+    throw "$CarrierLua does not pin bedrockdata; the check cannot refresh the runtime import library."
+}
+$PinnedVersion = $DataPin.Matches[0].Groups[1].Value
+# The trailing separator keeps "server.1" from matching inside "server.16".
+$PinnedPattern = [regex]::Escape($PinnedVersion) + [regex]::Escape([string][IO.Path]::DirectorySeparatorChar)
+$BedrockRuntimeData = Get-ChildItem "$env:LOCALAPPDATA\.xmake\packages\b\bedrockdata" -Recurse -Filter bedrock_runtime_data -ErrorAction SilentlyContinue |
+    Where-Object { $_.FullName -match $PinnedPattern } |
+    Select-Object -First 1
+if (-not $BedrockRuntimeData) {
+    throw "bedrockdata $PinnedVersion is pinned by the carrier but not installed; the check cannot refresh the runtime import library."
+}
+$PrelinkDirectory = Split-Path (Split-Path $RuntimeLibrary -Parent) -Parent
+New-Item -ItemType Directory -Force -Path (Split-Path $RuntimeLibrary -Parent) | Out-Null
+# The build removes the whole prelink directory before running, so prelink is not trusted to
+# drop members an older library carried; remove at least the library itself here.
+Remove-Item $RuntimeLibrary -Force -ErrorAction SilentlyContinue
+& $PrelinkExe.FullName "server-windows-x64" $PrelinkDirectory $BedrockRuntimeData.FullName $Object $CarrierLibrary $FmtLib.FullName
+if ($LASTEXITCODE -ne 0) { throw "prelink exited with $LASTEXITCODE." }
+
 $PreviousPreference = $ErrorActionPreference
 $ErrorActionPreference = "Continue"
 & $ClangCl /LD /MD $Object $CarrierLibrary $FmtLib.FullName $RuntimeLibrary /Fe:(Join-Path $RepoRoot "artifacts\native\unexported-check.dll") /link /DELAYLOAD:bedrock_runtime.dll delayimp.lib "/ERRORLIMIT:0" 2>&1 |
