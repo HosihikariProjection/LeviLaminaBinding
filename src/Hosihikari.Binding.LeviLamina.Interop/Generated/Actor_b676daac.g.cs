@@ -891,10 +891,9 @@ public sealed unsafe partial class Actor
         NativeMethods.TablePtr->C0.hs_method_f3b76523((void*)__hosihikari_shim_handle);
     }
 
-    public void _sendDirtyActorData()
-    {
-        NativeMethods.TablePtr->C0.hs_method_0286f445((void*)__hosihikari_shim_handle);
-    }
+    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
+    public void _sendDirtyActorData() =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
     public void _serverInitItemStackIds()
     {
@@ -1343,16 +1342,9 @@ public sealed unsafe partial class Actor
         return new global::Hosihikari.Binding.LeviLamina.Interop.AABB((nint)__hs_handle, false);
     }
 
-    public nint? getActorIdentifier()
-    {
-        var __hs_handle = NativeMethods.TablePtr->C0.hs_method_8bd16f70((void*)__hosihikari_shim_handle);
-        if (__hs_handle == null)
-        {
-            NativeMethods.GetLastError();
-            return null;
-        }
-        return (nint)__hs_handle;
-    }
+    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
+    public nint getActorIdentifier() =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
     public global::Hosihikari.Binding.LeviLamina.Interop.HashedString? getActorRendererId()
     {
@@ -3432,10 +3424,9 @@ public sealed unsafe partial class Actor
         NativeMethods.TablePtr->C0.hs_method_abfc59af((void*)__hosihikari_shim_handle);
     }
 
-    public void setActorRendererId(global::Hosihikari.Binding.LeviLamina.Interop.HashedString actorRendererId)
-    {
-        NativeMethods.TablePtr->C0.hs_method_604b493c((void*)__hosihikari_shim_handle, (void*)actorRendererId.Handle);
-    }
+    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
+    public void setActorRendererId(nint actorRendererId) =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
     public void setArmor(int slot, nint item)
     {

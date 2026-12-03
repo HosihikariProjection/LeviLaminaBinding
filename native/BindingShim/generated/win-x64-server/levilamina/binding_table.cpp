@@ -2974,22 +2974,6 @@ catch (...)
     return;
 }
 
-static void hs_method_0286f445(void* hs_self) try
-{
-    clearLastError();
-    static_cast<Actor*>(hs_self)->_sendDirtyActorData();
-}
-catch (std::exception const& hs_error)
-{
-    setLastError(hs_error.what());
-    return;
-}
-catch (...)
-{
-    setLastError("unknown native exception");
-    return;
-}
-
 static void hs_method_b56f1fac(void* hs_self) try
 {
     clearLastError();
@@ -3910,22 +3894,6 @@ static void* hs_method_735bd3a1(void* hs_self) try
 {
     clearLastError();
     return const_cast<void*>(static_cast<void const*>(&static_cast<Actor const*>(hs_self)->getAABB()));
-}
-catch (std::exception const& hs_error)
-{
-    setLastError(hs_error.what());
-    return nullptr;
-}
-catch (...)
-{
-    setLastError("unknown native exception");
-    return nullptr;
-}
-
-static void* hs_method_8bd16f70(void* hs_self) try
-{
-    clearLastError();
-    return const_cast<void*>(static_cast<void const*>(&static_cast<Actor const*>(hs_self)->getActorIdentifier()));
 }
 catch (std::exception const& hs_error)
 {
@@ -9458,22 +9426,6 @@ static void hs_method_abfc59af(void* hs_self) try
 {
     clearLastError();
     static_cast<Actor*>(hs_self)->sendMotionPacketIfNeeded();
-}
-catch (std::exception const& hs_error)
-{
-    setLastError(hs_error.what());
-    return;
-}
-catch (...)
-{
-    setLastError("unknown native exception");
-    return;
-}
-
-static void hs_method_604b493c(void* hs_self, void* actorRendererId) try
-{
-    clearLastError();
-    static_cast<Actor*>(hs_self)->setActorRendererId(*static_cast<HashedString*>(actorRendererId));
 }
 catch (std::exception const& hs_error)
 {
@@ -122995,7 +122947,6 @@ const HosihikariBindingTableV1 kTable{
     &hs_method_9cbc4c1b,
     &hs_method_8d808eed,
     &hs_method_f3b76523,
-    &hs_method_0286f445,
     &hs_method_b56f1fac,
     &hs_method_bc8e3157,
     &hs_method_a2addfab,
@@ -123054,7 +123005,6 @@ const HosihikariBindingTableV1 kTable{
     &hs_method_27c2dd6f,
     &hs_method_9c3b90d0,
     &hs_method_735bd3a1,
-    &hs_method_8bd16f70,
     &hs_method_51ce6231,
     &hs_method_3bd450ae,
     &hs_method_5f0e1146,
@@ -123399,7 +123349,6 @@ const HosihikariBindingTableV1 kTable{
     &hs_method_7836cf80,
     &hs_method_16ef0dd9,
     &hs_method_abfc59af,
-    &hs_method_604b493c,
     &hs_method_bd4f8dd4,
     &hs_method_077be9f4,
     &hs_method_a31f176a,
