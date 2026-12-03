@@ -54,6 +54,17 @@ Copy-Item $InteropDll $PluginTarget -Force
 Copy-Item $AbiDll $PluginTarget -Force
 Copy-Item $ShimDll $PluginTarget -Force
 
+# The C# host under mods/hosihikari carries its own copy of the interop and shim DLLs, and
+# its carrier loads the shim from its own directory; the loader also resolves the interop
+# assembly identity to the host's copy. A stale pair shadows the fresh deploy and one of the
+# two table-size checks fails. Refresh the host's copies too.
+$HostTarget = Join-Path $ServerRoot "mods\hosihikari"
+if (Test-Path $HostTarget) {
+    Copy-Item $InteropDll $HostTarget -Force
+    Copy-Item $AbiDll $HostTarget -Force
+    Copy-Item $ShimDll $HostTarget -Force
+}
+
 if (Test-Path $DataTarget) {
     Remove-Item $DataTarget -Recurse -Force
 }

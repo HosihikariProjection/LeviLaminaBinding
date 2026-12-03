@@ -866,7 +866,7 @@ catch (...)
 static void* hs_cast_dc5f14ef(void* hs_self) try
 {
     clearLastError();
-    return const_cast<Mob*>(dynamic_cast<Mob const*>(static_cast<Actor const*>(hs_self)));
+    return static_cast<Mob*>(Mob::tryGetFromEntity(static_cast<Actor*>(hs_self)->getEntityContext(), false));
 }
 catch (std::exception const& hs_error)
 {
@@ -882,7 +882,7 @@ catch (...)
 static void* hs_cast_4ae8aaa1(void* hs_self) try
 {
     clearLastError();
-    return const_cast<Player*>(dynamic_cast<Player const*>(static_cast<Actor const*>(hs_self)));
+    return static_cast<Player*>(Player::tryGetFromEntity(static_cast<Actor*>(hs_self)->getEntityContext(), false));
 }
 catch (std::exception const& hs_error)
 {
@@ -898,7 +898,7 @@ catch (...)
 static void* hs_cast_653edf8b(void* hs_self) try
 {
     clearLastError();
-    return const_cast<ServerPlayer*>(dynamic_cast<ServerPlayer const*>(static_cast<Actor const*>(hs_self)));
+    return static_cast<ServerPlayer*>(ServerPlayer::tryGetFromEntity(static_cast<Actor*>(hs_self)->getEntityContext(), false));
 }
 catch (std::exception const& hs_error)
 {
@@ -12147,7 +12147,7 @@ catch (...)
 static void* hs_cast_5c298f62(void* hs_self) try
 {
     clearLastError();
-    return const_cast<Player*>(dynamic_cast<Player const*>(static_cast<Mob const*>(hs_self)));
+    return static_cast<Player*>(Player::tryGetFromEntity(static_cast<Mob*>(hs_self)->getEntityContext(), false));
 }
 catch (std::exception const& hs_error)
 {
@@ -12163,7 +12163,7 @@ catch (...)
 static void* hs_cast_0dcacd6b(void* hs_self) try
 {
     clearLastError();
-    return const_cast<ServerPlayer*>(dynamic_cast<ServerPlayer const*>(static_cast<Mob const*>(hs_self)));
+    return static_cast<ServerPlayer*>(ServerPlayer::tryGetFromEntity(static_cast<Mob*>(hs_self)->getEntityContext(), false));
 }
 catch (std::exception const& hs_error)
 {
@@ -13463,7 +13463,7 @@ catch (...)
 static void* hs_cast_b11212ac(void* hs_self) try
 {
     clearLastError();
-    return const_cast<ServerPlayer*>(dynamic_cast<ServerPlayer const*>(static_cast<Player const*>(hs_self)));
+    return static_cast<ServerPlayer*>(ServerPlayer::tryGetFromEntity(static_cast<Player*>(hs_self)->getEntityContext(), false));
 }
 catch (std::exception const& hs_error)
 {
