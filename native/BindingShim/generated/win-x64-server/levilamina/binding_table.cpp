@@ -11246,7 +11246,7 @@ catch (...)
 static void hs_method_c595fcc8(void* hs_self, const char* msgId_data, std::size_t msgId_size, void* const* params_data, std::size_t params_count) try
 {
     clearLastError();
-    ([&]{ auto* hs_out = static_cast<CommandOutput*>(hs_self); hs_out->mMessages.emplace_back(CommandOutputMessageType::Error, std::string(msgId_data, msgId_size));  }());
+    ([&]{ auto* hs_out = static_cast<CommandOutput*>(hs_self); if (hs_out->mMessages.size() == hs_out->mMessages.capacity()) { std::vector<CommandOutputMessage> hs_rebuilt; hs_rebuilt.reserve(hs_out->mMessages.size() + 1); for (auto const& hs_m : hs_out->mMessages) { hs_rebuilt.emplace_back(); hs_rebuilt.back().mType = hs_m.mType; hs_rebuilt.back().mMessageId = hs_m.mMessageId; hs_rebuilt.back().mParams = hs_m.mParams; } hs_out->mMessages.swap(hs_rebuilt); } hs_out->mMessages.emplace_back(CommandOutputMessageType::Error, std::string(msgId_data, msgId_size));  }());
 }
 catch (std::exception const& hs_error)
 {
@@ -11406,7 +11406,7 @@ catch (...)
 static void hs_method_c9d0e73c(void* hs_self, const char* msgId_data, std::size_t msgId_size, void* const* params_data, std::size_t params_count) try
 {
     clearLastError();
-    ([&]{ auto* hs_out = static_cast<CommandOutput*>(hs_self); hs_out->mMessages.emplace_back(CommandOutputMessageType::Success, std::string(msgId_data, msgId_size)); hs_out->mSuccessCount++; }());
+    ([&]{ auto* hs_out = static_cast<CommandOutput*>(hs_self); if (hs_out->mMessages.size() == hs_out->mMessages.capacity()) { std::vector<CommandOutputMessage> hs_rebuilt; hs_rebuilt.reserve(hs_out->mMessages.size() + 1); for (auto const& hs_m : hs_out->mMessages) { hs_rebuilt.emplace_back(); hs_rebuilt.back().mType = hs_m.mType; hs_rebuilt.back().mMessageId = hs_m.mMessageId; hs_rebuilt.back().mParams = hs_m.mParams; } hs_out->mMessages.swap(hs_rebuilt); } hs_out->mMessages.emplace_back(CommandOutputMessageType::Success, std::string(msgId_data, msgId_size)); hs_out->mSuccessCount++; }());
 }
 catch (std::exception const& hs_error)
 {
