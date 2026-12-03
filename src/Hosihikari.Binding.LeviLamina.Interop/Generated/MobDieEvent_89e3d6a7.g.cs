@@ -40,9 +40,9 @@ public sealed unsafe partial class MobDieEvent : global::System.IDisposable
         return __hs_handle;
     }
 
-    public static MobDieEvent? Create(nint mob, global::Hosihikari.Binding.LeviLamina.Interop.ActorDamageSource source)
+    public static MobDieEvent? Create(global::Hosihikari.Binding.LeviLamina.Interop.Mob mob, global::Hosihikari.Binding.LeviLamina.Interop.ActorDamageSource source)
     {
-        var handle = NativeMethods.TablePtr->C0.hs_create_cf30b76c((void*)mob, (void*)source.Handle);
+        var handle = NativeMethods.TablePtr->C0.hs_create_cf30b76c((void*)mob.Handle, (void*)source.Handle);
         if (handle == null)
         {
             NativeMethods.GetLastError();

@@ -1301,6 +1301,28 @@ public sealed unsafe partial class ServerPlayer : global::System.IDisposable
         throw new global::System.NotSupportedException("BindingShim cannot project this member: optional record parameter 'PlayerPartyInfo' is abstract or not copy-constructible.");
 
 
+    public global::Hosihikari.Binding.LeviLamina.Interop.Actor? AsActor()
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_cast_f2ff8700((void*)__hosihikari_shim_handle);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.Actor((nint)__hs_handle, false);
+    }
+
+    public global::Hosihikari.Binding.LeviLamina.Interop.Mob? AsMob()
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_cast_21b5b408((void*)__hosihikari_shim_handle);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.Mob((nint)__hs_handle, false);
+    }
+
     public global::Hosihikari.Binding.LeviLamina.Interop.Player? AsPlayer()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_cast_65bc0bd4((void*)__hosihikari_shim_handle);

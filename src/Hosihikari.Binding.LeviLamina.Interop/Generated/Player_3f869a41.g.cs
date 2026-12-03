@@ -3403,6 +3403,28 @@ public sealed unsafe partial class Player
     public void Destroy() =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the class has no accessible destructor.");
 
+    public global::Hosihikari.Binding.LeviLamina.Interop.Actor? AsActor()
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_cast_2b65b8e7((void*)__hosihikari_shim_handle);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.Actor((nint)__hs_handle, false);
+    }
+
+    public global::Hosihikari.Binding.LeviLamina.Interop.Mob? AsMob()
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_cast_986f143f((void*)__hosihikari_shim_handle);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.Mob((nint)__hs_handle, false);
+    }
+
     public global::Hosihikari.Binding.LeviLamina.Interop.ServerPlayer? TryAsServerPlayer()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_cast_b11212ac((void*)__hosihikari_shim_handle);

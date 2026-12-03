@@ -1941,7 +1941,7 @@ public sealed unsafe partial class Actor
         return new global::Hosihikari.Binding.LeviLamina.Interop.ActorUniqueID((nint)__hs_handle, false);
     }
 
-    public nint? getOwner()
+    public global::Hosihikari.Binding.LeviLamina.Interop.Mob? getOwner()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_17631096((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -1949,7 +1949,7 @@ public sealed unsafe partial class Actor
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.Mob((nint)__hs_handle, false);
     }
 
     public int getOwnerEntityType()
@@ -3802,4 +3802,37 @@ public sealed unsafe partial class Actor
     [global::System.Obsolete("BindingShim cannot project this member: the class has no accessible destructor.", false)]
     public void Destroy() =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the class has no accessible destructor.");
+
+    public global::Hosihikari.Binding.LeviLamina.Interop.Mob? TryAsMob()
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_cast_dc5f14ef((void*)__hosihikari_shim_handle);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.Mob((nint)__hs_handle, false);
+    }
+
+    public global::Hosihikari.Binding.LeviLamina.Interop.Player? TryAsPlayer()
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_cast_4ae8aaa1((void*)__hosihikari_shim_handle);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.Player((nint)__hs_handle, false);
+    }
+
+    public global::Hosihikari.Binding.LeviLamina.Interop.ServerPlayer? TryAsServerPlayer()
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_cast_653edf8b((void*)__hosihikari_shim_handle);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.ServerPlayer((nint)__hs_handle, false);
+    }
 }

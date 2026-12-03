@@ -40,9 +40,9 @@ public sealed unsafe partial class SpawnedMobEvent : global::System.IDisposable
         return __hs_handle;
     }
 
-    public static SpawnedMobEvent? Create(nint? mob, nint blockSource, nint identifier, global::Hosihikari.Binding.LeviLamina.Interop.Actor? spawner, global::Hosihikari.Binding.LeviLamina.Interop.Vec3 pos, nint naturalSpawn, nint surface, nint fromSpawner)
+    public static SpawnedMobEvent? Create(global::Hosihikari.Binding.LeviLamina.Interop.Mob? mob, nint blockSource, nint identifier, global::Hosihikari.Binding.LeviLamina.Interop.Actor? spawner, global::Hosihikari.Binding.LeviLamina.Interop.Vec3 pos, nint naturalSpawn, nint surface, nint fromSpawner)
     {
-        var handle = NativeMethods.TablePtr->C0.hs_create_6f129826((void*)(mob ?? 0), (void*)blockSource, (void*)identifier, (void*)(spawner?.Handle ?? 0), (void*)pos.Handle, (void*)naturalSpawn, (void*)surface, (void*)fromSpawner, mob is not null, spawner is not null);
+        var handle = NativeMethods.TablePtr->C0.hs_create_6f129826((void*)(mob?.Handle ?? 0), (void*)blockSource, (void*)identifier, (void*)(spawner?.Handle ?? 0), (void*)pos.Handle, (void*)naturalSpawn, (void*)surface, (void*)fromSpawner, mob is not null, spawner is not null);
         if (handle == null)
         {
             NativeMethods.GetLastError();
@@ -52,11 +52,16 @@ public sealed unsafe partial class SpawnedMobEvent : global::System.IDisposable
         return new SpawnedMobEvent((nint)handle);
     }
 
-    public nint? mob()
+    public global::Hosihikari.Binding.LeviLamina.Interop.Mob? mob()
     {
         var __hs_hasValue = false;
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_e638bb16((void*)__hosihikari_shim_handle, &__hs_hasValue);
-        return __hs_hasValue ? (nint)__hs_handle : null;
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            if (!__hs_hasValue) { return null; }
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.Mob((nint)__hs_handle, false);
     }
 
     public void serialize(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag arg0)
