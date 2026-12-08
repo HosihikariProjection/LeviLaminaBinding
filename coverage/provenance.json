@@ -1,12 +1,12 @@
 {
     "generator":  "Hosihikari.Binding.Generator 0.3.0 (IR 1.8.0)",
     "irVersion":  "1.8.0",
-    "irManifestSha256":  "sha256:3c0fb4d291047d769cd9d1e243affb49cdb343e4c308ce52a5ab9b2c0d0fee77",
-    "carrierCommit":  "b6b6bbf005203eea9eace18ce3e5967970a6795d",
+    "irManifestSha256":  "sha256:970e859150c7384e91bb60c47ca69044d0550ecec4817d17aedf68d0fd32ca73",
+    "carrierCommit":  "9a5a19c926acf78118e0bb93c5e02276d64f114b",
     "surface":  "levilamina",
     "configuration":  "win-x64-server",
     "mode":  "link-carrier",
     "tableVersion":  1,
-    "functions":  7243,
-    "coverageManifestSha256":  "sha256:6cd26202bb83db3deb869c034f1617d8ce5b4649028519f268d9c5a5002f2e67"
+    "functions":  7597,
+    "coverageManifestSha256":  "sha256:61c74f5cd08ae111fb934583d1cd9756322012f04fea3f7f78c1084d100ae27f"
 }

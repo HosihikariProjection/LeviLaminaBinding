@@ -5,20 +5,20 @@
 namespace Hosihikari.Binding.LeviLamina.Interop.ll;
 
 [global::System.Obsolete("BindingShim cannot project any member of this type; it is exported for type identity only.", false)]
-public sealed partial class TypedStorageType_8ULL__8ULL__ResourcePackManager___
+public sealed partial class TypedStorageType_8ULL__24ULL__gsl__not_null_Bedrock__NonOwnerPointer_LevelData___
 {
     private nint __hosihikari_shim_handle;
     private readonly bool _ownsHandle;
 
-    public TypedStorageType_8ULL__8ULL__ResourcePackManager___(nint handle) : this(handle, true) { }
+    public TypedStorageType_8ULL__24ULL__gsl__not_null_Bedrock__NonOwnerPointer_LevelData___(nint handle) : this(handle, true) { }
 
-    internal TypedStorageType_8ULL__8ULL__ResourcePackManager___(nint handle, bool ownsHandle)
+    internal TypedStorageType_8ULL__24ULL__gsl__not_null_Bedrock__NonOwnerPointer_LevelData___(nint handle, bool ownsHandle)
     {
         __hosihikari_shim_handle = handle;
         _ownsHandle = ownsHandle;
     }
 
-    public static TypedStorageType_8ULL__8ULL__ResourcePackManager___ Borrow(nint handle) => new TypedStorageType_8ULL__8ULL__ResourcePackManager___(handle, false);
+    public static TypedStorageType_8ULL__24ULL__gsl__not_null_Bedrock__NonOwnerPointer_LevelData___ Borrow(nint handle) => new TypedStorageType_8ULL__24ULL__gsl__not_null_Bedrock__NonOwnerPointer_LevelData___(handle, false);
 
     public nint Handle => __hosihikari_shim_handle;
 
