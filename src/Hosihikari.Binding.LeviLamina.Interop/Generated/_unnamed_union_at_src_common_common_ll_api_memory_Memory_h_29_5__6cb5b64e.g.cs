@@ -5,20 +5,20 @@
 namespace Hosihikari.Binding.LeviLamina.Interop;
 
 [global::System.Obsolete("BindingShim cannot project any member of this type; it is exported for type identity only.", false)]
-public sealed partial class _unnamed_union_at_src_ll_api_memory_Memory_h_29_5_
+public sealed partial class _unnamed_union_at_src_common_common_ll_api_memory_Memory_h_29_5_
 {
     private nint __hosihikari_shim_handle;
     private readonly bool _ownsHandle;
 
-    public _unnamed_union_at_src_ll_api_memory_Memory_h_29_5_(nint handle) : this(handle, true) { }
+    public _unnamed_union_at_src_common_common_ll_api_memory_Memory_h_29_5_(nint handle) : this(handle, true) { }
 
-    internal _unnamed_union_at_src_ll_api_memory_Memory_h_29_5_(nint handle, bool ownsHandle)
+    internal _unnamed_union_at_src_common_common_ll_api_memory_Memory_h_29_5_(nint handle, bool ownsHandle)
     {
         __hosihikari_shim_handle = handle;
         _ownsHandle = ownsHandle;
     }
 
-    public static _unnamed_union_at_src_ll_api_memory_Memory_h_29_5_ Borrow(nint handle) => new _unnamed_union_at_src_ll_api_memory_Memory_h_29_5_(handle, false);
+    public static _unnamed_union_at_src_common_common_ll_api_memory_Memory_h_29_5_ Borrow(nint handle) => new _unnamed_union_at_src_common_common_ll_api_memory_Memory_h_29_5_(handle, false);
 
     public nint Handle => __hosihikari_shim_handle;
 

@@ -4,7 +4,7 @@
 
 namespace Hosihikari.Binding.LeviLamina.Interop.ll.string_utils.CodePage;
 
-public enum _unnamed_enum_at_src_ll_api_utils_StringUtils_h_181_1_ : uint
+public enum _unnamed_enum_at_src_common_common_ll_api_utils_StringUtils_h_181_1_ : uint
 {
     DefaultACP = 0,
     ThreadACP = 3,
