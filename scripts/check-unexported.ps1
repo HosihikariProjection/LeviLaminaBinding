@@ -195,12 +195,24 @@ Write-Output "undefined on the covered classes: $($OnSurface.Count)"
 Write-Output "in the list: $($InList.Count)"
 
 function Get-ShortKey([string]$symbol) {
-    # Mirrors the generator's own key: the last `A::b(` in the demangled signature. Splitting
-    # at the first `(` is wrong — `__declspec(dllimport)` carries one.
-    $matches = [regex]::Matches($symbol, '([A-Za-z_]\w*)::([^\s(]+)\(')
-    if ($matches.Count -eq 0) { return $symbol }
-    $last = $matches[$matches.Count - 1]
-    return "$($last.Groups[1].Value)::$($last.Groups[2].Value)"
+    # Mirrors the generator's own key: the last `::` segment before the parameter list, and
+    # only its leaf class — `ServerTelemetryData::operator=`, not the namespaced spelling.
+    # The only parenthesis before the parameter list is a `__declspec(...)` attribute, so it
+    # is stripped first; return types can carry `::` and `<...>` and must not confuse the cut.
+    $text = $symbol
+    while ($text.StartsWith('__declspec(')) {
+        $close = $text.IndexOf(')')
+        if ($close -lt 0) { break }
+        $text = $text.Substring($close + 1).TrimStart()
+    }
+    $head = ($text -split '\(')[0]
+    $separator = $head.LastIndexOf('::')
+    if ($separator -le 0) { return $symbol }
+    $member = $head.Substring($separator + 2)
+    $classPart = $head.Substring(0, $separator)
+    $leaf = [regex]::Match($classPart, '([A-Za-z_]\w*)\s*$')
+    if (-not $leaf.Success) { return $symbol }
+    return "$($leaf.Groups[1].Value)::$member"
 }
 
 # A clean link still has something to write when only the carrier line is stale, so the
