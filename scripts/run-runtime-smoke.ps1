@@ -2,6 +2,7 @@ param(
     [Parameter(Mandatory = $true)]
     [string]$ServerRoot,
     [string]$GeneratorRoot = "",
+    [string]$LeviLaminaRoot = "",
     [string]$LlvmRoot = "$env:LOCALAPPDATA\Temp\hosihikari-llvm\clang+llvm-23.1.0-x86_64-pc-windows-msvc",
     [int]$TimeoutSeconds = 120
 )
@@ -15,6 +16,11 @@ if ([string]::IsNullOrWhiteSpace($GeneratorRoot)) {
 } else {
     $GeneratorRoot = (Resolve-Path $GeneratorRoot).Path
 }
+if ([string]::IsNullOrWhiteSpace($LeviLaminaRoot)) {
+    $LeviLaminaRoot = (Resolve-Path (Join-Path $RepoRoot "..\Third\LeviLamina")).Path
+} else {
+    $LeviLaminaRoot = (Resolve-Path $LeviLaminaRoot).Path
+}
 
 $ServerExecutable = Join-Path $ServerRoot "bedrock_server_mod.exe"
 if (-not (Test-Path $ServerExecutable)) {
@@ -25,7 +31,7 @@ dotnet build (Join-Path $RepoRoot "Hosihikari.Binding.LeviLamina.slnx") -c Relea
 if ($LASTEXITCODE -ne 0) {
     throw "dotnet build failed with exit code $LASTEXITCODE."
 }
-& (Join-Path $RepoRoot "native\BindingShim\build.ps1") -LlvmRoot $LlvmRoot -GeneratorRoot $GeneratorRoot
+& (Join-Path $RepoRoot "native\BindingShim\build.ps1") -LlvmRoot $LlvmRoot -GeneratorRoot $GeneratorRoot -LeviLaminaRoot $LeviLaminaRoot
 if ($LASTEXITCODE -ne 0) {
     throw "the shim build failed with exit code $LASTEXITCODE."
 }

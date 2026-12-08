@@ -4,20 +4,20 @@
 
 namespace Hosihikari.Binding.LeviLamina.Interop.ll;
 
-public sealed unsafe partial class UntypedStorage_8ULL__376ULL_ : global::System.IDisposable
+public sealed unsafe partial class UntypedStorage_8ULL__48ULL_ : global::System.IDisposable
 {
     private nint __hosihikari_shim_handle;
     private readonly bool _ownsHandle;
 
-    public UntypedStorage_8ULL__376ULL_(nint handle) : this(handle, true) { }
+    public UntypedStorage_8ULL__48ULL_(nint handle) : this(handle, true) { }
 
-    internal UntypedStorage_8ULL__376ULL_(nint handle, bool ownsHandle)
+    internal UntypedStorage_8ULL__48ULL_(nint handle, bool ownsHandle)
     {
         __hosihikari_shim_handle = handle;
         _ownsHandle = ownsHandle;
     }
 
-    public static UntypedStorage_8ULL__376ULL_ Borrow(nint handle) => new UntypedStorage_8ULL__376ULL_(handle, false);
+    public static UntypedStorage_8ULL__48ULL_ Borrow(nint handle) => new UntypedStorage_8ULL__48ULL_(handle, false);
 
     public nint Handle => __hosihikari_shim_handle;
 
@@ -43,7 +43,7 @@ public sealed unsafe partial class UntypedStorage_8ULL__376ULL_ : global::System
     // The native field type is not projected; this is the address of the field storage.
     public nint data_Address
     {
-        get => (nint)NativeMethods.TablePtr->C0.hs_get_dfe62dd9((void*)__hosihikari_shim_handle);
+        get => (nint)NativeMethods.TablePtr->C0.hs_get_798313fc((void*)__hosihikari_shim_handle);
     }
 
     public void Dispose()
@@ -52,7 +52,7 @@ public sealed unsafe partial class UntypedStorage_8ULL__376ULL_ : global::System
         {
             if (_ownsHandle)
             {
-                NativeMethods.TablePtr->C0.hs_destroy_647ec964((void*)__hosihikari_shim_handle);
+                NativeMethods.TablePtr->C0.hs_destroy_ec725f95((void*)__hosihikari_shim_handle);
             }
 
             __hosihikari_shim_handle = 0;
