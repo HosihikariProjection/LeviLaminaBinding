@@ -40,6 +40,12 @@ public sealed unsafe partial class ServiceIdView : global::System.IDisposable
         return __hs_handle;
     }
 
+    public ulong hash
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_2a9a8084((void*)__hosihikari_shim_handle);
+        set => NativeMethods.TablePtr->C0.hs_set_2a9a8084((void*)__hosihikari_shim_handle, value);
+    }
+
     [global::System.Obsolete("BindingShim cannot project this member: the class stores borrowed strings but the constructor has no string parameter.", false)]
     public static ServiceIdView Create(nint id) =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the class stores borrowed strings but the constructor has no string parameter.");

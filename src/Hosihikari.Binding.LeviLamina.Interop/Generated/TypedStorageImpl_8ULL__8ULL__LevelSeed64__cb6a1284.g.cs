@@ -65,7 +65,7 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__8ULL__LevelSeed64_
         return (nint)__hs_handle;
     }
 
-    public nint? get_d358a088()
+    public global::Hosihikari.Binding.LeviLamina.Interop.LevelSeed64? get_d358a088()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_d358a088((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -73,7 +73,7 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__8ULL__LevelSeed64_
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.LevelSeed64((nint)__hs_handle, false);
     }
 
     public nint? get_714bd8fe()
@@ -87,7 +87,7 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__8ULL__LevelSeed64_
         return (nint)__hs_handle;
     }
 
-    public nint? get_52b59242()
+    public global::Hosihikari.Binding.LeviLamina.Interop.LevelSeed64? get_52b59242()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_52b59242((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -95,10 +95,10 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__8ULL__LevelSeed64_
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.LevelSeed64((nint)__hs_handle, false);
     }
 
-    public nint? operator_LevelSeed64__()
+    public global::Hosihikari.Binding.LeviLamina.Interop.LevelSeed64? operator_LevelSeed64__()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_a2168098((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -106,10 +106,10 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__8ULL__LevelSeed64_
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.LevelSeed64((nint)__hs_handle, false);
     }
 
-    public nint? operator_const_LevelSeed64__()
+    public global::Hosihikari.Binding.LeviLamina.Interop.LevelSeed64? operator_const_LevelSeed64__()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_454bd234((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -117,7 +117,7 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__8ULL__LevelSeed64_
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.LevelSeed64((nint)__hs_handle, false);
     }
 
     public nint? operator_multiply_0dac9f7d()
@@ -131,7 +131,7 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__8ULL__LevelSeed64_
         return (nint)__hs_handle;
     }
 
-    public nint? operator_multiply_0cc5c217()
+    public global::Hosihikari.Binding.LeviLamina.Interop.LevelSeed64? operator_multiply_0cc5c217()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_0cc5c217((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -139,7 +139,7 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__8ULL__LevelSeed64_
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.LevelSeed64((nint)__hs_handle, false);
     }
 
     public nint? operator_multiply_460e38df()
@@ -153,7 +153,7 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__8ULL__LevelSeed64_
         return (nint)__hs_handle;
     }
 
-    public nint? operator_multiply_7d390580()
+    public global::Hosihikari.Binding.LeviLamina.Interop.LevelSeed64? operator_multiply_7d390580()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_7d390580((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -161,10 +161,10 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__8ULL__LevelSeed64_
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.LevelSeed64((nint)__hs_handle, false);
     }
 
-    public nint? operator_operator___6468411a()
+    public global::Hosihikari.Binding.LeviLamina.Interop.LevelSeed64? operator_operator___6468411a()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_6468411a((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -172,10 +172,10 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__8ULL__LevelSeed64_
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.LevelSeed64((nint)__hs_handle, false);
     }
 
-    public nint? operator_operator___1e65305a()
+    public global::Hosihikari.Binding.LeviLamina.Interop.LevelSeed64? operator_operator___1e65305a()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_1e65305a((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -183,10 +183,10 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__8ULL__LevelSeed64_
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.LevelSeed64((nint)__hs_handle, false);
     }
 
-    public nint? operator_assign_ef589258(nint u)
+    public global::Hosihikari.Binding.LeviLamina.Interop.LevelSeed64? operator_assign_ef589258(nint u)
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_ef589258((void*)__hosihikari_shim_handle, (void*)u);
         if (__hs_handle == null)
@@ -194,7 +194,7 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__8ULL__LevelSeed64_
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.LevelSeed64((nint)__hs_handle, false);
     }
 
     [global::System.Obsolete("BindingShim cannot project this member: template move assignment operators are not projected.", false)]

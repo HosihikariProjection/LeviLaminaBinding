@@ -40,6 +40,12 @@ public sealed unsafe partial class MultiListener_ll__event__ServiceRegisterEvent
         return __hs_handle;
     }
 
+    // The native field type is not projected; this is the address of the field storage.
+    public nint modPtr_Address
+    {
+        get => (nint)NativeMethods.TablePtr->C0.hs_get_f5c1d0e6((void*)__hosihikari_shim_handle);
+    }
+
     public void call(global::Hosihikari.Binding.LeviLamina.Interop.ll.@event.Event @event)
     {
         NativeMethods.TablePtr->C0.hs_method_8a180774((void*)__hosihikari_shim_handle, (void*)@event.Handle);

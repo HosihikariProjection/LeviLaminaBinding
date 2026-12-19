@@ -40,9 +40,9 @@ public sealed unsafe partial class ExecutedCommandEvent : global::System.IDispos
         return __hs_handle;
     }
 
-    public static ExecutedCommandEvent? Create(nint result, nint minecraftCommands, nint commandContext, nint suppressOutput)
+    public static ExecutedCommandEvent? Create(nint result, nint minecraftCommands, global::Hosihikari.Binding.LeviLamina.Interop.CommandContext commandContext, nint suppressOutput)
     {
-        var handle = NativeMethods.TablePtr->C0.hs_create_81bc3e26((void*)result, (void*)minecraftCommands, (void*)commandContext, (void*)suppressOutput);
+        var handle = NativeMethods.TablePtr->C0.hs_create_81bc3e26((void*)result, (void*)minecraftCommands, (void*)commandContext.Handle, (void*)suppressOutput);
         if (handle == null)
         {
             NativeMethods.GetLastError();

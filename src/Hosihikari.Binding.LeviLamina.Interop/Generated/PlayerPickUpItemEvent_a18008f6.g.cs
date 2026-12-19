@@ -40,9 +40,9 @@ public sealed unsafe partial class PlayerPickUpItemEvent : global::System.IDispo
         return __hs_handle;
     }
 
-    public static PlayerPickUpItemEvent? Create(global::Hosihikari.Binding.LeviLamina.Interop.Player player, nint itemActor, nint orgCount, nint favoredSlot)
+    public static PlayerPickUpItemEvent? Create(global::Hosihikari.Binding.LeviLamina.Interop.Player player, global::Hosihikari.Binding.LeviLamina.Interop.ItemActor itemActor, nint orgCount, nint favoredSlot)
     {
-        var handle = NativeMethods.TablePtr->C0.hs_create_15b0298b((void*)player.Handle, (void*)itemActor, (void*)orgCount, (void*)favoredSlot);
+        var handle = NativeMethods.TablePtr->C0.hs_create_15b0298b((void*)player.Handle, (void*)itemActor.Handle, (void*)orgCount, (void*)favoredSlot);
         if (handle == null)
         {
             NativeMethods.GetLastError();
@@ -68,7 +68,7 @@ public sealed unsafe partial class PlayerPickUpItemEvent : global::System.IDispo
         return (nint)__hs_handle;
     }
 
-    public nint? itemActor()
+    public global::Hosihikari.Binding.LeviLamina.Interop.ItemActor? itemActor()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_ecadd0cc((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -76,7 +76,7 @@ public sealed unsafe partial class PlayerPickUpItemEvent : global::System.IDispo
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.ItemActor((nint)__hs_handle, false);
     }
 
     public nint? orgCount()

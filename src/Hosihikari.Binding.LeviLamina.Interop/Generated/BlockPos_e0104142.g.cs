@@ -40,6 +40,160 @@ public sealed unsafe partial class BlockPos : global::System.IDisposable
         return __hs_handle;
     }
 
+    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
+    public static nint MAX() =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+
+    public static global::Hosihikari.Binding.LeviLamina.Interop.BlockPos? MIN()
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_method_82acdb52();
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.BlockPos((nint)__hs_handle, false);
+    }
+
+    public static global::Hosihikari.Binding.LeviLamina.Interop.BlockPos? ZERO()
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_method_49fbab50();
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.BlockPos((nint)__hs_handle, false);
+    }
+
+    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
+    public static void bindType(nint ctx) =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+
+    public global::Hosihikari.Binding.LeviLamina.Interop.Vec3? bottomCenter()
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_method_7355f8d4((void*)__hosihikari_shim_handle);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.Vec3((nint)__hs_handle);
+    }
+
+    public global::Hosihikari.Binding.LeviLamina.Interop.Vec3? center()
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_method_b935aafb((void*)__hosihikari_shim_handle);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.Vec3((nint)__hs_handle);
+    }
+
+    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
+    public nint east() =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+
+    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
+    public nint north() =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+
+    public global::Hosihikari.Binding.LeviLamina.Interop.AABB? operator_AABB()
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_method_b593f23f((void*)__hosihikari_shim_handle);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.AABB((nint)__hs_handle);
+    }
+
+    [global::System.Obsolete("BindingShim cannot project this member: by-value return type 'BoundingBox' is not a known bindable declaration.", false)]
+    public nint operator_BoundingBox() =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: by-value return type 'BoundingBox' is not a known bindable declaration.");
+
+    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
+    public nint south() =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+
+    public string toString()
+    {
+        var __hs_view = NativeMethods.TablePtr->C0.hs_method_d78cffb5((void*)__hosihikari_shim_handle);
+        return global::System.Text.Encoding.UTF8.GetString(__hs_view.Data, checked((int)__hs_view.Size));
+    }
+
+    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
+    public nint west() =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+
+    public int b
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_b5e88996((void*)__hosihikari_shim_handle);
+        set => NativeMethods.TablePtr->C0.hs_set_b5e88996((void*)__hosihikari_shim_handle, value);
+    }
+
+    public int g
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_0406c54f((void*)__hosihikari_shim_handle);
+        set => NativeMethods.TablePtr->C0.hs_set_0406c54f((void*)__hosihikari_shim_handle, value);
+    }
+
+    public int p
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_90615db0((void*)__hosihikari_shim_handle);
+        set => NativeMethods.TablePtr->C0.hs_set_90615db0((void*)__hosihikari_shim_handle, value);
+    }
+
+    public int r
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_74e9b1d1((void*)__hosihikari_shim_handle);
+        set => NativeMethods.TablePtr->C0.hs_set_74e9b1d1((void*)__hosihikari_shim_handle, value);
+    }
+
+    public int s
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_58dba23b((void*)__hosihikari_shim_handle);
+        set => NativeMethods.TablePtr->C0.hs_set_58dba23b((void*)__hosihikari_shim_handle, value);
+    }
+
+    public int t
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_b3c681cf((void*)__hosihikari_shim_handle);
+        set => NativeMethods.TablePtr->C0.hs_set_b3c681cf((void*)__hosihikari_shim_handle, value);
+    }
+
+    public int x
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_94e8be97((void*)__hosihikari_shim_handle);
+        set => NativeMethods.TablePtr->C0.hs_set_94e8be97((void*)__hosihikari_shim_handle, value);
+    }
+
+    public int y
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_461cc540((void*)__hosihikari_shim_handle);
+        set => NativeMethods.TablePtr->C0.hs_set_461cc540((void*)__hosihikari_shim_handle, value);
+    }
+
+    public int z
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_45e7961c((void*)__hosihikari_shim_handle);
+        set => NativeMethods.TablePtr->C0.hs_set_45e7961c((void*)__hosihikari_shim_handle, value);
+    }
+
+    public global::Hosihikari.Binding.LeviLamina.Interop.ll.math.intN3_BlockPos_? AsintN3_BlockPos_()
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_cast_b4cf40fd((void*)__hosihikari_shim_handle);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.ll.math.intN3_BlockPos_((nint)__hs_handle, false);
+    }
+
     public void Dispose()
     {
         if (__hosihikari_shim_handle != 0)

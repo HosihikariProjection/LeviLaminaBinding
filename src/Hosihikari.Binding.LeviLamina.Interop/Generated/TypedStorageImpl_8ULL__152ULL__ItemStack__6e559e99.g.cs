@@ -65,7 +65,7 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__152ULL__ItemStack_
         return (nint)__hs_handle;
     }
 
-    public nint? get_bcc55a84()
+    public global::Hosihikari.Binding.LeviLamina.Interop.ItemStack? get_bcc55a84()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_bcc55a84((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -73,7 +73,7 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__152ULL__ItemStack_
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.ItemStack((nint)__hs_handle, false);
     }
 
     public nint? get_1ca65bfb()
@@ -87,7 +87,7 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__152ULL__ItemStack_
         return (nint)__hs_handle;
     }
 
-    public nint? get_09cbf1bc()
+    public global::Hosihikari.Binding.LeviLamina.Interop.ItemStack? get_09cbf1bc()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_09cbf1bc((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -95,10 +95,10 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__152ULL__ItemStack_
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.ItemStack((nint)__hs_handle, false);
     }
 
-    public nint? operator_ItemStack__()
+    public global::Hosihikari.Binding.LeviLamina.Interop.ItemStack? operator_ItemStack__()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_2eca64e1((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -106,10 +106,10 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__152ULL__ItemStack_
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.ItemStack((nint)__hs_handle, false);
     }
 
-    public nint? operator_const_ItemStack__()
+    public global::Hosihikari.Binding.LeviLamina.Interop.ItemStack? operator_const_ItemStack__()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_8a92eb03((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -117,7 +117,7 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__152ULL__ItemStack_
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.ItemStack((nint)__hs_handle, false);
     }
 
     public nint? operator_multiply_dfd36965()
@@ -131,7 +131,7 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__152ULL__ItemStack_
         return (nint)__hs_handle;
     }
 
-    public nint? operator_multiply_b478aa04()
+    public global::Hosihikari.Binding.LeviLamina.Interop.ItemStack? operator_multiply_b478aa04()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_b478aa04((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -139,7 +139,7 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__152ULL__ItemStack_
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.ItemStack((nint)__hs_handle, false);
     }
 
     public nint? operator_multiply_2f96df3d()
@@ -153,7 +153,7 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__152ULL__ItemStack_
         return (nint)__hs_handle;
     }
 
-    public nint? operator_multiply_23f68d34()
+    public global::Hosihikari.Binding.LeviLamina.Interop.ItemStack? operator_multiply_23f68d34()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_23f68d34((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -161,10 +161,10 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__152ULL__ItemStack_
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.ItemStack((nint)__hs_handle, false);
     }
 
-    public nint? operator_operator___35bd0a28()
+    public global::Hosihikari.Binding.LeviLamina.Interop.ItemStack? operator_operator___35bd0a28()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_35bd0a28((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -172,10 +172,10 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__152ULL__ItemStack_
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.ItemStack((nint)__hs_handle, false);
     }
 
-    public nint? operator_operator___5d8b3a6d()
+    public global::Hosihikari.Binding.LeviLamina.Interop.ItemStack? operator_operator___5d8b3a6d()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_5d8b3a6d((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -183,10 +183,10 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__152ULL__ItemStack_
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.ItemStack((nint)__hs_handle, false);
     }
 
-    public nint? operator_assign_bb0fb00e(nint u)
+    public global::Hosihikari.Binding.LeviLamina.Interop.ItemStack? operator_assign_bb0fb00e(nint u)
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_bb0fb00e((void*)__hosihikari_shim_handle, (void*)u);
         if (__hs_handle == null)
@@ -194,7 +194,7 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__152ULL__ItemStack_
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.ItemStack((nint)__hs_handle, false);
     }
 
     [global::System.Obsolete("BindingShim cannot project this member: template move assignment operators are not projected.", false)]

@@ -40,6 +40,60 @@ public sealed unsafe partial class RotatePolicy : global::System.IDisposable
         return __hs_handle;
     }
 
+    public bool cleanup
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_51c41d84((void*)__hosihikari_shim_handle) != 0;
+        set => NativeMethods.TablePtr->C0.hs_set_51c41d84((void*)__hosihikari_shim_handle, value);
+    }
+
+    public bool compress
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_3f0c89c0((void*)__hosihikari_shim_handle) != 0;
+        set => NativeMethods.TablePtr->C0.hs_set_3f0c89c0((void*)__hosihikari_shim_handle, value);
+    }
+
+    public int interval
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_1b868a9f((void*)__hosihikari_shim_handle);
+        set => NativeMethods.TablePtr->C0.hs_set_1b868a9f((void*)__hosihikari_shim_handle, value);
+    }
+
+    public ulong keepUncompressed
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_2529a71a((void*)__hosihikari_shim_handle);
+        set => NativeMethods.TablePtr->C0.hs_set_2529a71a((void*)__hosihikari_shim_handle, value);
+    }
+
+    public int maxAgeDays
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_b4e30798((void*)__hosihikari_shim_handle);
+        set => NativeMethods.TablePtr->C0.hs_set_b4e30798((void*)__hosihikari_shim_handle, value);
+    }
+
+    public ulong maxFileSize
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_4d7a9725((void*)__hosihikari_shim_handle);
+        set => NativeMethods.TablePtr->C0.hs_set_4d7a9725((void*)__hosihikari_shim_handle, value);
+    }
+
+    public ulong maxFiles
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_2e896ea6((void*)__hosihikari_shim_handle);
+        set => NativeMethods.TablePtr->C0.hs_set_2e896ea6((void*)__hosihikari_shim_handle, value);
+    }
+
+    public bool rotateOnOpen
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_e29ed3d1((void*)__hosihikari_shim_handle) != 0;
+        set => NativeMethods.TablePtr->C0.hs_set_e29ed3d1((void*)__hosihikari_shim_handle, value);
+    }
+
+    public ulong totalSizeCap
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_b551db6b((void*)__hosihikari_shim_handle);
+        set => NativeMethods.TablePtr->C0.hs_set_b551db6b((void*)__hosihikari_shim_handle, value);
+    }
+
     public static RotatePolicy? Create()
     {
         var handle = NativeMethods.TablePtr->C0.hs_create_440f50b9();

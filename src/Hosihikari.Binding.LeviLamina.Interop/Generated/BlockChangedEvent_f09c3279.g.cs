@@ -40,9 +40,9 @@ public sealed unsafe partial class BlockChangedEvent : global::System.IDisposabl
         return __hs_handle;
     }
 
-    public static BlockChangedEvent? Create(nint blockSource, nint layer, nint previousBlock, nint newBlock, global::Hosihikari.Binding.LeviLamina.Interop.BlockPos pos)
+    public static BlockChangedEvent? Create(global::Hosihikari.Binding.LeviLamina.Interop.BlockSource blockSource, nint layer, global::Hosihikari.Binding.LeviLamina.Interop.Block previousBlock, global::Hosihikari.Binding.LeviLamina.Interop.Block newBlock, global::Hosihikari.Binding.LeviLamina.Interop.BlockPos pos)
     {
-        var handle = NativeMethods.TablePtr->C0.hs_create_17b1672c((void*)blockSource, (void*)layer, (void*)previousBlock, (void*)newBlock, (void*)pos.Handle);
+        var handle = NativeMethods.TablePtr->C0.hs_create_17b1672c((void*)blockSource.Handle, (void*)layer, (void*)previousBlock.Handle, (void*)newBlock.Handle, (void*)pos.Handle);
         if (handle == null)
         {
             NativeMethods.GetLastError();
@@ -63,7 +63,7 @@ public sealed unsafe partial class BlockChangedEvent : global::System.IDisposabl
         return (nint)__hs_handle;
     }
 
-    public nint? newBlock()
+    public global::Hosihikari.Binding.LeviLamina.Interop.Block? newBlock()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_65b397e1((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -71,7 +71,7 @@ public sealed unsafe partial class BlockChangedEvent : global::System.IDisposabl
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.Block((nint)__hs_handle, false);
     }
 
     public global::Hosihikari.Binding.LeviLamina.Interop.BlockPos? pos()
@@ -85,7 +85,7 @@ public sealed unsafe partial class BlockChangedEvent : global::System.IDisposabl
         return new global::Hosihikari.Binding.LeviLamina.Interop.BlockPos((nint)__hs_handle, false);
     }
 
-    public nint? previousBlock()
+    public global::Hosihikari.Binding.LeviLamina.Interop.Block? previousBlock()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_06e4a59d((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -93,7 +93,7 @@ public sealed unsafe partial class BlockChangedEvent : global::System.IDisposabl
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.Block((nint)__hs_handle, false);
     }
 
     public void serialize(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag arg0)

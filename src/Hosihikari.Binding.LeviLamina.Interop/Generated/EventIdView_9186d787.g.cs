@@ -79,6 +79,12 @@ public sealed unsafe partial class EventIdView : global::System.IDisposable
         }
     }
 
+    public ulong hash
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_3e6dfa4f((void*)__hosihikari_shim_handle);
+        set => NativeMethods.TablePtr->C0.hs_set_3e6dfa4f((void*)__hosihikari_shim_handle, value);
+    }
+
     public global::Hosihikari.Binding.LeviLamina.Interop.ll.hash_utils.HashedIdBase? AsHashedIdBase()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_cast_d045d900((void*)__hosihikari_shim_handle);

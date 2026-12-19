@@ -40,9 +40,9 @@ public sealed unsafe partial class GameTickClock : global::System.IDisposable
         return __hs_handle;
     }
 
-    public static long fromTick(nint tick)
+    public static long fromTick(global::Hosihikari.Binding.LeviLamina.Interop.Tick tick)
     {
-        return NativeMethods.TablePtr->C0.hs_method_e95faeda((void*)tick);
+        return NativeMethods.TablePtr->C0.hs_method_e95faeda((void*)tick.Handle);
     }
 
     public const bool is_steady = false;

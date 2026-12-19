@@ -14,7 +14,7 @@ The LeviLamina LLAPI interop surface for the Hosihikari projection: a CI-generat
 The Interop project builds. The carrier-linked generated Interop, the v1 binding shim table with its `extern "C"` implementations, and the coverage manifest are committed:
 
 - `src/Hosihikari.Binding.LeviLamina.Interop/Generated/` contains the generated native-style C# classes, the C# enums of the exported enumerations with their evaluated values, and `NativeMethods`; deliberately unsupported members are `NotSupportedException` stubs marked `[Obsolete]`, so calls raise compiler warning CS0618; a type with no usable member keeps its type identity and carries the same marker.
-- `native/BindingShim/generated/win-x64-server/levilamina/` contains the 4,957-function table and its implementations.
+- `native/BindingShim/generated/win-x64-server/levilamina/` contains the 9,111-function table and its implementations.
 - `coverage/` contains the coverage manifest, summary, baseline, and provenance.
 
 The host calls `Hosihikari.Binding.LeviLamina.Interop.NativeMethods.Load(path)` before using a generated wrapper. `native/BindingShim/build.ps1` builds the shim with clang-cl against `LeviLamina.lib`, fmt, and prelinked Bedrock imports.
@@ -53,7 +53,7 @@ The plugin validates `NativeMethods.Load`, `EventId`, `Version`, out-of-line `ll
 dotnet build Hosihikari.Binding.LeviLamina.slnx -c Release
 ```
 
-The package version follows the upstream version plus the binding revision (`26.60.14-r0`). The platform for this interop surface is Windows x64.
+The package version follows the upstream version plus the binding revision (`26.60.14-r1`). The platform for this interop surface is Windows x64.
 
 ## Related repositories
 
