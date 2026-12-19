@@ -14,7 +14,7 @@
 Interop 工程可构建。carrier 链接的生成 Interop、v1 绑定垫片函数表及其 `extern "C"` 实现、覆盖清单均已提交：
 
 - `src/Hosihikari.Binding.LeviLamina.Interop/Generated/` 包含生成的原生风格 C# 类、带求值结果的导出枚举 C# 枚举与 `NativeMethods`；有意不支持的成员为带 `[Obsolete]` 标记的 `NotSupportedException` stub，调用时产生编译器警告 CS0618；没有可用成员的类型保留类型身份并带同一标记。
-- `native/BindingShim/generated/win-x64-server/levilamina/` 是 4,957 个函数的函数表与实现。
+- `native/BindingShim/generated/win-x64-server/levilamina/` 是 9,111 个函数的函数表与实现。
 - `coverage/` 包含覆盖清单、汇总、基线与 provenance。
 
 载体在使用生成的包装前调用 `Hosihikari.Binding.LeviLamina.Interop.NativeMethods.Load(path)`。`native/BindingShim/build.ps1` 用 clang-cl 针对 `LeviLamina.lib`、fmt 与 prelink 生成的 Bedrock 导入构建 shim。
@@ -53,7 +53,7 @@ powershell -File scripts/run-runtime-smoke.ps1 -ServerRoot C:\path\to\bedrock-se
 dotnet build Hosihikari.Binding.LeviLamina.slnx -c Release
 ```
 
-包版本跟随上游版本 + 绑定修订（`26.60.14-r0`）。该面的平台是 Windows x64。
+包版本跟随上游版本 + 绑定修订（`26.60.14-r1`）。该面的平台是 Windows x64。
 
 ## 相关仓库
 

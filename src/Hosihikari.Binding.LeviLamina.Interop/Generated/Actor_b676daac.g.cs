@@ -54,19 +54,19 @@ public sealed unsafe partial class Actor
         NativeMethods.TablePtr->C0.hs_method_d5528ec6((void*)__hosihikari_shim_handle);
     }
 
-    public bool __shouldProvideFeedbackOnArmorSet(int slot, nint item)
+    public bool __shouldProvideFeedbackOnArmorSet(int slot, global::Hosihikari.Binding.LeviLamina.Interop.ItemStack item)
     {
-        return NativeMethods.TablePtr->C0.hs_method_1c9ed74e((void*)__hosihikari_shim_handle, slot, (void*)item) != 0;
+        return NativeMethods.TablePtr->C0.hs_method_1c9ed74e((void*)__hosihikari_shim_handle, slot, (void*)item.Handle) != 0;
     }
 
-    public bool __shouldProvideFeedbackOnHandContainerItemSet(byte handSlot, nint item)
+    public bool __shouldProvideFeedbackOnHandContainerItemSet(byte handSlot, global::Hosihikari.Binding.LeviLamina.Interop.ItemStack item)
     {
-        return NativeMethods.TablePtr->C0.hs_method_78e22516((void*)__hosihikari_shim_handle, handSlot, (void*)item) != 0;
+        return NativeMethods.TablePtr->C0.hs_method_78e22516((void*)__hosihikari_shim_handle, handSlot, (void*)item.Handle) != 0;
     }
 
-    public bool _add(nint item)
+    public bool _add(global::Hosihikari.Binding.LeviLamina.Interop.ItemStack item)
     {
-        return NativeMethods.TablePtr->C0.hs_method_d2f63c2a((void*)__hosihikari_shim_handle, (void*)item) != 0;
+        return NativeMethods.TablePtr->C0.hs_method_d2f63c2a((void*)__hosihikari_shim_handle, (void*)item.Handle) != 0;
     }
 
     public void _addAdditionalSaveData(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag tag)
@@ -127,9 +127,9 @@ public sealed unsafe partial class Actor
         return NativeMethods.TablePtr->C0.hs_method_2a99afcb((void*)__hosihikari_shim_handle) != 0;
     }
 
-    public bool _canDestroyBlock(nint block)
+    public bool _canDestroyBlock(global::Hosihikari.Binding.LeviLamina.Interop.Block block)
     {
-        return NativeMethods.TablePtr->C0.hs_method_068ac829((void*)__hosihikari_shim_handle, (void*)block) != 0;
+        return NativeMethods.TablePtr->C0.hs_method_068ac829((void*)__hosihikari_shim_handle, (void*)block.Handle) != 0;
     }
 
     public bool _canDisableShield()
@@ -147,9 +147,9 @@ public sealed unsafe partial class Actor
         return NativeMethods.TablePtr->C0.hs_method_d37e676b((void*)__hosihikari_shim_handle) != 0;
     }
 
-    public bool _canPickupItem(nint item)
+    public bool _canPickupItem(global::Hosihikari.Binding.LeviLamina.Interop.ItemStack item)
     {
-        return NativeMethods.TablePtr->C0.hs_method_3c066f53((void*)__hosihikari_shim_handle, (void*)item) != 0;
+        return NativeMethods.TablePtr->C0.hs_method_3c066f53((void*)__hosihikari_shim_handle, (void*)item.Handle) != 0;
     }
 
     public bool _canPowerJump()
@@ -224,9 +224,9 @@ public sealed unsafe partial class Actor
         NativeMethods.TablePtr->C0.hs_method_b819b0eb((void*)__hosihikari_shim_handle);
     }
 
-    public bool _drop_28a790f0(nint item, bool randomly)
+    public bool _drop(global::Hosihikari.Binding.LeviLamina.Interop.ItemStack item, bool randomly)
     {
-        return NativeMethods.TablePtr->C0.hs_method_28a790f0((void*)__hosihikari_shim_handle, (void*)item, randomly) != 0;
+        return NativeMethods.TablePtr->C0.hs_method_28a790f0((void*)__hosihikari_shim_handle, (void*)item.Handle, randomly) != 0;
     }
 
     [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
@@ -280,9 +280,9 @@ public sealed unsafe partial class Actor
         return NativeMethods.TablePtr->C0.hs_method_4252e10a((void*)__hosihikari_shim_handle, slot);
     }
 
-    public int _getBlockDamageCause(nint block)
+    public int _getBlockDamageCause(global::Hosihikari.Binding.LeviLamina.Interop.Block block)
     {
-        return NativeMethods.TablePtr->C0.hs_method_e7676742((void*)__hosihikari_shim_handle, (void*)block);
+        return NativeMethods.TablePtr->C0.hs_method_e7676742((void*)__hosihikari_shim_handle, (void*)block.Handle);
     }
 
     public float _getBrightness(float a, nint region)
@@ -290,7 +290,7 @@ public sealed unsafe partial class Actor
         return NativeMethods.TablePtr->C0.hs_method_4a143664((void*)__hosihikari_shim_handle, a, (void*)region);
     }
 
-    public nint? _getCarriedItem()
+    public global::Hosihikari.Binding.LeviLamina.Interop.ItemStack? _getCarriedItem()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_07a30010((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -298,7 +298,7 @@ public sealed unsafe partial class Actor
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.ItemStack((nint)__hs_handle, false);
     }
 
     public byte _getCommandPermissionLevel()
@@ -354,7 +354,7 @@ public sealed unsafe partial class Actor
         return global::System.Text.Encoding.UTF8.GetString(__hs_view.Data, checked((int)__hs_view.Size));
     }
 
-    public nint? _getEquippedTotem()
+    public global::Hosihikari.Binding.LeviLamina.Interop.ItemStack? _getEquippedTotem()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_acd01685((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -362,7 +362,7 @@ public sealed unsafe partial class Actor
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.ItemStack((nint)__hs_handle, false);
     }
 
     public string _getExitTip(string kind, uint mode, int scheme)
@@ -385,13 +385,13 @@ public sealed unsafe partial class Actor
         }
     }
 
-    [global::System.Obsolete("BindingShim cannot project this member: by-value return type 'Vec3' has no accessible destructor.", false)]
+    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
     public nint _getFiringPos() =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: by-value return type 'Vec3' has no accessible destructor.");
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: by-value return type 'Vec3' has no accessible destructor.", false)]
+    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
     public nint _getHeadLookVector(float a) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: by-value return type 'Vec3' has no accessible destructor.");
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
     [global::System.Obsolete("BindingShim cannot project this member: by-value return type 'Interaction' is not a known bindable declaration.", false)]
     public nint _getInteraction(nint player, nint location, nint handSlot) =>
@@ -412,9 +412,9 @@ public sealed unsafe partial class Actor
         return NativeMethods.TablePtr->C0.hs_method_f714f9c5((void*)__hosihikari_shim_handle, a);
     }
 
-    [global::System.Obsolete("BindingShim cannot project this member: by-value return type 'Vec3' has no accessible destructor.", false)]
+    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
     public nint _getInterpolatedRidingOffset(float arg0, nint arg1) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: by-value return type 'Vec3' has no accessible destructor.");
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
     public global::Hosihikari.Binding.LeviLamina.Interop.DimensionType? _getLastDeathDimension()
     {
@@ -729,9 +729,9 @@ public sealed unsafe partial class Actor
         NativeMethods.TablePtr->C0.hs_method_4a54adef((void*)__hosihikari_shim_handle);
     }
 
-    public void _setArmor(int slot, nint item)
+    public void _setArmor(int slot, global::Hosihikari.Binding.LeviLamina.Interop.ItemStack item)
     {
-        NativeMethods.TablePtr->C0.hs_method_55fa4e22((void*)__hosihikari_shim_handle, slot, (void*)item);
+        NativeMethods.TablePtr->C0.hs_method_55fa4e22((void*)__hosihikari_shim_handle, slot, (void*)item.Handle);
     }
 
     public void _setAuxValue(int aux)
@@ -739,19 +739,19 @@ public sealed unsafe partial class Actor
         NativeMethods.TablePtr->C0.hs_method_3e352dcb((void*)__hosihikari_shim_handle, aux);
     }
 
-    public void _setCarriedItem(nint item)
+    public void _setCarriedItem(global::Hosihikari.Binding.LeviLamina.Interop.ItemStack item)
     {
-        NativeMethods.TablePtr->C0.hs_method_c1d2bb97((void*)__hosihikari_shim_handle, (void*)item);
+        NativeMethods.TablePtr->C0.hs_method_c1d2bb97((void*)__hosihikari_shim_handle, (void*)item.Handle);
     }
 
-    public void _setEquippedSlot(int slot, nint item)
+    public void _setEquippedSlot(int slot, global::Hosihikari.Binding.LeviLamina.Interop.ItemStack item)
     {
-        NativeMethods.TablePtr->C0.hs_method_0458225c((void*)__hosihikari_shim_handle, slot, (void*)item);
+        NativeMethods.TablePtr->C0.hs_method_0458225c((void*)__hosihikari_shim_handle, slot, (void*)item.Handle);
     }
 
-    public void _setOffhandSlot(nint item)
+    public void _setOffhandSlot(global::Hosihikari.Binding.LeviLamina.Interop.ItemStack item)
     {
-        NativeMethods.TablePtr->C0.hs_method_1e67654b((void*)__hosihikari_shim_handle, (void*)item);
+        NativeMethods.TablePtr->C0.hs_method_1e67654b((void*)__hosihikari_shim_handle, (void*)item.Handle);
     }
 
     public void _setOwner(global::Hosihikari.Binding.LeviLamina.Interop.ActorUniqueID ownerId)
@@ -818,9 +818,9 @@ public sealed unsafe partial class Actor
     public nint _tryCreateAddActorPacket() =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: unique_ptr return type 'Packet' is not a known bindable declaration.");
 
-    public void _useItem(nint item, int itemUseMethod, bool consumeItem)
+    public void _useItem(global::Hosihikari.Binding.LeviLamina.Interop.ItemStackBase item, int itemUseMethod, bool consumeItem)
     {
-        NativeMethods.TablePtr->C0.hs_method_4944d222((void*)__hosihikari_shim_handle, (void*)item, itemUseMethod, consumeItem);
+        NativeMethods.TablePtr->C0.hs_method_4944d222((void*)__hosihikari_shim_handle, (void*)item.Handle, itemUseMethod, consumeItem);
     }
 
     [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
@@ -853,7 +853,7 @@ public sealed unsafe partial class Actor
     }
 
     [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
-    public nint _drop_c4e7248b(nint item, bool randomly) =>
+    public nint _drop(nint item, bool randomly) =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
     public nint? _getAllEffectsNonConst()
@@ -910,9 +910,9 @@ public sealed unsafe partial class Actor
     public void _setDimensionTransitionComponent(nint fromId, nint toId, int portalCooldown) =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
-    public void _setHandContainerItem(nint item, byte handSlot)
+    public void _setHandContainerItem(global::Hosihikari.Binding.LeviLamina.Interop.ItemStack item, byte handSlot)
     {
-        NativeMethods.TablePtr->C0.hs_method_bc8e3157((void*)__hosihikari_shim_handle, (void*)item, handSlot);
+        NativeMethods.TablePtr->C0.hs_method_bc8e3157((void*)__hosihikari_shim_handle, (void*)item.Handle, handSlot);
     }
 
     public void _setPos(global::Hosihikari.Binding.LeviLamina.Interop.Vec3 pos)
@@ -924,23 +924,23 @@ public sealed unsafe partial class Actor
     public void _setupServerAnimationComponent() =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
-    public bool _shouldProvideFeedbackOnArmorSet(int slot, nint item)
+    public bool _shouldProvideFeedbackOnArmorSet(int slot, global::Hosihikari.Binding.LeviLamina.Interop.ItemStack item)
     {
-        return NativeMethods.TablePtr->C0.hs_method_f2a45b6d((void*)__hosihikari_shim_handle, slot, (void*)item) != 0;
+        return NativeMethods.TablePtr->C0.hs_method_f2a45b6d((void*)__hosihikari_shim_handle, slot, (void*)item.Handle) != 0;
     }
 
-    public bool _shouldProvideFeedbackOnHandContainerItemSet(byte handSlot, nint item)
+    public bool _shouldProvideFeedbackOnHandContainerItemSet(byte handSlot, global::Hosihikari.Binding.LeviLamina.Interop.ItemStack item)
     {
-        return NativeMethods.TablePtr->C0.hs_method_165ac5b1((void*)__hosihikari_shim_handle, handSlot, (void*)item) != 0;
+        return NativeMethods.TablePtr->C0.hs_method_165ac5b1((void*)__hosihikari_shim_handle, handSlot, (void*)item.Handle) != 0;
     }
 
     [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
     public void _updateComposition(bool reload) =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
-    public bool add(nint item)
+    public bool add(global::Hosihikari.Binding.LeviLamina.Interop.ItemStack item)
     {
-        return NativeMethods.TablePtr->C0.hs_method_cbf6034f((void*)__hosihikari_shim_handle, (void*)item) != 0;
+        return NativeMethods.TablePtr->C0.hs_method_cbf6034f((void*)__hosihikari_shim_handle, (void*)item.Handle) != 0;
     }
 
     public void addAdditionalSaveData(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag tag)
@@ -1047,9 +1047,9 @@ public sealed unsafe partial class Actor
         return NativeMethods.TablePtr->C0.hs_method_3ee081b9((void*)__hosihikari_shim_handle) != 0;
     }
 
-    public bool canDestroyBlock(nint block)
+    public bool canDestroyBlock(global::Hosihikari.Binding.LeviLamina.Interop.Block block)
     {
-        return NativeMethods.TablePtr->C0.hs_method_719374b5((void*)__hosihikari_shim_handle, (void*)block) != 0;
+        return NativeMethods.TablePtr->C0.hs_method_719374b5((void*)__hosihikari_shim_handle, (void*)block.Handle) != 0;
     }
 
     public bool canDisableShield()
@@ -1076,9 +1076,9 @@ public sealed unsafe partial class Actor
         return NativeMethods.TablePtr->C0.hs_method_a4e09519((void*)__hosihikari_shim_handle) != 0;
     }
 
-    public bool canPickupItem(nint item)
+    public bool canPickupItem(global::Hosihikari.Binding.LeviLamina.Interop.ItemStack item)
     {
-        return NativeMethods.TablePtr->C0.hs_method_a100bf8f((void*)__hosihikari_shim_handle, (void*)item) != 0;
+        return NativeMethods.TablePtr->C0.hs_method_a100bf8f((void*)__hosihikari_shim_handle, (void*)item.Handle) != 0;
     }
 
     public bool canPowerJump()
@@ -1160,9 +1160,9 @@ public sealed unsafe partial class Actor
         return NativeMethods.TablePtr->C0.hs_method_eeb2da45((void*)__hosihikari_shim_handle, (void*)e.Handle, distanceXZ, distanceY) != 0;
     }
 
-    public void consumeItem(nint itemActor, int count)
+    public void consumeItem(global::Hosihikari.Binding.LeviLamina.Interop.ItemActor itemActor, int count)
     {
-        NativeMethods.TablePtr->C0.hs_method_3fbb7c36((void*)__hosihikari_shim_handle, (void*)itemActor, count);
+        NativeMethods.TablePtr->C0.hs_method_3fbb7c36((void*)__hosihikari_shim_handle, (void*)itemActor.Handle, count);
     }
 
     public bool consumeTotem()
@@ -1235,14 +1235,14 @@ public sealed unsafe partial class Actor
         NativeMethods.TablePtr->C0.hs_method_1da01bf3((void*)__hosihikari_shim_handle);
     }
 
-    public bool drop(nint item, bool randomly)
+    public bool drop(global::Hosihikari.Binding.LeviLamina.Interop.ItemStack item, bool randomly)
     {
-        return NativeMethods.TablePtr->C0.hs_method_f4905b13((void*)__hosihikari_shim_handle, (void*)item, randomly) != 0;
+        return NativeMethods.TablePtr->C0.hs_method_f4905b13((void*)__hosihikari_shim_handle, (void*)item.Handle, randomly) != 0;
     }
 
-    public void dropTowards(nint item, global::Hosihikari.Binding.LeviLamina.Interop.Vec3 towards)
+    public void dropTowards(global::Hosihikari.Binding.LeviLamina.Interop.ItemStack item, global::Hosihikari.Binding.LeviLamina.Interop.Vec3 towards)
     {
-        NativeMethods.TablePtr->C0.hs_method_95e7c437((void*)__hosihikari_shim_handle, (void*)item, (void*)towards.Handle);
+        NativeMethods.TablePtr->C0.hs_method_95e7c437((void*)__hosihikari_shim_handle, (void*)item.Handle, (void*)towards.Handle);
     }
 
     public void equip(nint equipmentTable)
@@ -1393,7 +1393,7 @@ public sealed unsafe partial class Actor
         return (nint)__hs_handle;
     }
 
-    public nint? getArmor(int slot)
+    public global::Hosihikari.Binding.LeviLamina.Interop.ItemStack? getArmor(int slot)
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_3a37112f((void*)__hosihikari_shim_handle, slot);
         if (__hs_handle == null)
@@ -1401,7 +1401,7 @@ public sealed unsafe partial class Actor
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.ItemStack((nint)__hs_handle, false);
     }
 
     public float getArmorColorInSlot(int slot, int channelRGBA)
@@ -1419,9 +1419,16 @@ public sealed unsafe partial class Actor
         return NativeMethods.TablePtr->C0.hs_method_4005e6a9((void*)__hosihikari_shim_handle, slot);
     }
 
-    [global::System.Obsolete("BindingShim cannot project this member: by-value return type 'Vec3' has no accessible destructor.", false)]
-    public nint getAttachPos(nint location, float alpha) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: by-value return type 'Vec3' has no accessible destructor.");
+    public global::Hosihikari.Binding.LeviLamina.Interop.Vec3? getAttachPos(int location, float alpha)
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_method_5ff7954f((void*)__hosihikari_shim_handle, location, alpha);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.Vec3((nint)__hs_handle);
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: by-value return type 'AttributeInstanceConstRef' is not a known bindable declaration.", false)]
     public nint getAttribute(nint attribute) =>
@@ -1431,9 +1438,9 @@ public sealed unsafe partial class Actor
     public nint getAttributes() =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: by-value return type 'gsl::not_null<const BaseAttributeMap *>' is not a known bindable declaration.");
 
-    public int getBlockDamageCause(nint block)
+    public int getBlockDamageCause(global::Hosihikari.Binding.LeviLamina.Interop.Block block)
     {
-        return NativeMethods.TablePtr->C0.hs_method_f033ca15((void*)__hosihikari_shim_handle, (void*)block);
+        return NativeMethods.TablePtr->C0.hs_method_f033ca15((void*)__hosihikari_shim_handle, (void*)block.Handle);
     }
 
     public global::Hosihikari.Binding.LeviLamina.Interop.BlockPos? getBlockPosCurrentlyStandingOn(global::Hosihikari.Binding.LeviLamina.Interop.Actor? actor)
@@ -1456,7 +1463,7 @@ public sealed unsafe partial class Actor
         return NativeMethods.TablePtr->C0.hs_method_8d6a011d((void*)__hosihikari_shim_handle, a, (void*)region);
     }
 
-    public nint? getCarriedItem()
+    public global::Hosihikari.Binding.LeviLamina.Interop.ItemStack? getCarriedItem()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_40ea8612((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -1464,7 +1471,7 @@ public sealed unsafe partial class Actor
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.ItemStack((nint)__hs_handle, false);
     }
 
     [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
@@ -1538,7 +1545,7 @@ public sealed unsafe partial class Actor
         return (nint)__hs_handle;
     }
 
-    public nint? getDimensionBlockSource()
+    public global::Hosihikari.Binding.LeviLamina.Interop.BlockSource? getDimensionBlockSource()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_9b38a0a9((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -1546,10 +1553,10 @@ public sealed unsafe partial class Actor
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.BlockSource((nint)__hs_handle, false);
     }
 
-    public nint? getDimensionBlockSourceConst()
+    public global::Hosihikari.Binding.LeviLamina.Interop.BlockSource? getDimensionBlockSourceConst()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_2970328e((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -1557,7 +1564,7 @@ public sealed unsafe partial class Actor
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.BlockSource((nint)__hs_handle, false);
     }
 
     public global::Hosihikari.Binding.LeviLamina.Interop.DimensionType? getDimensionId()
@@ -1636,12 +1643,12 @@ public sealed unsafe partial class Actor
         return NativeMethods.TablePtr->C0.hs_method_023aa9af((void*)__hosihikari_shim_handle);
     }
 
-    public int getEquipmentSlotForItem(nint item)
+    public int getEquipmentSlotForItem(global::Hosihikari.Binding.LeviLamina.Interop.ItemStack item)
     {
-        return NativeMethods.TablePtr->C0.hs_method_f57ff1e4((void*)__hosihikari_shim_handle, (void*)item);
+        return NativeMethods.TablePtr->C0.hs_method_f57ff1e4((void*)__hosihikari_shim_handle, (void*)item.Handle);
     }
 
-    public nint? getEquippedSlot(int slot)
+    public global::Hosihikari.Binding.LeviLamina.Interop.ItemStack? getEquippedSlot(int slot)
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_c3198a62((void*)__hosihikari_shim_handle, slot);
         if (__hs_handle == null)
@@ -1649,10 +1656,10 @@ public sealed unsafe partial class Actor
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.ItemStack((nint)__hs_handle, false);
     }
 
-    public nint? getEquippedTotem()
+    public global::Hosihikari.Binding.LeviLamina.Interop.ItemStack? getEquippedTotem()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_6aeb1c51((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -1660,7 +1667,7 @@ public sealed unsafe partial class Actor
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.ItemStack((nint)__hs_handle, false);
     }
 
     public string getExitTip(string kind, uint mode, int scheme)
@@ -1683,9 +1690,16 @@ public sealed unsafe partial class Actor
         }
     }
 
-    [global::System.Obsolete("BindingShim cannot project this member: by-value return type 'Vec3' has no accessible destructor.", false)]
-    public nint getEyePos() =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: by-value return type 'Vec3' has no accessible destructor.");
+    public global::Hosihikari.Binding.LeviLamina.Interop.Vec3? getEyePos()
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_method_5ddc58af((void*)__hosihikari_shim_handle);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.Vec3((nint)__hs_handle);
+    }
 
     public float getFallDistance()
     {
@@ -1703,9 +1717,16 @@ public sealed unsafe partial class Actor
         return new global::Hosihikari.Binding.LeviLamina.Interop.BlockPos((nint)__hs_handle);
     }
 
-    [global::System.Obsolete("BindingShim cannot project this member: by-value return type 'Vec3' has no accessible destructor.", false)]
-    public nint getFeetPos() =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: by-value return type 'Vec3' has no accessible destructor.");
+    public global::Hosihikari.Binding.LeviLamina.Interop.Vec3? getFeetPos()
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_method_be15d9b0((void*)__hosihikari_shim_handle);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.Vec3((nint)__hs_handle);
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
     public nint getFiringPos() =>
@@ -1730,9 +1751,16 @@ public sealed unsafe partial class Actor
     public nint getHeadLookVector(float a) =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: by-value return type 'Vec3' has no accessible destructor.", false)]
-    public nint getHeadPos() =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: by-value return type 'Vec3' has no accessible destructor.");
+    public global::Hosihikari.Binding.LeviLamina.Interop.Vec3? getHeadPos()
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_method_843fa28f((void*)__hosihikari_shim_handle);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.Vec3((nint)__hs_handle);
+    }
 
     public int getHealth()
     {
@@ -1758,24 +1786,31 @@ public sealed unsafe partial class Actor
         return NativeMethods.TablePtr->C0.hs_method_41c31ecb((void*)__hosihikari_shim_handle, a);
     }
 
-    [global::System.Obsolete("BindingShim cannot project this member: by-value return type 'Vec3' has no accessible destructor.", false)]
-    public nint getInterpolatedPosition(float a) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: by-value return type 'Vec3' has no accessible destructor.");
+    public global::Hosihikari.Binding.LeviLamina.Interop.Vec3? getInterpolatedPosition(float a)
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_method_8d635936((void*)__hosihikari_shim_handle, a);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.Vec3((nint)__hs_handle);
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
     public nint getInterpolatedRidingOffset(float arg0, nint arg1) =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: by-value return type 'Vec3' has no accessible destructor.", false)]
+    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
     public nint getInterpolatedRidingPosition(float a) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: by-value return type 'Vec3' has no accessible destructor.");
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
     public int getInventorySize()
     {
         return NativeMethods.TablePtr->C0.hs_method_d40b43cf((void*)__hosihikari_shim_handle);
     }
 
-    public nint? getItemInHandSlot(byte slot)
+    public global::Hosihikari.Binding.LeviLamina.Interop.ItemStack? getItemInHandSlot(byte slot)
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_0c7d9578((void*)__hosihikari_shim_handle, slot);
         if (__hs_handle == null)
@@ -1783,7 +1818,7 @@ public sealed unsafe partial class Actor
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.ItemStack((nint)__hs_handle, false);
     }
 
     public global::Hosihikari.Binding.LeviLamina.Interop.DimensionType? getLastDeathDimension()
@@ -1904,7 +1939,7 @@ public sealed unsafe partial class Actor
         return new global::Hosihikari.Binding.LeviLamina.Interop.mce.Color((nint)__hs_handle);
     }
 
-    public nint? getOffhandSlot()
+    public global::Hosihikari.Binding.LeviLamina.Interop.ItemStack? getOffhandSlot()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_0f1b7fba((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -1912,7 +1947,7 @@ public sealed unsafe partial class Actor
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.ItemStack((nint)__hs_handle, false);
     }
 
     public int getOnDeathExperience()
@@ -2129,13 +2164,27 @@ public sealed unsafe partial class Actor
     public nint getVehicleRuntimeID() =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: by-value return type 'ActorRuntimeID' is not a known bindable declaration.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: by-value return type 'Vec3' has no accessible destructor.", false)]
-    public nint getVelocity() =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: by-value return type 'Vec3' has no accessible destructor.");
+    public global::Hosihikari.Binding.LeviLamina.Interop.Vec3? getVelocity()
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_method_149849d6((void*)__hosihikari_shim_handle);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.Vec3((nint)__hs_handle);
+    }
 
-    [global::System.Obsolete("BindingShim cannot project this member: by-value return type 'Vec3' has no accessible destructor.", false)]
-    public nint getViewVector(float a) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: by-value return type 'Vec3' has no accessible destructor.");
+    public global::Hosihikari.Binding.LeviLamina.Interop.Vec3? getViewVector(float a)
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_method_8350b75e((void*)__hosihikari_shim_handle, a);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.Vec3((nint)__hs_handle);
+    }
 
     public float getYHeadRot()
     {
@@ -3008,10 +3057,9 @@ public sealed unsafe partial class Actor
         set => NativeMethods.TablePtr->C0.hs_set_755015b9((void*)__hosihikari_shim_handle, (void*)value);
     }
 
-    // The native field type is not projected; this is the address of the field storage.
-    public nint mLoadedActorPropertyTag_Address
+    public global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag? mLoadedActorPropertyTag
     {
-        get => (nint)NativeMethods.TablePtr->C0.hs_get_887cf954((void*)__hosihikari_shim_handle);
+        get => NativeMethods.TablePtr->C0.hs_get_887cf954((void*)__hosihikari_shim_handle) is null ? null : new global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag((nint)NativeMethods.TablePtr->C0.hs_get_887cf954((void*)__hosihikari_shim_handle), false);
     }
 
     public bool mLoadedFromNBTThisFrame
@@ -3062,10 +3110,9 @@ public sealed unsafe partial class Actor
         set => NativeMethods.TablePtr->C0.hs_set_27a2e9d0((void*)__hosihikari_shim_handle, value);
     }
 
-    // The native field type is not projected; this is the address of the field storage.
-    public nint mPersistingTradeOffers_Address
+    public global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag? mPersistingTradeOffers
     {
-        get => (nint)NativeMethods.TablePtr->C0.hs_get_ccce8935((void*)__hosihikari_shim_handle);
+        get => NativeMethods.TablePtr->C0.hs_get_ccce8935((void*)__hosihikari_shim_handle) is null ? null : new global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag((nint)NativeMethods.TablePtr->C0.hs_get_ccce8935((void*)__hosihikari_shim_handle), false);
     }
 
     public int mPersistingTradeRiches
@@ -3284,9 +3331,9 @@ public sealed unsafe partial class Actor
         NativeMethods.TablePtr->C0.hs_method_e39fae66((void*)__hosihikari_shim_handle, (void*)target.Handle, arg1);
     }
 
-    public void pickUpItem(nint itemActor, int count)
+    public void pickUpItem(global::Hosihikari.Binding.LeviLamina.Interop.ItemActor itemActor, int count)
     {
-        NativeMethods.TablePtr->C0.hs_method_dc551b48((void*)__hosihikari_shim_handle, (void*)itemActor, count);
+        NativeMethods.TablePtr->C0.hs_method_dc551b48((void*)__hosihikari_shim_handle, (void*)itemActor.Handle, count);
     }
 
     public void playAmbientSound()
@@ -3438,9 +3485,9 @@ public sealed unsafe partial class Actor
         NativeMethods.TablePtr->C0.hs_method_604b493c((void*)__hosihikari_shim_handle, (void*)actorRendererId.Handle);
     }
 
-    public void setArmor(int slot, nint item)
+    public void setArmor(int slot, global::Hosihikari.Binding.LeviLamina.Interop.ItemStack item)
     {
-        NativeMethods.TablePtr->C0.hs_method_bd4f8dd4((void*)__hosihikari_shim_handle, slot, (void*)item);
+        NativeMethods.TablePtr->C0.hs_method_bd4f8dd4((void*)__hosihikari_shim_handle, slot, (void*)item.Handle);
     }
 
     public void setAuxValue(int aux)
@@ -3452,9 +3499,9 @@ public sealed unsafe partial class Actor
     public void setBaseDefinition(nint sourceId, bool clearDefs, bool update) =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
-    public void setCarriedItem(nint item)
+    public void setCarriedItem(global::Hosihikari.Binding.LeviLamina.Interop.ItemStack item)
     {
-        NativeMethods.TablePtr->C0.hs_method_a31f176a((void*)__hosihikari_shim_handle, (void*)item);
+        NativeMethods.TablePtr->C0.hs_method_a31f176a((void*)__hosihikari_shim_handle, (void*)item.Handle);
     }
 
     [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
@@ -3466,9 +3513,9 @@ public sealed unsafe partial class Actor
         NativeMethods.TablePtr->C0.hs_method_b6ff5875((void*)__hosihikari_shim_handle, weakDimension?.ToNative() ?? default(global::Hosihikari.Binding.Abi.SharedHandleData));
     }
 
-    public void setEquippedSlot(int slot, nint item)
+    public void setEquippedSlot(int slot, global::Hosihikari.Binding.LeviLamina.Interop.ItemStack item)
     {
-        NativeMethods.TablePtr->C0.hs_method_4d6a9438((void*)__hosihikari_shim_handle, slot, (void*)item);
+        NativeMethods.TablePtr->C0.hs_method_4d6a9438((void*)__hosihikari_shim_handle, slot, (void*)item.Handle);
     }
 
     public void setFallDistance(float distance)
@@ -3543,9 +3590,9 @@ public sealed unsafe partial class Actor
         }
     }
 
-    public void setOffhandSlot(nint item)
+    public void setOffhandSlot(global::Hosihikari.Binding.LeviLamina.Interop.ItemStack item)
     {
-        NativeMethods.TablePtr->C0.hs_method_90d119de((void*)__hosihikari_shim_handle, (void*)item);
+        NativeMethods.TablePtr->C0.hs_method_90d119de((void*)__hosihikari_shim_handle, (void*)item.Handle);
     }
 
     public void setOnFire(int time, bool hasEffect)
@@ -3652,15 +3699,15 @@ public sealed unsafe partial class Actor
         return NativeMethods.TablePtr->C0.hs_method_b61d6a74((void*)__hosihikari_shim_handle) != 0;
     }
 
-    public nint? spawnAtLocation(nint item, float yOffs)
+    public global::Hosihikari.Binding.LeviLamina.Interop.ItemActor? spawnAtLocation(global::Hosihikari.Binding.LeviLamina.Interop.ItemStack item, float yOffs)
     {
-        var __hs_handle = NativeMethods.TablePtr->C0.hs_method_617f4a11((void*)__hosihikari_shim_handle, (void*)item, yOffs);
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_method_617f4a11((void*)__hosihikari_shim_handle, (void*)item.Handle, yOffs);
         if (__hs_handle == null)
         {
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.ItemActor((nint)__hs_handle, false);
     }
 
     [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
@@ -3725,9 +3772,9 @@ public sealed unsafe partial class Actor
     public void thawFreezeEffect() =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
-    public bool tick(nint region)
+    public bool tick(global::Hosihikari.Binding.LeviLamina.Interop.BlockSource region)
     {
-        return NativeMethods.TablePtr->C0.hs_method_ffc9041a((void*)__hosihikari_shim_handle, (void*)region) != 0;
+        return NativeMethods.TablePtr->C0.hs_method_ffc9041a((void*)__hosihikari_shim_handle, (void*)region.Handle) != 0;
     }
 
     [global::System.Obsolete("BindingShim cannot project this member: by-value return type 'HitResult' is not a known bindable declaration.", false)]
@@ -3791,9 +3838,9 @@ public sealed unsafe partial class Actor
     public void updateWaterState() =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
 
-    public void useItem(nint item, int itemUseMethod, bool consumeItem)
+    public void useItem(global::Hosihikari.Binding.LeviLamina.Interop.ItemStackBase item, int itemUseMethod, bool consumeItem)
     {
-        NativeMethods.TablePtr->C0.hs_method_e659ea33((void*)__hosihikari_shim_handle, (void*)item, itemUseMethod, consumeItem);
+        NativeMethods.TablePtr->C0.hs_method_e659ea33((void*)__hosihikari_shim_handle, (void*)item.Handle, itemUseMethod, consumeItem);
     }
 
     [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
@@ -3803,6 +3850,17 @@ public sealed unsafe partial class Actor
     [global::System.Obsolete("BindingShim cannot project this member: the class has no accessible destructor.", false)]
     public void Destroy() =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the class has no accessible destructor.");
+
+    public global::Hosihikari.Binding.LeviLamina.Interop.ItemActor? TryAsItemActor()
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_cast_db788e27((void*)__hosihikari_shim_handle);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.ItemActor((nint)__hs_handle, false);
+    }
 
     public global::Hosihikari.Binding.LeviLamina.Interop.Mob? TryAsMob()
     {

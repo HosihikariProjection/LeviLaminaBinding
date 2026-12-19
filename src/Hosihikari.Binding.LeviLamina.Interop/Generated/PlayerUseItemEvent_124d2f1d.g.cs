@@ -40,9 +40,9 @@ public sealed unsafe partial class PlayerUseItemEvent : global::System.IDisposab
         return __hs_handle;
     }
 
-    public static PlayerUseItemEvent? Create(global::Hosihikari.Binding.LeviLamina.Interop.Player player, nint item)
+    public static PlayerUseItemEvent? Create(global::Hosihikari.Binding.LeviLamina.Interop.Player player, global::Hosihikari.Binding.LeviLamina.Interop.ItemStack item)
     {
-        var handle = NativeMethods.TablePtr->C0.hs_create_c3b58558((void*)player.Handle, (void*)item);
+        var handle = NativeMethods.TablePtr->C0.hs_create_c3b58558((void*)player.Handle, (void*)item.Handle);
         if (handle == null)
         {
             NativeMethods.GetLastError();
@@ -52,7 +52,7 @@ public sealed unsafe partial class PlayerUseItemEvent : global::System.IDisposab
         return new PlayerUseItemEvent((nint)handle);
     }
 
-    public nint? item()
+    public global::Hosihikari.Binding.LeviLamina.Interop.ItemStack? item()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_556b2cea((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -60,7 +60,7 @@ public sealed unsafe partial class PlayerUseItemEvent : global::System.IDisposab
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.ItemStack((nint)__hs_handle, false);
     }
 
     public void serialize(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag arg0)

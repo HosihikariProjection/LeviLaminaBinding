@@ -65,7 +65,7 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__32ULL__BaseGameVersion
         return (nint)__hs_handle;
     }
 
-    public nint? get_3d601268()
+    public global::Hosihikari.Binding.LeviLamina.Interop.BaseGameVersion? get_3d601268()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_3d601268((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -73,7 +73,7 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__32ULL__BaseGameVersion
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.BaseGameVersion((nint)__hs_handle, false);
     }
 
     public nint? get_4dca38fb()
@@ -87,7 +87,7 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__32ULL__BaseGameVersion
         return (nint)__hs_handle;
     }
 
-    public nint? get_9e030fec()
+    public global::Hosihikari.Binding.LeviLamina.Interop.BaseGameVersion? get_9e030fec()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_9e030fec((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -95,10 +95,10 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__32ULL__BaseGameVersion
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.BaseGameVersion((nint)__hs_handle, false);
     }
 
-    public nint? operator_BaseGameVersion__()
+    public global::Hosihikari.Binding.LeviLamina.Interop.BaseGameVersion? operator_BaseGameVersion__()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_b390df99((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -106,10 +106,10 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__32ULL__BaseGameVersion
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.BaseGameVersion((nint)__hs_handle, false);
     }
 
-    public nint? operator_const_BaseGameVersion__()
+    public global::Hosihikari.Binding.LeviLamina.Interop.BaseGameVersion? operator_const_BaseGameVersion__()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_b1470545((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -117,7 +117,7 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__32ULL__BaseGameVersion
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.BaseGameVersion((nint)__hs_handle, false);
     }
 
     public nint? operator_multiply_6d2354a5()
@@ -131,7 +131,7 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__32ULL__BaseGameVersion
         return (nint)__hs_handle;
     }
 
-    public nint? operator_multiply_15e01e6f()
+    public global::Hosihikari.Binding.LeviLamina.Interop.BaseGameVersion? operator_multiply_15e01e6f()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_15e01e6f((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -139,7 +139,7 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__32ULL__BaseGameVersion
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.BaseGameVersion((nint)__hs_handle, false);
     }
 
     public nint? operator_multiply_c0bb65e7()
@@ -153,7 +153,7 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__32ULL__BaseGameVersion
         return (nint)__hs_handle;
     }
 
-    public nint? operator_multiply_0ce9535a()
+    public global::Hosihikari.Binding.LeviLamina.Interop.BaseGameVersion? operator_multiply_0ce9535a()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_0ce9535a((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -161,10 +161,10 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__32ULL__BaseGameVersion
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.BaseGameVersion((nint)__hs_handle, false);
     }
 
-    public nint? operator_operator___964f560e()
+    public global::Hosihikari.Binding.LeviLamina.Interop.BaseGameVersion? operator_operator___964f560e()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_964f560e((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -172,10 +172,10 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__32ULL__BaseGameVersion
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.BaseGameVersion((nint)__hs_handle, false);
     }
 
-    public nint? operator_operator___65fef167()
+    public global::Hosihikari.Binding.LeviLamina.Interop.BaseGameVersion? operator_operator___65fef167()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_65fef167((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -183,10 +183,10 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__32ULL__BaseGameVersion
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.BaseGameVersion((nint)__hs_handle, false);
     }
 
-    public nint? operator_assign_c649837b(nint u)
+    public global::Hosihikari.Binding.LeviLamina.Interop.BaseGameVersion? operator_assign_c649837b(nint u)
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_c649837b((void*)__hosihikari_shim_handle, (void*)u);
         if (__hs_handle == null)
@@ -194,7 +194,7 @@ public sealed unsafe partial class TypedStorageImpl_8ULL__32ULL__BaseGameVersion
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.BaseGameVersion((nint)__hs_handle, false);
     }
 
     [global::System.Obsolete("BindingShim cannot project this member: template move assignment operators are not projected.", false)]

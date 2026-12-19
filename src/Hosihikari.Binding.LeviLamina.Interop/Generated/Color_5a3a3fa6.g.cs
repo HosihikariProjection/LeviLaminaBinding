@@ -40,6 +40,78 @@ public sealed unsafe partial class Color : global::System.IDisposable
         return __hs_handle;
     }
 
+    public float a
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_dbee7211((void*)__hosihikari_shim_handle);
+        set => NativeMethods.TablePtr->C0.hs_set_dbee7211((void*)__hosihikari_shim_handle, value);
+    }
+
+    public float b
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_806501b4((void*)__hosihikari_shim_handle);
+        set => NativeMethods.TablePtr->C0.hs_set_806501b4((void*)__hosihikari_shim_handle, value);
+    }
+
+    public float g
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_22eeeb6b((void*)__hosihikari_shim_handle);
+        set => NativeMethods.TablePtr->C0.hs_set_22eeeb6b((void*)__hosihikari_shim_handle, value);
+    }
+
+    public float p
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_76e53f4b((void*)__hosihikari_shim_handle);
+        set => NativeMethods.TablePtr->C0.hs_set_76e53f4b((void*)__hosihikari_shim_handle, value);
+    }
+
+    public float q
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_e5bb427d((void*)__hosihikari_shim_handle);
+        set => NativeMethods.TablePtr->C0.hs_set_e5bb427d((void*)__hosihikari_shim_handle, value);
+    }
+
+    public float r
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_2bddfd73((void*)__hosihikari_shim_handle);
+        set => NativeMethods.TablePtr->C0.hs_set_2bddfd73((void*)__hosihikari_shim_handle, value);
+    }
+
+    public float s
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_1e56319e((void*)__hosihikari_shim_handle);
+        set => NativeMethods.TablePtr->C0.hs_set_1e56319e((void*)__hosihikari_shim_handle, value);
+    }
+
+    public float t
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_01f31f46((void*)__hosihikari_shim_handle);
+        set => NativeMethods.TablePtr->C0.hs_set_01f31f46((void*)__hosihikari_shim_handle, value);
+    }
+
+    public float w
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_a4e60882((void*)__hosihikari_shim_handle);
+        set => NativeMethods.TablePtr->C0.hs_set_a4e60882((void*)__hosihikari_shim_handle, value);
+    }
+
+    public float x
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_fbc160cc((void*)__hosihikari_shim_handle);
+        set => NativeMethods.TablePtr->C0.hs_set_fbc160cc((void*)__hosihikari_shim_handle, value);
+    }
+
+    public float y
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_d01a45a7((void*)__hosihikari_shim_handle);
+        set => NativeMethods.TablePtr->C0.hs_set_d01a45a7((void*)__hosihikari_shim_handle, value);
+    }
+
+    public float z
+    {
+        get => NativeMethods.TablePtr->C0.hs_get_ead3858b((void*)__hosihikari_shim_handle);
+        set => NativeMethods.TablePtr->C0.hs_set_ead3858b((void*)__hosihikari_shim_handle, value);
+    }
+
     public static Color? Create()
     {
         var handle = NativeMethods.TablePtr->C0.hs_create_d6532d89();
@@ -88,6 +160,17 @@ public sealed unsafe partial class Color : global::System.IDisposable
         }
 
         return new Color((nint)handle);
+    }
+
+    public global::Hosihikari.Binding.LeviLamina.Interop.ll.math.floatN4_mce__Color_? AsfloatN4_mce__Color_()
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_cast_acab64de((void*)__hosihikari_shim_handle);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.ll.math.floatN4_mce__Color_((nint)__hs_handle, false);
     }
 
     public void Dispose()

@@ -40,6 +40,155 @@ public sealed unsafe partial class ActorDamageSource
         return __hs_handle;
     }
 
+    [global::System.Obsolete("BindingShim cannot project this member: by-value return type 'std::pair<std::basic_string<char>, std::vector<std::basic_string<char>>>' is not a known bindable declaration.", false)]
+    public nint __getDeathMessageInternal(nint deadName, nint dead) =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: by-value return type 'std::pair<std::basic_string<char>, std::vector<std::basic_string<char>>>' is not a known bindable declaration.");
+
+    [global::System.Obsolete("BindingShim cannot project this member: unique_ptr return type 'ActorDamageSource' has no accessible destructor.", false)]
+    public nint _clone() =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: unique_ptr return type 'ActorDamageSource' has no accessible destructor.");
+
+    public nint? _ctor(int cause, string deathMessageOverride)
+    {
+        var __hs_stringByteCount1 = global::System.Text.Encoding.UTF8.GetByteCount(deathMessageOverride);
+        scoped global::System.Span<byte> __hs_stringBytes1;
+        if (__hs_stringByteCount1 <= 256)
+        {
+            __hs_stringBytes1 = stackalloc byte[__hs_stringByteCount1 == 0 ? 1 : __hs_stringByteCount1];
+        }
+        else
+        {
+            __hs_stringBytes1 = new byte[__hs_stringByteCount1];
+        }
+        global::System.Text.Encoding.UTF8.GetBytes(deathMessageOverride, __hs_stringBytes1);
+        fixed (byte* __hs_stringData1 = __hs_stringBytes1)
+        {
+            var __hs_handle = NativeMethods.TablePtr->C0.hs_method_f2a44d3f((void*)__hosihikari_shim_handle, cause, __hs_stringData1, (nuint)__hs_stringByteCount1);
+            if (__hs_handle == null)
+            {
+                NativeMethods.GetLastError();
+                return null;
+            }
+            return (nint)__hs_handle;
+        }
+    }
+
+    public void _dtor()
+    {
+        NativeMethods.TablePtr->C0.hs_method_82ec558f((void*)__hosihikari_shim_handle);
+    }
+
+    public uint _getDamagingEntityCategories()
+    {
+        return NativeMethods.TablePtr->C0.hs_method_cc3399c4((void*)__hosihikari_shim_handle);
+    }
+
+    public bool _getDamagingEntityIsCreative()
+    {
+        return NativeMethods.TablePtr->C0.hs_method_5d574f27((void*)__hosihikari_shim_handle) != 0;
+    }
+
+    public bool _getDamagingEntityIsWorldBuilder()
+    {
+        return NativeMethods.TablePtr->C0.hs_method_272b7d58((void*)__hosihikari_shim_handle) != 0;
+    }
+
+    public int _getDamagingEntityType()
+    {
+        return NativeMethods.TablePtr->C0.hs_method_c7a01dd8((void*)__hosihikari_shim_handle);
+    }
+
+    public global::Hosihikari.Binding.LeviLamina.Interop.ActorUniqueID? _getDamagingEntityUniqueID()
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_method_70f2cf6d((void*)__hosihikari_shim_handle);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.ActorUniqueID((nint)__hs_handle);
+    }
+
+    public uint _getEntityCategories()
+    {
+        return NativeMethods.TablePtr->C0.hs_method_38fb8683((void*)__hosihikari_shim_handle);
+    }
+
+    public int _getEntityType()
+    {
+        return NativeMethods.TablePtr->C0.hs_method_19efedb6((void*)__hosihikari_shim_handle);
+    }
+
+    public global::Hosihikari.Binding.LeviLamina.Interop.ActorUniqueID? _getEntityUniqueID()
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_method_ef259af2((void*)__hosihikari_shim_handle);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.ActorUniqueID((nint)__hs_handle);
+    }
+
+    public bool _getIsCreative()
+    {
+        return NativeMethods.TablePtr->C0.hs_method_c8785532((void*)__hosihikari_shim_handle) != 0;
+    }
+
+    public bool _getIsWorldBuilder()
+    {
+        return NativeMethods.TablePtr->C0.hs_method_3f128d30((void*)__hosihikari_shim_handle) != 0;
+    }
+
+    public bool _isBlockSource()
+    {
+        return NativeMethods.TablePtr->C0.hs_method_4b263364((void*)__hosihikari_shim_handle) != 0;
+    }
+
+    public bool _isChildEntitySource()
+    {
+        return NativeMethods.TablePtr->C0.hs_method_07c0c38f((void*)__hosihikari_shim_handle) != 0;
+    }
+
+    public bool _isEntitySource()
+    {
+        return NativeMethods.TablePtr->C0.hs_method_38c81aef((void*)__hosihikari_shim_handle) != 0;
+    }
+
+    public bool _isFallDamage()
+    {
+        return NativeMethods.TablePtr->C0.hs_method_8bb6b7b9((void*)__hosihikari_shim_handle) != 0;
+    }
+
+    public bool _isFallingBlockDamage()
+    {
+        return NativeMethods.TablePtr->C0.hs_method_63d50816((void*)__hosihikari_shim_handle) != 0;
+    }
+
+    public bool _isFire()
+    {
+        return NativeMethods.TablePtr->C0.hs_method_1e6c77bd((void*)__hosihikari_shim_handle) != 0;
+    }
+
+    public bool _isReducedByArmorReduction()
+    {
+        return NativeMethods.TablePtr->C0.hs_method_22483a95((void*)__hosihikari_shim_handle) != 0;
+    }
+
+    public bool _isReducedByEnchantReduction()
+    {
+        return NativeMethods.TablePtr->C0.hs_method_1b5d99ca((void*)__hosihikari_shim_handle) != 0;
+    }
+
+    public bool _isReducedByResistanceEffect()
+    {
+        return NativeMethods.TablePtr->C0.hs_method_a030a8f5((void*)__hosihikari_shim_handle) != 0;
+    }
+
+    [global::System.Obsolete("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.", false)]
+    public static nint _vftable() =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the carrier declares this member but the export set does not carry it.");
+
     [global::System.Obsolete("BindingShim cannot project this member: the class has no accessible destructor.", false)]
     public static ActorDamageSource Create() =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the class has no accessible destructor.");
@@ -47,6 +196,125 @@ public sealed unsafe partial class ActorDamageSource
     [global::System.Obsolete("BindingShim cannot project this member: the class has no accessible destructor.", false)]
     public static ActorDamageSource Create(nint cause, nint deathMessageOverride) =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the class has no accessible destructor.");
+
+    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
+    public nint _getDeathMessageInternal(nint deadName, nint dead) =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+
+    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
+    public nint clone() =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+
+    [global::System.Obsolete("BindingShim cannot project this member: vector return type 'std::pair<std::basic_string<char>, SharedTypes::Legacy::ActorDamageCause>' is not supported.", false)]
+    public static nint generateDamageCauseCommandEnum(nint scriptVersion) =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: vector return type 'std::pair<std::basic_string<char>, SharedTypes::Legacy::ActorDamageCause>' is not supported.");
+
+    [global::System.Obsolete("BindingShim cannot project this member: vector return type 'std::pair<std::basic_string<char>, SharedTypes::Legacy::ActorDamageCause>' is not supported.", false)]
+    public static nint generateNewDamageCauseCommandEnum(nint scriptVersion) =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: vector return type 'std::pair<std::basic_string<char>, SharedTypes::Legacy::ActorDamageCause>' is not supported.");
+
+    [global::System.Obsolete("BindingShim cannot project this member: vector return type 'VersionedActorDamageCause' is not supported.", false)]
+    public static nint generateVersionedDamageCauseCommandEnum() =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: vector return type 'VersionedActorDamageCause' is not supported.");
+
+    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
+    public nint getDamagingEntityCategories() =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+
+    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
+    public bool getDamagingEntityIsCreative() =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+
+    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
+    public bool getDamagingEntityIsWorldBuilder() =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+
+    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
+    public nint getDamagingEntityType() =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+
+    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
+    public nint getDamagingEntityUniqueID() =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+
+    [global::System.Obsolete("BindingShim cannot project this member: by-value return type 'std::pair<std::basic_string<char>, std::vector<std::basic_string<char>>>' is not a known bindable declaration.", false)]
+    public nint getDeathMessage(nint deadName, nint dead) =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: by-value return type 'std::pair<std::basic_string<char>, std::vector<std::basic_string<char>>>' is not a known bindable declaration.");
+
+    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
+    public nint getEntityCategories() =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+
+    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
+    public nint getEntityType() =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+
+    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
+    public nint getEntityUniqueID() =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+
+    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
+    public bool getIsCreative() =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+
+    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
+    public bool getIsWorldBuilder() =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+
+    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
+    public bool isBlockSource() =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+
+    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
+    public bool isChildEntitySource() =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+
+    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
+    public bool isEntitySource() =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+
+    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
+    public bool isFallDamage() =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+
+    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
+    public bool isFallingBlockDamage() =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+
+    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
+    public bool isFire() =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+
+    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
+    public bool isReducedByArmorReduction() =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+
+    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
+    public bool isReducedByEnchantReduction() =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+
+    [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
+    public bool isReducedByResistanceEffect() =>
+        throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
+
+    public static int lookupCause(string name)
+    {
+        var __hs_stringByteCount0 = global::System.Text.Encoding.UTF8.GetByteCount(name);
+        scoped global::System.Span<byte> __hs_stringBytes0;
+        if (__hs_stringByteCount0 <= 256)
+        {
+            __hs_stringBytes0 = stackalloc byte[__hs_stringByteCount0 == 0 ? 1 : __hs_stringByteCount0];
+        }
+        else
+        {
+            __hs_stringBytes0 = new byte[__hs_stringByteCount0];
+        }
+        global::System.Text.Encoding.UTF8.GetBytes(name, __hs_stringBytes0);
+        fixed (byte* __hs_stringData0 = __hs_stringBytes0)
+        {
+            return NativeMethods.TablePtr->C0.hs_method_d286b0ad(__hs_stringData0, (nuint)__hs_stringByteCount0);
+        }
+    }
 
     public int mCause
     {

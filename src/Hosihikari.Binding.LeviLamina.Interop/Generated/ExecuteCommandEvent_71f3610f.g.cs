@@ -40,7 +40,7 @@ public sealed unsafe partial class ExecuteCommandEvent
         return __hs_handle;
     }
 
-    public nint? commandContext()
+    public global::Hosihikari.Binding.LeviLamina.Interop.CommandContext? commandContext()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_3bf2e906((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -48,7 +48,7 @@ public sealed unsafe partial class ExecuteCommandEvent
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.CommandContext((nint)__hs_handle, false);
     }
 
     public nint? minecraftCommands()

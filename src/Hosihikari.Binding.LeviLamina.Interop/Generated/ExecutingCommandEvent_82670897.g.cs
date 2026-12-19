@@ -40,9 +40,9 @@ public sealed unsafe partial class ExecutingCommandEvent : global::System.IDispo
         return __hs_handle;
     }
 
-    public static ExecutingCommandEvent? Create(nint minecraftCommands, nint commandContext, nint suppressOutput)
+    public static ExecutingCommandEvent? Create(nint minecraftCommands, global::Hosihikari.Binding.LeviLamina.Interop.CommandContext commandContext, nint suppressOutput)
     {
-        var handle = NativeMethods.TablePtr->C0.hs_create_a3a7e2eb((void*)minecraftCommands, (void*)commandContext, (void*)suppressOutput);
+        var handle = NativeMethods.TablePtr->C0.hs_create_a3a7e2eb((void*)minecraftCommands, (void*)commandContext.Handle, (void*)suppressOutput);
         if (handle == null)
         {
             NativeMethods.GetLastError();
@@ -52,7 +52,7 @@ public sealed unsafe partial class ExecutingCommandEvent : global::System.IDispo
         return new ExecutingCommandEvent((nint)handle);
     }
 
-    public nint? commandContext()
+    public global::Hosihikari.Binding.LeviLamina.Interop.CommandContext? commandContext()
     {
         var __hs_handle = NativeMethods.TablePtr->C0.hs_method_88790774((void*)__hosihikari_shim_handle);
         if (__hs_handle == null)
@@ -60,7 +60,7 @@ public sealed unsafe partial class ExecutingCommandEvent : global::System.IDispo
             NativeMethods.GetLastError();
             return null;
         }
-        return (nint)__hs_handle;
+        return new global::Hosihikari.Binding.LeviLamina.Interop.CommandContext((nint)__hs_handle, false);
     }
 
     public void deserialize(global::Hosihikari.Binding.LeviLamina.Interop.CompoundTag arg0)

@@ -40,9 +40,9 @@ public sealed unsafe partial class FireSpreadEvent : global::System.IDisposable
         return __hs_handle;
     }
 
-    public static FireSpreadEvent? Create(nint blockSource, global::Hosihikari.Binding.LeviLamina.Interop.BlockPos pos)
+    public static FireSpreadEvent? Create(global::Hosihikari.Binding.LeviLamina.Interop.BlockSource blockSource, global::Hosihikari.Binding.LeviLamina.Interop.BlockPos pos)
     {
-        var handle = NativeMethods.TablePtr->C0.hs_create_d0b03a42((void*)blockSource, (void*)pos.Handle);
+        var handle = NativeMethods.TablePtr->C0.hs_create_d0b03a42((void*)blockSource.Handle, (void*)pos.Handle);
         if (handle == null)
         {
             NativeMethods.GetLastError();

@@ -72,13 +72,28 @@ public sealed unsafe partial class CommandOrigin : global::System.IDisposable
         return new global::Hosihikari.Binding.LeviLamina.Interop.BlockPos((nint)__hs_handle);
     }
 
-    [global::System.Obsolete("BindingShim cannot project this member: optional return type 'Vec3' has no accessible destructor.", false)]
-    public nint _getCursorHitPos() =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: optional return type 'Vec3' has no accessible destructor.");
+    public global::Hosihikari.Binding.LeviLamina.Interop.Vec3? _getCursorHitPos()
+    {
+        var __hs_hasValue = false;
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_method_44b040be((void*)__hosihikari_shim_handle, &__hs_hasValue);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            if (!__hs_hasValue) { return null; }
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.Vec3((nint)__hs_handle);
+    }
 
-    [global::System.Obsolete("BindingShim cannot project this member: by-value return type 'Vec3' has no accessible destructor.", false)]
-    public nint _getExecutePosition(int version, nint commandPosition) =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: by-value return type 'Vec3' has no accessible destructor.");
+    public global::Hosihikari.Binding.LeviLamina.Interop.Vec3? _getExecutePosition(int version, nint commandPosition)
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_method_3448b689((void*)__hosihikari_shim_handle, version, (void*)commandPosition);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.Vec3((nint)__hs_handle);
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: by-value return type 'CommandOriginIdentity' is not a known bindable declaration.", false)]
     public nint _getIdentity() =>
@@ -342,9 +357,16 @@ public sealed unsafe partial class CommandOrigin : global::System.IDisposable
     public nint getUUID() =>
         throw new global::System.NotSupportedException("BindingShim cannot project this member: the member is not exported by the carrier.");
 
-    [global::System.Obsolete("BindingShim cannot project this member: by-value return type 'Vec3' has no accessible destructor.", false)]
-    public nint getWorldPosition() =>
-        throw new global::System.NotSupportedException("BindingShim cannot project this member: by-value return type 'Vec3' has no accessible destructor.");
+    public global::Hosihikari.Binding.LeviLamina.Interop.Vec3? getWorldPosition()
+    {
+        var __hs_handle = NativeMethods.TablePtr->C0.hs_method_27ad6a9b((void*)__hosihikari_shim_handle);
+        if (__hs_handle == null)
+        {
+            NativeMethods.GetLastError();
+            return null;
+        }
+        return new global::Hosihikari.Binding.LeviLamina.Interop.Vec3((nint)__hs_handle);
+    }
 
     [global::System.Obsolete("BindingShim cannot project this member: the member is not exported by the carrier.", false)]
     public void handleCommandOutputCallback(int successCount, nint messages) =>
