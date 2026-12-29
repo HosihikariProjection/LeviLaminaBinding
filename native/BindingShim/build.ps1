@@ -59,10 +59,96 @@ if ([string]::IsNullOrWhiteSpace($FmtLib)) {
     $FmtLib = (Resolve-Path $FmtLib).Path
 }
 
-& (Join-Path $GeneratorRoot "frontend\build-carrier-shim.ps1") `
+$LlvmRoot = (Resolve-Path $LlvmRoot).Path
+$ClangCl = Join-Path $LlvmRoot "bin\clang-cl.exe"
+if (-not (Test-Path $ClangCl)) {
+    throw "clang-cl was not found at $ClangCl."
+}
+
+# The generated carrier-linked table is compiled through the generator script, while the
+# hand-written detour bridge and its inline-hook helper are compiled beside it. Both objects go
+# through the same prelink and link step so the shim stays one DLL.
+$OutputDll = Join-Path $Output "Hosihikari.Binding.LeviLamina.Shim.dll"
+$TableObject = Join-Path $Output "Hosihikari.Binding.LeviLamina.Shim.table.obj"
+$DropObject = Join-Path $Output "Hosihikari.Binding.LeviLamina.Shim.drop_bridge.obj"
+$InlineHookObject = Join-Path $Output "Hosihikari.Binding.LeviLamina.Shim.inline_hook.obj"
+
+& (Join-Path $GeneratorRoot "frontend\build-shim.ps1") `
     -ShimDirectory $ShimDirectory `
-    -OutputDll (Join-Path $Output "Hosihikari.Binding.LeviLamina.Shim.dll") `
+    -OutputDll $TableObject `
     -LlvmRoot $LlvmRoot `
     -LeviLaminaRoot $LeviLaminaRoot `
-    -CarrierImportLibrary $CarrierImportLibrary `
-    -FmtLib $FmtLib
+    -CompileOnly
+if ($LASTEXITCODE -ne 0) {
+    throw "the generated table failed to compile with exit code $LASTEXITCODE"
+}
+
+$ExtraFlags = @(
+    "/nologo", "/c", "/std:c++20", "/EHsc", "/MD", "/O2", "/utf-8",
+    "/D_AMD64_", "/DWIN32_LEAN_AND_MEAN", "/D_HAS_CXX23=1"
+)
+& $ClangCl @ExtraFlags (Join-Path $PSScriptRoot "inline_hook.cpp") "/Fo:$InlineHookObject"
+if ($LASTEXITCODE -ne 0) {
+    throw "clang-cl could not compile inline_hook.cpp (exit $LASTEXITCODE)"
+}
+& $ClangCl @ExtraFlags (Join-Path $PSScriptRoot "drop_bridge.cpp") "/Fo:$DropObject"
+if ($LASTEXITCODE -ne 0) {
+    throw "clang-cl could not compile drop_bridge.cpp (exit $LASTEXITCODE)"
+}
+
+# The carrier pins one bedrockdata revision and prelink needs that exact runtime data, as in
+# build-carrier-shim.ps1; the prelink output is also what scripts/check-unexported.ps1 reads.
+$DataCandidates = Get-ChildItem "$env:LOCALAPPDATA\.xmake\packages\b\bedrockdata" -Recurse -Filter bedrock_runtime_data -ErrorAction SilentlyContinue
+$CarrierLua = Join-Path $LeviLaminaRoot "xmake.lua"
+if (-not (Test-Path $CarrierLua)) {
+    throw "$CarrierLua was not found, so the pinned bedrockdata revision is unknown."
+}
+$DataPin = Select-String -Path $CarrierLua -Pattern 'bedrockdata\s+(v[0-9.]+-server\.\d+)' | Select-Object -First 1
+if (-not $DataPin) {
+    throw "$CarrierLua does not pin bedrockdata."
+}
+$PinnedVersion = $DataPin.Matches[0].Groups[1].Value
+$PinnedPattern = [regex]::Escape($PinnedVersion) + [regex]::Escape([string][IO.Path]::DirectorySeparatorChar)
+$Data = $DataCandidates | Where-Object { $_.FullName -match $PinnedPattern } | Select-Object -First 1
+if (-not $Data) {
+    throw "bedrockdata $PinnedVersion is pinned by the carrier but not installed."
+}
+$BedrockRuntimeData = $Data.FullName
+
+$Prelink = Get-ChildItem "$env:LOCALAPPDATA\.xmake\packages\p\prelink" -Recurse -Filter prelink.exe -ErrorAction SilentlyContinue |
+    Sort-Object FullName -Descending |
+    Select-Object -First 1
+if (-not $Prelink) {
+    throw "prelink.exe was not found."
+}
+
+$PrelinkDirectory = Join-Path $Output "prelink"
+if (Test-Path $PrelinkDirectory) {
+    Remove-Item $PrelinkDirectory -Recurse -Force
+}
+$PrelinkLibDirectory = Join-Path $PrelinkDirectory "lib"
+New-Item -ItemType Directory -Force -Path $PrelinkLibDirectory | Out-Null
+
+$Objects = @($TableObject, $InlineHookObject, $DropObject)
+$PrelinkInputs = $Objects + @($CarrierImportLibrary, $FmtLib)
+& $Prelink.FullName "server-windows-x64" $PrelinkDirectory $BedrockRuntimeData @PrelinkInputs
+if ($LASTEXITCODE -ne 0) {
+    throw "prelink exited with $LASTEXITCODE"
+}
+
+$BedrockRuntimeLibrary = Join-Path $PrelinkLibDirectory "bedrock_runtime_api.lib"
+if (-not (Test-Path $BedrockRuntimeLibrary)) {
+    throw "prelink did not produce $BedrockRuntimeLibrary."
+}
+
+& $ClangCl /LD /MD @Objects $CarrierImportLibrary $FmtLib $BedrockRuntimeLibrary "/Fe:$OutputDll" `
+    /link /DELAYLOAD:bedrock_runtime.dll delayimp.lib /ERRORLIMIT:0
+if ($LASTEXITCODE -ne 0) {
+    throw "clang-cl exited with $LASTEXITCODE"
+}
+if (-not (Test-Path $OutputDll)) {
+    throw "The carrier BindingShim DLL was not produced at $OutputDll."
+}
+
+Remove-Item $TableObject, $DropObject, $InlineHookObject -Force -ErrorAction SilentlyContinue
+Write-Output "Built $OutputDll"
