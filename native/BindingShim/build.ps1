@@ -71,7 +71,9 @@ if (-not (Test-Path $ClangCl)) {
 $OutputDll = Join-Path $Output "Hosihikari.Binding.LeviLamina.Shim.dll"
 $TableObject = Join-Path $Output "Hosihikari.Binding.LeviLamina.Shim.table.obj"
 $DropObject = Join-Path $Output "Hosihikari.Binding.LeviLamina.Shim.drop_bridge.obj"
+$EntityObject = Join-Path $Output "Hosihikari.Binding.LeviLamina.Shim.entity_bridge.obj"
 $InlineHookObject = Join-Path $Output "Hosihikari.Binding.LeviLamina.Shim.inline_hook.obj"
+$DelayLoadObject = Join-Path $Output "Hosihikari.Binding.LeviLamina.Shim.delay_load.obj"
 
 & (Join-Path $GeneratorRoot "frontend\build-shim.ps1") `
     -ShimDirectory $ShimDirectory `
@@ -94,6 +96,55 @@ if ($LASTEXITCODE -ne 0) {
 & $ClangCl @ExtraFlags (Join-Path $PSScriptRoot "drop_bridge.cpp") "/Fo:$DropObject"
 if ($LASTEXITCODE -ne 0) {
     throw "clang-cl could not compile drop_bridge.cpp (exit $LASTEXITCODE)"
+}
+& $ClangCl @ExtraFlags (Join-Path $PSScriptRoot "delay_load.cpp") "/Fo:$DelayLoadObject"
+if ($LASTEXITCODE -ne 0) {
+    throw "clang-cl could not compile delay_load.cpp (exit $LASTEXITCODE)"
+}
+
+# entity_bridge.cpp includes the carrier headers for the actor/block types it reads, so it
+# reuses the include arguments from the carrier's own compile database.
+$VsWhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+$VsRoot = & $VsWhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+if (-not $VsRoot) { throw "Visual Studio with the C++ toolchain was not found." }
+$Msvc = Get-ChildItem (Join-Path $VsRoot "VC\Tools\MSVC") | Sort-Object Name | Select-Object -Last 1
+$SdkRoot = "C:\Program Files (x86)\Windows Kits\10\Include"
+$Sdk = Get-ChildItem $SdkRoot | Sort-Object Name | Select-Object -Last 1
+$CompileCommands = Get-Content (Join-Path $LeviLaminaRoot "compile_commands.json") -Raw | ConvertFrom-Json
+$CompileEntry = $CompileCommands | Where-Object { $_.file -match 'll[\\/]api' } | Select-Object -First 1
+if (-not $CompileEntry) {
+    throw "No ll/api entry found in $LeviLaminaRoot\compile_commands.json."
+}
+$EntityArgs = @()
+$RawArgs = @($CompileEntry.arguments)
+for ($i = 0; $i -lt $RawArgs.Count; $i++) {
+    $arg = [string]$RawArgs[$i]
+    if ($i -eq 0) { continue }
+    if ($arg -in @("-c", "-Zi", "-FS", "-Qunused-arguments", "-DLL_EXPORT")) { continue }
+    if ($arg -like "-Fd*" -or $arg -like "-Yu*" -or $arg -like "-FI*" -or $arg -like "-Fo*") { continue }
+    if ($arg -like "/Fd*" -or $arg -like "/Yu*" -or $arg -like "/FI*" -or $arg -like "/Fo*") { continue }
+    if ($arg -ieq $CompileEntry.file) { continue }
+    if ($arg -ieq "-x") { $i++; continue }
+    $EntityArgs += $arg
+}
+if (Test-Path (Join-Path $LeviLaminaRoot "src\common\common")) {
+    $EntityArgs += @("-I", (Join-Path $LeviLaminaRoot "src"))
+}
+$EntityArgs += @(
+    "-imsvc", (Join-Path $Msvc.FullName "include"),
+    "-imsvc", (Join-Path $SdkRoot "$($Sdk.Name)\ucrt"),
+    "-imsvc", (Join-Path $SdkRoot "$($Sdk.Name)\shared"),
+    "-imsvc", (Join-Path $SdkRoot "$($Sdk.Name)\um"),
+    "-MD", "/c", "/Fo:$EntityObject"
+)
+Push-Location $LeviLaminaRoot
+try {
+    & $ClangCl @EntityArgs (Join-Path $PSScriptRoot "entity_bridge.cpp")
+    if ($LASTEXITCODE -ne 0) {
+        throw "clang-cl could not compile entity_bridge.cpp (exit $LASTEXITCODE)"
+    }
+} finally {
+    Pop-Location
 }
 
 # The carrier pins one bedrockdata revision and prelink needs that exact runtime data, as in
@@ -129,7 +180,7 @@ if (Test-Path $PrelinkDirectory) {
 $PrelinkLibDirectory = Join-Path $PrelinkDirectory "lib"
 New-Item -ItemType Directory -Force -Path $PrelinkLibDirectory | Out-Null
 
-$Objects = @($TableObject, $InlineHookObject, $DropObject)
+$Objects = @($TableObject, $InlineHookObject, $DropObject, $EntityObject, $DelayLoadObject)
 $PrelinkInputs = $Objects + @($CarrierImportLibrary, $FmtLib)
 & $Prelink.FullName "server-windows-x64" $PrelinkDirectory $BedrockRuntimeData @PrelinkInputs
 if ($LASTEXITCODE -ne 0) {
@@ -150,5 +201,5 @@ if (-not (Test-Path $OutputDll)) {
     throw "The carrier BindingShim DLL was not produced at $OutputDll."
 }
 
-Remove-Item $TableObject, $DropObject, $InlineHookObject -Force -ErrorAction SilentlyContinue
+Remove-Item $TableObject, $DropObject, $EntityObject, $InlineHookObject, $DelayLoadObject -Force -ErrorAction SilentlyContinue
 Write-Output "Built $OutputDll"
